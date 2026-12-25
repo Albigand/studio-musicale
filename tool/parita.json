@@ -1,0 +1,2294 @@
+[
+ {
+  "area": "menu",
+  "id": "mode=daily",
+  "tag": "button",
+  "text": "⭐Allenamento del Giorno"
+ },
+ {
+  "area": "menu",
+  "id": "mode=mine",
+  "tag": "button",
+  "text": "🎷Il Mio Strumento"
+ },
+ {
+  "area": "menu",
+  "id": "mode=progress",
+  "tag": "button",
+  "text": "📈Progressi"
+ },
+ {
+  "area": "menu",
+  "id": "mode=lessons",
+  "tag": "button",
+  "text": "🎬Lezioni"
+ },
+ {
+  "area": "menu",
+  "id": "mode=notes",
+  "tag": "button",
+  "text": "🎵Note Singole"
+ },
+ {
+  "area": "menu",
+  "id": "mode=intervals",
+  "tag": "button",
+  "text": "🎼Intervalli"
+ },
+ {
+  "area": "menu",
+  "id": "mode=chords",
+  "tag": "button",
+  "text": "🎹Accordi"
+ },
+ {
+  "area": "menu",
+  "id": "mode=melody",
+  "tag": "button",
+  "text": "🎶Dettato Melodico"
+ },
+ {
+  "area": "menu",
+  "id": "mode=cadence",
+  "tag": "button",
+  "text": "🎸Giri di Accordi"
+ },
+ {
+  "area": "menu",
+  "id": "mode=rhythm",
+  "tag": "button",
+  "text": "🥁Ritmi"
+ },
+ {
+  "area": "menu",
+  "id": "mode=pulse",
+  "tag": "button",
+  "text": "🌀Dal Ritmo alla Nota"
+ },
+ {
+  "area": "menu",
+  "id": "mode=vocal",
+  "tag": "button",
+  "text": "🎤Intonazione Voce"
+ },
+ {
+  "area": "menu",
+  "id": "mode=metro",
+  "tag": "button",
+  "text": "⏱Metronomo"
+ },
+ {
+  "area": "menu",
+  "id": "mode=tuner",
+  "tag": "button",
+  "text": "🎚Accordatore"
+ },
+ {
+  "area": "menu",
+  "id": "mode=info tab=guida",
+  "tag": "button",
+  "text": "📖Guida"
+ },
+ {
+  "area": "menu",
+  "id": "mode=info tab=suggerimenti",
+  "tag": "button",
+  "text": "💬Suggerimenti"
+ },
+ {
+  "area": "menu",
+  "id": "mode=info tab=privacy",
+  "tag": "button",
+  "text": "🔒Privacy"
+ },
+ {
+  "area": "menu",
+  "id": "mode=info tab=copyright",
+  "tag": "button",
+  "text": "©Copyright e Crediti"
+ },
+ {
+  "area": "menu",
+  "id": "setLang=en",
+  "tag": "button",
+  "text": "English"
+ },
+ {
+  "area": "menu",
+  "id": "setLang=it",
+  "tag": "button",
+  "text": "Italiano"
+ },
+ {
+  "area": "menu",
+  "id": "setLang=fr",
+  "tag": "button",
+  "text": "Français"
+ },
+ {
+  "area": "menu",
+  "id": "setLang=de",
+  "tag": "button",
+  "text": "Deutsch"
+ },
+ {
+  "area": "menu",
+  "id": "setLang=es",
+  "tag": "button",
+  "text": "Español"
+ },
+ {
+  "area": "menu",
+  "id": "setLang=pt",
+  "tag": "button",
+  "text": "Português"
+ },
+ {
+  "area": "menu",
+  "id": "btn-toggle-theme",
+  "tag": "button",
+  "text": "☀️Tema Chiaro"
+ },
+ {
+  "area": "testata",
+  "id": "sideToggle=",
+  "tag": "button",
+  "text": "Apri il menù"
+ },
+ {
+  "area": "testata",
+  "id": "popout=",
+  "tag": "button",
+  "text": "⤢ Apri a schermo intero"
+ },
+ {
+  "area": "testata",
+  "id": "lang-now",
+  "tag": "button",
+  "text": "Lingua del sito"
+ },
+ {
+  "area": "testata",
+  "id": "setLang=en",
+  "tag": "button",
+  "text": "English"
+ },
+ {
+  "area": "testata",
+  "id": "setLang=it",
+  "tag": "button",
+  "text": "Italiano"
+ },
+ {
+  "area": "testata",
+  "id": "setLang=fr",
+  "tag": "button",
+  "text": "Français"
+ },
+ {
+  "area": "testata",
+  "id": "setLang=de",
+  "tag": "button",
+  "text": "Deutsch"
+ },
+ {
+  "area": "testata",
+  "id": "setLang=es",
+  "tag": "button",
+  "text": "Español"
+ },
+ {
+  "area": "testata",
+  "id": "setLang=pt",
+  "tag": "button",
+  "text": "Português"
+ },
+ {
+  "area": "barra",
+  "id": "diff=easy",
+  "tag": "button",
+  "text": "Facile"
+ },
+ {
+  "area": "barra",
+  "id": "diff=medium",
+  "tag": "button",
+  "text": "Medio"
+ },
+ {
+  "area": "barra",
+  "id": "diff=hard",
+  "tag": "button",
+  "text": "Difficile"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note",
+  "tag": "select",
+  "text": "DoDo♯ReRe♯MiFaFa♯SolSol♯LaLa♯Si"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 0",
+  "tag": "option",
+  "text": "Do"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 1",
+  "tag": "option",
+  "text": "Do♯"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 2",
+  "tag": "option",
+  "text": "Re"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 3",
+  "tag": "option",
+  "text": "Re♯"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 4",
+  "tag": "option",
+  "text": "Mi"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 5",
+  "tag": "option",
+  "text": "Fa"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 6",
+  "tag": "option",
+  "text": "Fa♯"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 7",
+  "tag": "option",
+  "text": "Sol"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 8",
+  "tag": "option",
+  "text": "Sol♯"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 9",
+  "tag": "option",
+  "text": "La"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 10",
+  "tag": "option",
+  "text": "La♯"
+ },
+ {
+  "area": "barra",
+  "id": "select-root-note › 11",
+  "tag": "option",
+  "text": "Si"
+ },
+ {
+  "area": "barra",
+  "id": "btn-octave-down",
+  "tag": "button",
+  "text": "Abbassa di un'ottava"
+ },
+ {
+  "area": "barra",
+  "id": "btn-octave-up",
+  "tag": "button",
+  "text": "Alza di un'ottava"
+ },
+ {
+  "area": "barra",
+  "id": "notation=it raw=",
+  "tag": "button",
+  "text": "Do Re Mi"
+ },
+ {
+  "area": "barra",
+  "id": "notation=en raw=",
+  "tag": "button",
+  "text": "C D E"
+ },
+ {
+  "area": "barra",
+  "id": "a4-input",
+  "tag": "input",
+  "text": ""
+ },
+ {
+  "area": "barra",
+  "id": "a4-reset",
+  "tag": "button",
+  "text": "Torna a 440 Hz"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=piano",
+  "tag": "button",
+  "text": "Pianoforte"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=organ",
+  "tag": "button",
+  "text": "Organo"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=guitar",
+  "tag": "button",
+  "text": "Chitarra"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=bass",
+  "tag": "button",
+  "text": "Basso"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=ukulele",
+  "tag": "button",
+  "text": "Ukulele"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=violin",
+  "tag": "button",
+  "text": "Violino"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=cello",
+  "tag": "button",
+  "text": "Violoncello"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=harp",
+  "tag": "button",
+  "text": "Arpa"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=flute",
+  "tag": "button",
+  "text": "Flauto"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=clarinet",
+  "tag": "button",
+  "text": "Clarinetto"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=sax",
+  "tag": "button",
+  "text": "Sassofono"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=trumpet",
+  "tag": "button",
+  "text": "Tromba"
+ },
+ {
+  "area": "barra",
+  "id": "instrument=xylophone",
+  "tag": "button",
+  "text": "Xilofono"
+ },
+ {
+  "area": "barra",
+  "id": "db-next",
+  "tag": "button",
+  "text": "Salta"
+ },
+ {
+  "area": "barra",
+  "id": "db-quit",
+  "tag": "button",
+  "text": "Esci"
+ },
+ {
+  "area": "stats-section",
+  "id": "btn-reset-stats",
+  "tag": "button",
+  "text": "Reset"
+ },
+ {
+  "area": "mine-section",
+  "id": "mine-daily",
+  "tag": "button",
+  "text": "⭐ Vai al programma del giorno"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=piano",
+  "tag": "button",
+  "text": "Pianoforte"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=organ",
+  "tag": "button",
+  "text": "Organo"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=guitar",
+  "tag": "button",
+  "text": "Chitarra"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=bass",
+  "tag": "button",
+  "text": "Basso"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=ukulele",
+  "tag": "button",
+  "text": "Ukulele"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=violin",
+  "tag": "button",
+  "text": "Violino"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=cello",
+  "tag": "button",
+  "text": "Violoncello"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=harp",
+  "tag": "button",
+  "text": "Arpa"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=flute",
+  "tag": "button",
+  "text": "Flauto"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=clarinet",
+  "tag": "button",
+  "text": "Clarinetto"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=sax",
+  "tag": "button",
+  "text": "Sassofono"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=trumpet",
+  "tag": "button",
+  "text": "Tromba"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=xylophone",
+  "tag": "button",
+  "text": "Xilofono"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=voice",
+  "tag": "button",
+  "text": "Voce"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=drums",
+  "tag": "button",
+  "text": "Batteria"
+ },
+ {
+  "area": "mine-section",
+  "id": "player=",
+  "tag": "button",
+  "text": "Nessuno in particolare"
+ },
+ {
+  "area": "mine-section",
+  "id": "tab-btn",
+  "tag": "button",
+  "text": "🎚 Intonata o no?"
+ },
+ {
+  "area": "mine-section",
+  "id": "tab-btn",
+  "tag": "button",
+  "text": "🪜 Che salto è?"
+ },
+ {
+  "area": "mine-section",
+  "id": "tab-btn",
+  "tag": "button",
+  "text": "🔄 Quale rivolto?"
+ },
+ {
+  "area": "mine-section",
+  "id": "tab-btn",
+  "tag": "button",
+  "text": "👣 Dove va il basso?"
+ },
+ {
+  "area": "mine-section",
+  "id": "tab-btn",
+  "tag": "button",
+  "text": "➗ In quante parti?"
+ },
+ {
+  "area": "mine-section",
+  "id": "tab-btn",
+  "tag": "button",
+  "text": "⏱ Quanti BPM?"
+ },
+ {
+  "area": "play-section",
+  "id": "btn-play-target",
+  "tag": "button",
+  "text": "Ascolta Nota"
+ },
+ {
+  "area": "play-section",
+  "id": "btn-ref-note",
+  "tag": "button",
+  "text": "Riferimento (Do4)"
+ },
+ {
+  "area": "play-section",
+  "id": "btn-play-arpeggio",
+  "tag": "button",
+  "text": "Arpeggia"
+ },
+ {
+  "area": "play-section",
+  "id": "btn-next-note",
+  "tag": "button",
+  "text": "Nuova Nota"
+ },
+ {
+  "area": "play-section",
+  "id": "intSubmode=find",
+  "tag": "button",
+  "text": "🎯 Trova sullo Strumento"
+ },
+ {
+  "area": "play-section",
+  "id": "intSubmode=identify",
+  "tag": "button",
+  "text": "👂 Riconosci Bicordo"
+ },
+ {
+  "area": "play-section",
+  "id": "mel-undo",
+  "tag": "button",
+  "text": "⌫ Cancella"
+ },
+ {
+  "area": "play-section",
+  "id": "mel-mine",
+  "tag": "button",
+  "text": "▶ Ascolta la mia"
+ },
+ {
+  "area": "play-section",
+  "id": "mel-solve",
+  "tag": "button",
+  "text": "💡 Soluzione"
+ },
+ {
+  "area": "play-section",
+  "id": "cad-bass",
+  "tag": "button",
+  "text": "🎵 Fammi sentire solo il basso"
+ },
+ {
+  "area": "play-section",
+  "id": "prev-note-switch",
+  "tag": "button",
+  "text": "Mostra la nota precedente"
+ },
+ {
+  "area": "play-section",
+  "id": "prev-note-chip",
+  "tag": "button",
+  "text": "Prima era — ▶"
+ },
+ {
+  "area": "instrument-section",
+  "id": "white-key",
+  "tag": "button",
+  "text": "Do4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "black-key",
+  "tag": "button",
+  "text": "Do♯4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "white-key",
+  "tag": "button",
+  "text": "Re4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "black-key",
+  "tag": "button",
+  "text": "Re♯4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "white-key",
+  "tag": "button",
+  "text": "Mi4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "white-key",
+  "tag": "button",
+  "text": "Fa4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "black-key",
+  "tag": "button",
+  "text": "Fa♯4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "white-key",
+  "tag": "button",
+  "text": "Sol4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "black-key",
+  "tag": "button",
+  "text": "Sol♯4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "white-key",
+  "tag": "button",
+  "text": "La4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "black-key",
+  "tag": "button",
+  "text": "La♯4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "white-key",
+  "tag": "button",
+  "text": "Si4"
+ },
+ {
+  "area": "instrument-section",
+  "id": "white-key",
+  "tag": "button",
+  "text": "Do5"
+ },
+ {
+  "area": "vocal-section",
+  "id": "btn-toggle-mic",
+  "tag": "button",
+  "text": "Attiva Microfono"
+ },
+ {
+  "area": "vocal-section",
+  "id": "sub=single",
+  "tag": "button",
+  "text": "🎯 Nota Singola"
+ },
+ {
+  "area": "vocal-section",
+  "id": "sub=interval",
+  "tag": "button",
+  "text": "🎼 Intervalli"
+ },
+ {
+  "area": "vocal-section",
+  "id": "sub=scale",
+  "tag": "button",
+  "text": "🪜 Scale e Modi"
+ },
+ {
+  "area": "vocal-section",
+  "id": "sub=phrase",
+  "tag": "button",
+  "text": "🎶 Melodia"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale",
+  "tag": "select",
+  "text": "Scala Maggiore (Ionica)Minore naturale (Eolia)Minore armonic"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › maj",
+  "tag": "option",
+  "text": "Maggiore (Ionica)"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › min",
+  "tag": "option",
+  "text": "Minore naturale (Eolia)"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › harm",
+  "tag": "option",
+  "text": "Minore armonica"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › mel",
+  "tag": "option",
+  "text": "Minore melodica"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › dor",
+  "tag": "option",
+  "text": "Dorica"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › phr",
+  "tag": "option",
+  "text": "Frigia"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › lyd",
+  "tag": "option",
+  "text": "Lidia"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › mix",
+  "tag": "option",
+  "text": "Misolidia"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › loc",
+  "tag": "option",
+  "text": "Locria"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › penta",
+  "tag": "option",
+  "text": "Pentatonica maggiore"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › pentm",
+  "tag": "option",
+  "text": "Pentatonica minore"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-scale › blues",
+  "tag": "option",
+  "text": "Blues"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-pattern",
+  "tag": "select",
+  "text": "Schema Scala su e giùA gruppi di treTriadi sui gradiArpeggi:"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-pattern › steps",
+  "tag": "option",
+  "text": "Scala su e giù"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-pattern › groups",
+  "tag": "option",
+  "text": "A gruppi di tre"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-pattern › thirds",
+  "tag": "option",
+  "text": "Triadi sui gradi"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-pattern › modes",
+  "tag": "option",
+  "text": "Arpeggi: giro dei modi"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-pattern › random",
+  "tag": "option",
+  "text": "Note a caso"
+ },
+ {
+  "area": "vocal-section",
+  "id": "voOct=1",
+  "tag": "button",
+  "text": "1 ottava"
+ },
+ {
+  "area": "vocal-section",
+  "id": "voOct=2",
+  "tag": "button",
+  "text": "2 ottave"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-note",
+  "tag": "button",
+  "text": "🔊 Suona la nota"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-skip",
+  "tag": "button",
+  "text": "Salta →"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-restart",
+  "tag": "button",
+  "text": "↺ Da capo"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-speed",
+  "tag": "input",
+  "text": "Velocità dell'ascolto"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-anyoct",
+  "tag": "input",
+  "text": "Vale in qualsiasi ottava"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-drone",
+  "tag": "input",
+  "text": "🎧 Bordone continuo (usa le cuffie)"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-desc",
+  "tag": "input",
+  "text": "Anche discendenti"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-every",
+  "tag": "input",
+  "text": "Suona ogni nota prima di me"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-guided",
+  "tag": "input",
+  "text": "Percorso: passa da sola alla scala dopo"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vo-hint",
+  "tag": "button",
+  "text": "💡 Fammi sentire la nota da cantare"
+ },
+ {
+  "area": "vocal-section",
+  "id": "vocal-pitch-canvas",
+  "tag": "canvas",
+  "text": "Grafico dell'intonazione nel tempo"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-canvas",
+  "tag": "canvas",
+  "text": ""
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-big",
+  "tag": "button",
+  "text": "Avvia il video"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-play",
+  "tag": "button",
+  "text": "Avvia o metti in pausa"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-seek",
+  "tag": "input",
+  "text": "Posizione nel video"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-speed",
+  "tag": "button",
+  "text": "Velocità"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-cc",
+  "tag": "button",
+  "text": "Sottotitoli"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-full",
+  "tag": "button",
+  "text": "Schermo intero"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-back",
+  "tag": "button",
+  "text": "← Tutte le lezioni"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-prev",
+  "tag": "button",
+  "text": "← Precedente"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-next",
+  "tag": "button",
+  "text": "Successiva →"
+ },
+ {
+  "area": "lessons-section",
+  "id": "le-go",
+  "tag": "button",
+  "text": "🎯 Provalo subito"
+ },
+ {
+  "area": "daily-section",
+  "id": "da-player",
+  "tag": "button",
+  "text": ""
+ },
+ {
+  "area": "daily-section",
+  "id": "da-start",
+  "tag": "button",
+  "text": ""
+ },
+ {
+  "area": "daily-section",
+  "id": "da-voice",
+  "tag": "input",
+  "text": "🎤 Includi il canto (serve il microfono)"
+ },
+ {
+  "area": "progress-section",
+  "id": "pr-review",
+  "tag": "button",
+  "text": "▶ Allenati su questi"
+ },
+ {
+  "area": "progress-section",
+  "id": "pr-code",
+  "tag": "textarea",
+  "text": "Testo del salvataggio"
+ },
+ {
+  "area": "progress-section",
+  "id": "pr-export",
+  "tag": "button",
+  "text": "📋 Copia il salvataggio"
+ },
+ {
+  "area": "progress-section",
+  "id": "pr-import",
+  "tag": "button",
+  "text": "📥 Ripristina"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "sub=explore",
+  "tag": "button",
+  "text": "🔍 Esplora"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "sub=quiz",
+  "tag": "button",
+  "text": "👂 Riconosci"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "sub=dictation",
+  "tag": "button",
+  "text": "✏️ Ricostruisci"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "sub=tap",
+  "tag": "button",
+  "text": "👏 Suona a Tempo"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter",
+  "tag": "select",
+  "text": "Tempo della battuta Tutti i tempi2/43/44/45/46/47/413/45/86/"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › mix",
+  "tag": "option",
+  "text": "Tutti i tempi"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 2/4",
+  "tag": "option",
+  "text": "2/4"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 3/4",
+  "tag": "option",
+  "text": "3/4"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 4/4",
+  "tag": "option",
+  "text": "4/4"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 5/4",
+  "tag": "option",
+  "text": "5/4"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 6/4",
+  "tag": "option",
+  "text": "6/4"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 7/4",
+  "tag": "option",
+  "text": "7/4"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 13/4",
+  "tag": "option",
+  "text": "13/4"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 5/8",
+  "tag": "option",
+  "text": "5/8"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 6/8",
+  "tag": "option",
+  "text": "6/8"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 7/8",
+  "tag": "option",
+  "text": "7/8"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 9/8",
+  "tag": "option",
+  "text": "9/8"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 11/8",
+  "tag": "option",
+  "text": "11/8"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 12/8",
+  "tag": "option",
+  "text": "12/8"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › 13/8",
+  "tag": "option",
+  "text": "13/8"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-meter › custom",
+  "tag": "option",
+  "text": "Altro…"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-num",
+  "tag": "input",
+  "text": "Quanti battiti, da 2 a 16"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-den",
+  "tag": "select",
+  "text": "Figura che vale un battito"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-den › 4",
+  "tag": "option",
+  "text": "4"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-den › 8",
+  "tag": "option",
+  "text": "8"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-den › 16",
+  "tag": "option",
+  "text": "16"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-div",
+  "tag": "select",
+  "text": "Divisioni del cerchio"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-groups",
+  "tag": "select",
+  "text": "Accenti"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-canvas",
+  "tag": "canvas",
+  "text": "Cerchio del ritmo: ogni punto è un passo della battuta"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-bpm",
+  "tag": "input",
+  "text": ""
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-click",
+  "tag": "input",
+  "text": "Metronomo"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-rot-left",
+  "tag": "button",
+  "text": "Ruota indietro di un passo"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-rot-right",
+  "tag": "button",
+  "text": "Ruota avanti di un passo"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-rot-half",
+  "tag": "button",
+  "text": "⇄ Inverti metà"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-clear",
+  "tag": "button",
+  "text": "Svuota"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-btn-metro",
+  "tag": "button",
+  "text": "⏱ Usalo come metronomo"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-name",
+  "tag": "input",
+  "text": "Nome del ritmo"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-save",
+  "tag": "button",
+  "text": "💾 Salva"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-share",
+  "tag": "button",
+  "text": "📤 Copia per un amico"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-code",
+  "tag": "input",
+  "text": "Codice di un ritmo ricevuto"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-open",
+  "tag": "button",
+  "text": "📥 Apri"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-btn-verify",
+  "tag": "button",
+  "text": "✓ Verifica"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-btn-mine",
+  "tag": "button",
+  "text": ""
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-tap-pick",
+  "tag": "select",
+  "text": "Ritmo da suonare"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "listen=1",
+  "tag": "button",
+  "text": "1 giro"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "listen=2",
+  "tag": "button",
+  "text": "2 giri"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "listen=4",
+  "tag": "button",
+  "text": "4 giri"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-btn-tap",
+  "tag": "button",
+  "text": "👏 BATTI QUIo premi la BARRA SPAZIATRICE"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-cal-start",
+  "tag": "button",
+  "text": "Tara battendo a tempo"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-delay",
+  "tag": "input",
+  "text": "Ritardo del suono in millisecondi"
+ },
+ {
+  "area": "rhythm-section",
+  "id": "rh-cal-tap",
+  "tag": "button",
+  "text": "Batti qui (o Spazio)"
+ },
+ {
+  "area": "pulse-section",
+  "id": "sub=beat",
+  "tag": "button",
+  "text": "1 · Battito"
+ },
+ {
+  "area": "pulse-section",
+  "id": "sub=poly",
+  "tag": "button",
+  "text": "2 · Intervallo"
+ },
+ {
+  "area": "pulse-section",
+  "id": "sub=chord",
+  "tag": "button",
+  "text": "3 · Accordo"
+ },
+ {
+  "area": "pulse-section",
+  "id": "sub=song",
+  "tag": "button",
+  "text": "4 · Canzone"
+ },
+ {
+  "area": "pulse-section",
+  "id": "sub=quiz",
+  "tag": "button",
+  "text": "🎯 Sfida"
+ },
+ {
+  "area": "pulse-section",
+  "id": "pu-canvas",
+  "tag": "canvas",
+  "text": "Il ritmo disegnato su un cerchio e la sua velocità sul righe"
+ },
+ {
+  "area": "pulse-section",
+  "id": "unit=hz",
+  "tag": "button",
+  "text": "Colpi al secondo"
+ },
+ {
+  "area": "pulse-section",
+  "id": "unit=bpm",
+  "tag": "button",
+  "text": "BPM"
+ },
+ {
+  "area": "pulse-section",
+  "id": "pu-rate",
+  "tag": "input",
+  "text": ""
+ },
+ {
+  "area": "pulse-section",
+  "id": "pu-slower",
+  "tag": "button",
+  "text": "🐢 Rallenta"
+ },
+ {
+  "area": "pulse-section",
+  "id": "pu-faster",
+  "tag": "button",
+  "text": "🚀 Accelera"
+ },
+ {
+  "area": "pulse-section",
+  "id": "layer=drums",
+  "tag": "button",
+  "text": "🥁 Cassa"
+ },
+ {
+  "area": "pulse-section",
+  "id": "layer=bass",
+  "tag": "button",
+  "text": "Basso"
+ },
+ {
+  "area": "pulse-section",
+  "id": "layer=chords",
+  "tag": "button",
+  "text": "Accordi"
+ },
+ {
+  "area": "pulse-section",
+  "id": "layer=melody",
+  "tag": "button",
+  "text": "Melodia"
+ },
+ {
+  "area": "pulse-section",
+  "id": "pu-song-div",
+  "tag": "input",
+  "text": ""
+ },
+ {
+  "area": "pulse-section",
+  "id": "pu-btn-piano",
+  "tag": "button",
+  "text": "🎹 Confronta col pianoforte"
+ },
+ {
+  "area": "pulse-section",
+  "id": "pu-btn-metro",
+  "tag": "button",
+  "text": "⏱ Usa questa poliritmia come metronomo"
+ },
+ {
+  "area": "metro-section",
+  "id": "sub=simple",
+  "tag": "button",
+  "text": "Semplice"
+ },
+ {
+  "area": "metro-section",
+  "id": "sub=poly",
+  "tag": "button",
+  "text": "Poliritmia"
+ },
+ {
+  "area": "metro-section",
+  "id": "sub=custom",
+  "tag": "button",
+  "text": "Il mio ritmo"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-canvas",
+  "tag": "canvas",
+  "text": "Cerchio del metronomo"
+ },
+ {
+  "area": "metro-section",
+  "id": "bpm=-5",
+  "tag": "button",
+  "text": "−5"
+ },
+ {
+  "area": "metro-section",
+  "id": "bpm=-1",
+  "tag": "button",
+  "text": "−1"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-bpm",
+  "tag": "input",
+  "text": "Battiti al minuto"
+ },
+ {
+  "area": "metro-section",
+  "id": "bpm=1",
+  "tag": "button",
+  "text": "+1"
+ },
+ {
+  "area": "metro-section",
+  "id": "bpm=5",
+  "tag": "button",
+  "text": "+5"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-slider",
+  "tag": "input",
+  "text": "Velocità del metronomo"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-tap",
+  "tag": "button",
+  "text": "👆 TAP TAPbatti il tempo qui, o col tasto T"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-gap",
+  "tag": "select",
+  "text": "🤫 Il metronomo ogni tanto tace Mai3 battute suona, 1 tace2 "
+ },
+ {
+  "area": "metro-section",
+  "id": "me-gap › off",
+  "tag": "option",
+  "text": "Mai"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-gap › 3+1",
+  "tag": "option",
+  "text": "3 battute suona, 1 tace"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-gap › 2+2",
+  "tag": "option",
+  "text": "2 suona, 2 tace"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-gap › 4+4",
+  "tag": "option",
+  "text": "4 suona, 4 tace"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-gap › random",
+  "tag": "option",
+  "text": "A sorpresa"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp",
+  "tag": "input",
+  "text": "🚀 Cambia velocità da solo"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-step",
+  "tag": "select",
+  "text": "Di quanto1 BPM2 BPM5 BPM10 BPM"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-step › 1",
+  "tag": "option",
+  "text": "1 BPM"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-step › 2",
+  "tag": "option",
+  "text": "2 BPM"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-step › 5",
+  "tag": "option",
+  "text": "5 BPM"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-step › 10",
+  "tag": "option",
+  "text": "10 BPM"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-every",
+  "tag": "select",
+  "text": "Ogni1 batt.2 batt.4 batt.8 batt.16 batt."
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-every › 1",
+  "tag": "option",
+  "text": "1 batt."
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-every › 2",
+  "tag": "option",
+  "text": "2 batt."
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-every › 4",
+  "tag": "option",
+  "text": "4 batt."
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-every › 8",
+  "tag": "option",
+  "text": "8 batt."
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-every › 16",
+  "tag": "option",
+  "text": "16 batt."
+ },
+ {
+  "area": "metro-section",
+  "id": "me-ramp-to",
+  "tag": "input",
+  "text": "Fino a"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats",
+  "tag": "select",
+  "text": "Battiti per misura 12345678910111213141516"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 1",
+  "tag": "option",
+  "text": "1"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 2",
+  "tag": "option",
+  "text": "2"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 3",
+  "tag": "option",
+  "text": "3"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 4",
+  "tag": "option",
+  "text": "4"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 5",
+  "tag": "option",
+  "text": "5"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 6",
+  "tag": "option",
+  "text": "6"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 7",
+  "tag": "option",
+  "text": "7"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 8",
+  "tag": "option",
+  "text": "8"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 9",
+  "tag": "option",
+  "text": "9"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 10",
+  "tag": "option",
+  "text": "10"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 11",
+  "tag": "option",
+  "text": "11"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 12",
+  "tag": "option",
+  "text": "12"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 13",
+  "tag": "option",
+  "text": "13"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 14",
+  "tag": "option",
+  "text": "14"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 15",
+  "tag": "option",
+  "text": "15"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-beats › 16",
+  "tag": "option",
+  "text": "16"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-kit",
+  "tag": "select",
+  "text": "Suono LegnoBipBatteria"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-kit › legno",
+  "tag": "option",
+  "text": "Legno"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-kit › bip",
+  "tag": "option",
+  "text": "Bip"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-kit › batteria",
+  "tag": "option",
+  "text": "Batteria"
+ },
+ {
+  "area": "metro-section",
+  "id": "meSub=1",
+  "tag": "button",
+  "text": "♩ Battito"
+ },
+ {
+  "area": "metro-section",
+  "id": "meSub=2",
+  "tag": "button",
+  "text": "♫ Ottavi"
+ },
+ {
+  "area": "metro-section",
+  "id": "meSub=3",
+  "tag": "button",
+  "text": "Terzine"
+ },
+ {
+  "area": "metro-section",
+  "id": "meSub=4",
+  "tag": "button",
+  "text": "Sedicesimi"
+ },
+ {
+  "area": "metro-section",
+  "id": "polyStep=0,-1",
+  "tag": "button",
+  "text": "Voce 1: un colpo in meno"
+ },
+ {
+  "area": "metro-section",
+  "id": "polyStep=0,1",
+  "tag": "button",
+  "text": "Voce 1: un colpo in più"
+ },
+ {
+  "area": "metro-section",
+  "id": "polyStep=1,-1",
+  "tag": "button",
+  "text": "Voce 2: un colpo in meno"
+ },
+ {
+  "area": "metro-section",
+  "id": "polyStep=1,1",
+  "tag": "button",
+  "text": "Voce 2: un colpo in più"
+ },
+ {
+  "area": "metro-section",
+  "id": "polyStep=2,-1",
+  "tag": "button",
+  "text": "Voce 3: un colpo in meno"
+ },
+ {
+  "area": "metro-section",
+  "id": "polyStep=2,1",
+  "tag": "button",
+  "text": "Voce 3: un colpo in più"
+ },
+ {
+  "area": "metro-section",
+  "id": "poly=3:2",
+  "tag": "button",
+  "text": "3:2"
+ },
+ {
+  "area": "metro-section",
+  "id": "poly=4:3",
+  "tag": "button",
+  "text": "4:3"
+ },
+ {
+  "area": "metro-section",
+  "id": "poly=5:4",
+  "tag": "button",
+  "text": "5:4"
+ },
+ {
+  "area": "metro-section",
+  "id": "poly=5:3",
+  "tag": "button",
+  "text": "5:3"
+ },
+ {
+  "area": "metro-section",
+  "id": "poly=7:4",
+  "tag": "button",
+  "text": "7:4"
+ },
+ {
+  "area": "metro-section",
+  "id": "poly=4:3:2",
+  "tag": "button",
+  "text": "4:3:2"
+ },
+ {
+  "area": "metro-section",
+  "id": "poly=5:4:3",
+  "tag": "button",
+  "text": "5:4:3"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-pulse",
+  "tag": "input",
+  "text": "Aggiungi il clic sulle pulsazioni"
+ },
+ {
+  "area": "metro-section",
+  "id": "me-edit",
+  "tag": "button",
+  "text": "✏️ Disegna un altro ritmo nel cerchio"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-mic",
+  "tag": "button",
+  "text": "🎤Accorda col Microfono"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-canvas",
+  "tag": "canvas",
+  "text": "Scostamento dalla nota in cent, nel tempo"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst",
+  "tag": "select",
+  "text": "Strumento Cromatico (tutte le note)ChitarraBassoUkuleleVioli"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › chrom",
+  "tag": "option",
+  "text": "Cromatico (tutte le note)"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › guitar",
+  "tag": "option",
+  "text": "Chitarra"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › bass",
+  "tag": "option",
+  "text": "Basso"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › ukulele",
+  "tag": "option",
+  "text": "Ukulele"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › violin",
+  "tag": "option",
+  "text": "Violino"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › viola",
+  "tag": "option",
+  "text": "Viola"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › cello",
+  "tag": "option",
+  "text": "Violoncello"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › dbass",
+  "tag": "option",
+  "text": "Contrabbasso"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › mandolin",
+  "tag": "option",
+  "text": "Mandolino"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › banjo",
+  "tag": "option",
+  "text": "Banjo"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-inst › bouzouki",
+  "tag": "option",
+  "text": "Bouzouki"
+ },
+ {
+  "area": "tuner-section",
+  "id": "pill-btn",
+  "tag": "button",
+  "text": "6"
+ },
+ {
+  "area": "tuner-section",
+  "id": "pill-btn",
+  "tag": "button",
+  "text": "7"
+ },
+ {
+  "area": "tuner-section",
+  "id": "pill-btn",
+  "tag": "button",
+  "text": "8"
+ },
+ {
+  "area": "tuner-section",
+  "id": "pill-btn",
+  "tag": "button",
+  "text": "12"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning",
+  "tag": "select",
+  "text": "Accordatura StandardMezzo tono sottoUn tono sottoDrop DDrop "
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning › 0",
+  "tag": "option",
+  "text": "Standard"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning › 1",
+  "tag": "option",
+  "text": "Mezzo tono sotto"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning › 2",
+  "tag": "option",
+  "text": "Un tono sotto"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning › 3",
+  "tag": "option",
+  "text": "Drop D"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning › 4",
+  "tag": "option",
+  "text": "Drop C"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning › 5",
+  "tag": "option",
+  "text": "DADGAD"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning › 6",
+  "tag": "option",
+  "text": "Sol aperto"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-tuning › 7",
+  "tag": "option",
+  "text": "Re aperto"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-lock",
+  "tag": "select",
+  "text": "Corda da accordare"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tuOct=-1",
+  "tag": "button",
+  "text": "Ottava sotto"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tuOct=1",
+  "tag": "button",
+  "text": "Ottava sopra"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-sound",
+  "tag": "select",
+  "text": "Suono della nota di riferimento"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-sound › held",
+  "tag": "option",
+  "text": "Nota continua"
+ },
+ {
+  "area": "tuner-section",
+  "id": "tu-sound › pluck",
+  "tag": "option",
+  "text": "Corda pizzicata"
+ },
+ {
+  "area": "info-section",
+  "id": "tab=guida",
+  "tag": "button",
+  "text": "📖 Guida"
+ },
+ {
+  "area": "info-section",
+  "id": "tab=suggerimenti",
+  "tag": "button",
+  "text": "💬 Suggerimenti"
+ },
+ {
+  "area": "info-section",
+  "id": "tab=privacy",
+  "tag": "button",
+  "text": "🔒 Privacy"
+ },
+ {
+  "area": "info-section",
+  "id": "tab=copyright",
+  "tag": "button",
+  "text": "© Copyright e Crediti"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-type",
+  "tag": "select",
+  "text": "Tipo di messaggio Segnalo un errorePropongo un'ideaContenuto"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-type › Segnalo un errore",
+  "tag": "option",
+  "text": "Segnalo un errore"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-type › Propongo un'idea",
+  "tag": "option",
+  "text": "Propongo un'idea"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-type › Contenuto musicale da correggere",
+  "tag": "option",
+  "text": "Contenuto musicale da correggere"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-type › Altro",
+  "tag": "option",
+  "text": "Altro"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section",
+  "tag": "select",
+  "text": "Sezione Tutto il sitoLezioniAllenamento del GiornoIl Mio Str"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Tutto il sito",
+  "tag": "option",
+  "text": "Tutto il sito"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Lezioni",
+  "tag": "option",
+  "text": "Lezioni"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Allenamento del Giorno",
+  "tag": "option",
+  "text": "Allenamento del Giorno"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Il Mio Strumento",
+  "tag": "option",
+  "text": "Il Mio Strumento"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Progressi",
+  "tag": "option",
+  "text": "Progressi"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Dettato Melodico",
+  "tag": "option",
+  "text": "Dettato Melodico"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Giri di Accordi",
+  "tag": "option",
+  "text": "Giri di Accordi"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Note Singole",
+  "tag": "option",
+  "text": "Note Singole"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Intervalli",
+  "tag": "option",
+  "text": "Intervalli"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Accordi",
+  "tag": "option",
+  "text": "Accordi"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Intonazione Voce",
+  "tag": "option",
+  "text": "Intonazione Voce"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Ritmi",
+  "tag": "option",
+  "text": "Ritmi"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Dal Ritmo alla Nota",
+  "tag": "option",
+  "text": "Dal Ritmo alla Nota"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Metronomo",
+  "tag": "option",
+  "text": "Metronomo"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-section › Accordatore",
+  "tag": "option",
+  "text": "Accordatore"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-message",
+  "tag": "textarea",
+  "text": "Messaggio"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-tech",
+  "tag": "input",
+  "text": "Aggiungi dati tecnici (browser, dimensioni dello schermo, st"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-email",
+  "tag": "button",
+  "text": "✉️ Invia per email"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-form",
+  "tag": "button",
+  "text": "📝 Apri il modulo"
+ },
+ {
+  "area": "info-section",
+  "id": "fb-copy",
+  "tag": "button",
+  "text": "Copia testo"
+ },
+ {
+  "area": "info-section",
+  "id": "btn-clear-data",
+  "tag": "button",
+  "text": "Cancella i dati salvati"
+ },
+ {
+  "area": "piede",
+  "id": "mode=info tab=guida",
+  "tag": "button",
+  "text": "Guida"
+ },
+ {
+  "area": "piede",
+  "id": "mode=info tab=suggerimenti",
+  "tag": "button",
+  "text": "Suggerimenti"
+ },
+ {
+  "area": "piede",
+  "id": "mode=info tab=privacy",
+  "tag": "button",
+  "text": "Privacy"
+ },
+ {
+  "area": "piede",
+  "id": "mode=info tab=copyright",
+  "tag": "button",
+  "text": "Copyright e Crediti"
+ }
+]

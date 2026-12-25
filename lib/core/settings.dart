@@ -1,0 +1,84 @@
+import 'package:flutter/widgets.dart';
+
+import 'music.dart';
+import 'players.dart';
+import 'progress.dart';
+import 'util.dart';
+
+/// Scelte dell'utente, salvate sul telefono.
+class Settings extends ChangeNotifier {
+  static const _key = 'studioApp_v1';
+  bool light = false, showPrevious = false, dailyVoice = false;
+  String? language; // null = lingua del telefono
+  String instrument = 'piano', difficulty = 'easy', intervalMode = 'find', lessonLanguage = '';
+  int rootPc = 0, octave = 4;
+  double a4 = 440;
+  Player player = const Player(null);
+
+  void load() {
+    final j = Store.map(_key);
+    T get<T>(String k, T fallback, bool Function(T) ok) => j[k] is T && ok(j[k] as T) ? j[k] as T : fallback;
+    light = get('light', false, (_) => true);
+    showPrevious = get('showPrevious', false, (_) => true);
+    dailyVoice = get('dailyVoice', false, (_) => true);
+    language = get<String>('language', '', I18nCodes.has);
+    if (language!.isEmpty) language = null;
+    lessonLanguage = get('lessonLanguage', '', I18nCodes.has);
+    instrument = get('instrument', 'piano', instruments.containsKey);
+    difficulty = get('difficulty', 'easy', levels.containsKey);
+    intervalMode = get('intervalMode', 'find', (v) => v == 'find' || v == 'identify');
+    rootPc = get('rootPc', 0, (v) => v >= 0 && v < 12);
+    octave = get('octave', instruments[instrument]!.defaultOctave, (v) => v >= 1 && v <= 7);
+    a4 = get<num>('a4', 440, (v) => v >= 400 && v <= 480).toDouble();
+    player = Player.load();
+    applyLanguage();
+    // senza una scelta, inglesi e tedeschi leggono C D E
+    notation = get('notation', code == 'en' || code == 'de' ? 'en' : 'it', (v) => v == 'it' || v == 'en');
+  }
+
+  String get code {
+    if (language != null) return language!;
+    for (final l in WidgetsBinding.instance.platformDispatcher.locales) {
+      if (I18nCodes.has(l.languageCode)) return l.languageCode;
+    }
+    return 'en';
+  }
+
+  void applyLanguage() => setLanguage(code);
+
+  /// Cambia qualcosa, salva e avvisa le schermate.
+  void update(void Function() change) {
+    final before = code;
+    change();
+    if (before != code) applyLanguage();
+    Store.write(_key, {
+      'light': light, 'showPrevious': showPrevious, 'dailyVoice': dailyVoice, 'language': language ?? '', 'lessonLanguage': lessonLanguage, 'instrument': instrument,
+      'difficulty': difficulty, 'intervalMode': intervalMode, 'rootPc': rootPc, 'octave': octave, 'a4': a4, 'notation': notation,
+    });
+    notifyListeners();
+  }
+
+  void setInstrument(String id) => update(() {
+        instrument = id;
+        final m = instruments[id]!;
+        octave = difficulty == 'hard' ? [m.oct?.first ?? 2, m.defaultOctave - 1].reduce((a, b) => a > b ? a : b) : m.defaultOctave;
+      });
+
+  void setPlayer(String? id) {
+    player = Player(id)..save();
+    final sound = player.sound;
+    if (sound != null && sound != instrument) {
+      setInstrument(sound);
+    } else {
+      notifyListeners();
+    }
+  }
+}
+
+class I18nCodes {
+  static bool has(String c) => const ['en', 'it', 'fr', 'de', 'es', 'pt'].contains(c);
+}
+
+final settings = Settings();
+final stats = Stats();
+final progress = Progress();

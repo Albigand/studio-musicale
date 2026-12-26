@@ -38,7 +38,7 @@ ThemeData appTheme(bool light) {
     dividerTheme: DividerThemeData(color: p.border, space: 1),
     appBarTheme: AppBarTheme(
         backgroundColor: p.page, foregroundColor: p.primary, surfaceTintColor: Colors.transparent, titleTextStyle: TextStyle(fontFamily: 'Inter', fontSize: 17, fontWeight: FontWeight.w800, color: p.primary)),
-    navigationBarTheme: NavigationBarThemeData(backgroundColor: p.card, indicatorColor: amber.withValues(alpha: 0.2), surfaceTintColor: Colors.transparent, height: 66),
+    navigationBarTheme: NavigationBarThemeData(backgroundColor: p.card, indicatorColor: amber.withValues(alpha: 0.2), surfaceTintColor: Colors.transparent, height: 66, labelTextStyle: WidgetStatePropertyAll(TextStyle(fontFamily: 'Inter', fontSize: 11, letterSpacing: 0, fontWeight: FontWeight.w600, color: p.primary))),
     bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.card, surfaceTintColor: Colors.transparent, showDragHandle: true),
     sliderTheme: SliderThemeData(activeTrackColor: p.accent, thumbColor: p.accent, inactiveTrackColor: p.subtle, overlayColor: p.accent.withValues(alpha: 0.15)),
     switchTheme: SwitchThemeData(thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? ink : p.secondary), trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? amber : p.hover)),

@@ -42,6 +42,8 @@ class RhythmExercise extends Exercise {
 
   late final clock = StepClock(stepDur: () => 60 / bpm / meter.beat, onStep: _step, onTick: _tick, onStall: () {
     if (sub != RhythmSub.tap) return false;
+    tapResult = 'Premi «Inizia la Prova»';
+    say(Tone.neutral, 'Prova interrotta: il telefono è rimasto bloccato per un attimo e il conteggio non sarebbe stato giusto. Riprova.');
     stop();
     return true;
   });

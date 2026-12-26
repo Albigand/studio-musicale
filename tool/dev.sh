@@ -37,7 +37,7 @@ case "$cmd" in
               "TASTO torna") adb_ shell "input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; am start -n $PKG/.MainActivity" ;;
               "TASTO tocca") adb_ shell input tap "$x" "$y" ;;
               "TASTO servizi") adb_ shell "dumpsys activity services $PKG | grep -E 'isForeground|foregroundServiceType'; dumpsys notification --noredact | grep -A3 'pkg=$PKG' | head -8" >"$NIGHT/servizi.txt" ;;
-            esac </dev/null >/dev/null; done) & SHOTS=$!
+            esac </dev/null >/dev/null; done) >/dev/null 2>&1 & SHOTS=$!
             trap 'pkill -P $SHOTS 2>/dev/null; kill $SHOTS 2>/dev/null || true' EXIT
             for i in $(seq 1 120); do emu_on || { tail -5 "$NIGHT/emu.log"; echo "ESITO: EMULATORE CADUTO"; exit 1; }; adb_ logcat -d -s flutter:V AndroidRuntime:E >"$OUT"
               grep -q 'All tests passed!' "$OUT" && { grep -E 'NOTTE' "$OUT" | cut -c1-220 || true; echo "ESITO: VERDE"; exit 0; }

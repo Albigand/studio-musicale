@@ -986,5 +986,12 @@
   "Die Stimme der Lektionen ist künstlich, am Computer erzeugt.",
   "La voz de las lecciones es sintética, creada por ordenador.",
   "A voz das lições é sintética, criada por computador."
+ ],
+ "Prova interrotta: il telefono è rimasto bloccato per un attimo e il conteggio non sarebbe stato giusto. Riprova.": [
+  "Test interrupted: the phone froze for a moment and the score would have been wrong. Try again.",
+  "Essai interrompu : le téléphone s'est figé un instant et le résultat aurait été faux. Réessayez.",
+  "Versuch abgebrochen: Das Handy hing einen Moment und die Wertung wäre falsch gewesen. Versuch es noch mal.",
+  "Prueba interrumpida: el teléfono se quedó bloqueado un instante y el resultado no habría sido correcto. Inténtalo de nuevo.",
+  "Prova interrompida: o celular travou por um instante e o resultado não estaria certo. Tente de novo."
  ]
 }

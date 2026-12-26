@@ -102,6 +102,19 @@ void main() {
     s.dispose();
   });
 
+  testWidgets('«Suona a tempo»: se il telefono si blocca la prova si annulla e lo dice', (t) async {
+    final out = await openApp(t);
+    await open(t, 'rhythm');
+    final e = exerciseOf<RhythmExercise>(t)..setSub(RhythmSub.tap);
+    e.play();
+    await wait(t, 500);
+    final real = out.clock!;
+    out.clock = () => real() + 2; // due secondi persi in un colpo
+    await wait(t, 100);
+    expect((e.playing, e.message.startsWith('Prova interrotta')), (false, true));
+    await close(t);
+  });
+
   testWidgets('Voce: registro comodo, silenzio all\'ingresso, ottava ripristinata', (t) async {
     final out = await openApp(t);
     settings.setInstrument('flute');

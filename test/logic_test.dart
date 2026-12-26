@@ -149,6 +149,18 @@ void main() {
     expect(exportCode(p2, s2), fx['save']);
     expect(importCode('STUDIO1:rotto', p2, s2), isFalse);
     expect(importCode('', p2, s2), isFalse);
+    // testo ostile: niente di vuoto, enorme o senza forma deve entrare o rompere le pagine
+    String code(Object? v) => 'STUDIO1:${base64.encode(utf8.encode(jsonEncode(v)))}';
+    final before = jsonEncode(p2.toJson());
+    for (final bad in [code({}), code([]), code({'p': 1, 's': {}}), 'STUDIO1:${'A' * 2000000}']) {
+      expect(importCode(bad, p2, s2), isFalse);
+      expect(jsonEncode(p2.toJson()), before);
+    }
+    final p3 = Progress(), s3 = Stats();
+    expect(importCode(code({'p': {'topics': {'notes': {'tot': 3, 'last': '000'}, 'notes|1': {'tot': 1e300, 'ok': 'x', 'last': 7, 'name': [1]}}, 'days': {'2026-01-01': 'x'}}, 's': {'score': 1e300}}), p3, s3), isTrue);
+    p3.log(('notes', '1', 'Do'), true);
+    expect([for (final t in p3.topics()) (t.id, t.tot)], [('1', 1000000001)]);
+    expect(importCode(fx['save'], p2, s2), isTrue);
     // e resta dopo il riavvio
     expect(jsonEncode((Progress()..load()).toJson()), jsonEncode(p2.toJson()));
   });

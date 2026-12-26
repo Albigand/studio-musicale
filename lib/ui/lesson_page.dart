@@ -21,10 +21,11 @@ class LessonPage extends StatefulWidget {
   State<LessonPage> createState() => LessonPageState();
 }
 
-class LessonPageState extends State<LessonPage> with SingleTickerProviderStateMixin {
+class LessonPageState extends State<LessonPage> {
   late final player = LessonPlayer(widget.lesson)..play();
   Duration _before = Duration.zero;
-  late final Ticker _ticker = createTicker((now) {
+  // non quello del mixin: si ferma quando un'altra pagina copre questa, cioè a schermo intero
+  late final Ticker _ticker = Ticker((now) {
     player.tick((now - _before).inMicroseconds / 1e6);
     _before = now;
   });
@@ -77,12 +78,12 @@ class LessonPageState extends State<LessonPage> with SingleTickerProviderStateMi
                 appBar: AppBar(title: T(lessonCategories[l.category]!)),
                 body: KeepAwake(
                     on: player.playing,
-                    child: LayoutBuilder(
+                    child: SafeArea(top: false, bottom: false, child: LayoutBuilder(
                         builder: (context, box) => Center(
                             child: ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 720),
-                                child: ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
-                                  Center(child: SizedBox(height: (box.maxHeight - 116).clamp(240, 900), child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LessonVideo(player)))),
+                                child: ListView(padding: EdgeInsets.fromLTRB(16, 0, 16, 32 + MediaQuery.paddingOf(context).bottom), children: [
+                                  Center(child: ConstrainedBox(constraints: BoxConstraints(maxHeight: (box.maxHeight - 116).clamp(240, 900)), child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LessonVideo(player)))),
                                   LessonControls(player, onFull: () => _full(context)),
                                   if (player.silent)
                                     Padding(padding: const EdgeInsets.only(bottom: 8), child: T('L\'audio di questa lezione non si apre. Intanto puoi seguire i sottotitoli.', size: 13, color: context.c.accent)),
@@ -96,25 +97,52 @@ class LessonPageState extends State<LessonPage> with SingleTickerProviderStateMi
                                   LabeledRow('Lingua dei video', child: Pills<String>(align: WrapAlignment.start, raw: true, items: I18n.languages, value: code, onPick: player.setLanguage)),
                                   const SectionTitle('Testo'),
                                   _Transcript(player),
-                                ]))))));
+                                ])))))));
           }));
 
   Future<void> _full(BuildContext context) async {
+    // il video è verticale: di traverso sarebbe un francobollo
+    unawaited(SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]));
     unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky));
     await Navigator.of(context).push(PageRouteBuilder<void>(pageBuilder: (_, _, _) => _FullScreen(player), transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: child)));
+    unawaited(SystemChrome.setPreferredOrientations([]));
     unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
   }
 }
 
 /// Testo della lezione: si tocca una frase per andarci.
-class _Transcript extends StatelessWidget {
+class _Transcript extends StatefulWidget {
   const _Transcript(this.player);
   final LessonPlayer player;
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder(
-      valueListenable: player.time,
-      builder: (context, t, _) {
-        final l = player.lesson, now = Scene.at(l, player.lang, t).i;
+  State<_Transcript> createState() => _TranscriptState();
+}
+
+class _TranscriptState extends State<_Transcript> {
+  LessonPlayer get player => widget.player;
+  late int _now = _scene();
+  int _scene() => Scene.at(player.lesson, player.lang, player.time.value).i;
+
+  /// Il tempo cambia a ogni fotogramma, la frase evidenziata ogni tanto.
+  void _move() {
+    if (_scene() != _now) setState(() => _now = _scene());
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    player.time.addListener(_move);
+  }
+
+  @override
+  void dispose() {
+    player.time.removeListener(_move);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+        final l = player.lesson, now = _now = _scene();
         return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           for (var i = 0; i < l.scenes.length; i++)
             Semantics(
@@ -133,7 +161,7 @@ class _Transcript extends StatelessWidget {
                         decoration: BoxDecoration(color: i == now ? amber.withValues(alpha: 0.14) : null, borderRadius: BorderRadius.circular(12)),
                         child: Text(l.say(player.lang, i), style: TextStyle(fontSize: 14, height: 1.4, color: i == now ? context.c.primary : context.c.secondary))))),
         ]);
-      });
+  }
 }
 
 class LessonVideo extends StatelessWidget {
@@ -150,28 +178,28 @@ class LessonVideo extends StatelessWidget {
           child: GestureDetector(
               onTap: player.toggle,
               child: Stack(fit: StackFit.expand, children: [
-                RepaintBoundary(child: CustomPaint(painter: _Painter(player.lesson, player.lang, player.time, lessons.captions), isComplex: true, willChange: player.playing)),
+                RepaintBoundary(child: CustomPaint(painter: _Painter(player.lesson, player.lang, player.time, lessons.captions, MediaQuery.disableAnimationsOf(context)), isComplex: true, willChange: player.playing)),
                 if (!player.playing)
                   Center(child: Container(width: 76, height: 76, decoration: const BoxDecoration(color: amber, shape: BoxShape.circle), child: const Icon(Icons.play_arrow_rounded, size: 48, color: ink))),
               ]))));
 }
 
 class _Painter extends CustomPainter {
-  _Painter(this.lesson, this.lang, this.time, this.captions) : super(repaint: time);
+  _Painter(this.lesson, this.lang, this.time, this.captions, this.still) : super(repaint: time);
   final Lesson lesson;
   final String lang;
   final ValueNotifier<double> time;
-  final bool captions;
+  final bool captions, still;
   @override
   void paint(Canvas canvas, Size size) {
     canvas
       ..clipRect(Offset.zero & size)
       ..scale(size.width / sheetW, size.height / sheetH);
-    drawFrame(canvas, lesson, lang, time.value, captions: captions);
+    drawFrame(canvas, lesson, lang, time.value, captions: captions, still: still);
   }
 
   @override
-  bool shouldRepaint(_Painter old) => old.lesson != lesson || old.lang != lang || old.captions != captions;
+  bool shouldRepaint(_Painter old) => old.lesson != lesson || old.lang != lang || old.captions != captions || old.still != still;
 }
 
 class LessonControls extends StatefulWidget {
@@ -197,7 +225,7 @@ class _LessonControlsState extends State<LessonControls> {
                     const SizedBox(width: 12),
                     Text(clockText(t), textScaler: TextScaler.noScaling, style: small),
                     Expanded(
-                        child: Semantics(label: tr('Posizione nel video'), child: Slider(
+                        child: Named('Posizione nel video', child: Slider(
                             semanticFormatterCallback: clockText,
                             max: p.duration,
                             value: t.clamp(0, p.duration),

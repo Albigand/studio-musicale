@@ -69,7 +69,7 @@ class MetroPage extends StatelessWidget {
         const SizedBox(width: 6),
         nudge(5),
       ]),
-      Semantics(label: tr('Velocità del metronomo'), child: Slider(value: m.bpm.toDouble(), min: 20, max: 300, onChanged: m.setBpm, semanticFormatterCallback: (v) => '${v.round()} BPM')),
+      Named('Velocità del metronomo', child: Slider(value: m.bpm.toDouble(), min: 20, max: 300, onChanged: m.setBpm, semanticFormatterCallback: (v) => '${v.round()} BPM')),
       T(m.tapInfo, size: 12, color: context.c.muted, align: TextAlign.center),
       const SizedBox(height: 12),
       ...switch (m.mode) {

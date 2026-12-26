@@ -31,7 +31,6 @@ Future<FakeOut> openApp(WidgetTester t, {Size size = const Size(390, 844), doubl
   await t.runAsync(() => startUp(out, clock));
   settings.language = language;
   settings.applyLanguage();
-  settings.notation = language == 'en' || language == 'de' ? 'en' : 'it';
   shellTab.value = 0;
   await t.pumpWidget(const StudioApp());
   await t.pump();

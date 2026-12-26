@@ -13,10 +13,8 @@ class InfoPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final body = TextStyle(fontSize: 14, height: 1.5, color: context.c.secondary);
-    return Scaffold(
-        appBar: AppBar(title: T(id)),
-        body: SelectionArea(
-            child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
+    return SelectionArea(
+        child: SubPage(id, children: [
           for (final s in infoPages[id]!)
             if (s.startsWith('# '))
               Padding(padding: const EdgeInsets.only(top: 18, bottom: 6), child: Semantics(header: true, child: T(s.substring(2), size: 16, weight: FontWeight.w800)))
@@ -29,7 +27,7 @@ class InfoPage extends StatelessWidget {
                   ]))
             else
               Padding(padding: const EdgeInsets.only(bottom: 8), child: Rich(s, style: body)),
-        ])));
+        ]));
   }
 }
 
@@ -72,9 +70,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const T('Suggerimenti')),
-      body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
+  Widget build(BuildContext context) => SubPage('Suggerimenti', children: [
         T('Hai trovato un errore, o ti manca un esercizio? Scrivimelo qui.', size: 14, color: context.c.secondary),
         const SizedBox(height: 12),
         Select<String>('Tipo di messaggio', items: {for (final x in _types) x: x}, value: _type, onPick: (v) => setState(() => _type = v)),
@@ -88,5 +84,5 @@ class _FeedbackPageState extends State<FeedbackPage> {
         Semantics(liveRegion: true, child: T(_status.isEmpty ? 'Niente viene spedito in automatico: il messaggio parte solo quando lo invii tu.' : _status, size: 13, color: _status.isEmpty ? context.c.muted : context.c.accent)),
         const SizedBox(height: 8),
         SelectableText(contactEmail, style: TextStyle(fontSize: 13, color: context.c.secondary)),
-      ]));
+      ]);
 }

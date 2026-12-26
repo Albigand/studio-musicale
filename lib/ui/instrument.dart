@@ -329,7 +329,7 @@ const _markColors = {
   Mark.wrong: ([0xFFEF4444, 0xFFDC2626], 0xFFFFFFFF),
   Mark.hint: ([0xFFFEF08A, 0xFFFACC15], 0xFF111827),
 };
-const _markNames = {Mark.root: 'evidenziata', Mark.correct: 'giusta', Mark.wrong: 'sbagliata', Mark.hint: 'risposta corretta'};
+const markNames = {Mark.root: 'evidenziata', Mark.correct: 'giusta', Mark.wrong: 'sbagliata', Mark.hint: 'risposta corretta'};
 
 class _Key extends StatelessWidget {
   const _Key({required this.spot, required this.layout, required this.mark, required this.pressed, required this.previous, required this.disabled, required this.faded, required this.onTap});
@@ -406,7 +406,7 @@ class _Key extends StatelessWidget {
       button: true,
       enabled: !disabled,
       label: midiName(spot.midi),
-      value: mark == null ? null : tr(_markNames[mark]!),
+      value: mark == null ? null : tr(markNames[mark]!),
       onTap: disabled ? null : onTap,
       excludeSemantics: true,
       child: GestureDetector(

@@ -39,19 +39,21 @@ const infoPages = <String, List<String>>{
     'Alza il volume dei contenuti multimediali, non quello della suoneria, e controlla che il telefono non sia collegato a cuffie o casse Bluetooth.',
   ],
   'Privacy': [
+    'Informativa dell\'app Studio Musicale, aggiornata il 26 dicembre 2026.',
     'Titolare del trattamento: <strong>$author</strong>. Contatto: <strong>$contactEmail</strong>.',
     '# In breve',
     '- Non serve registrarsi e non vengono chiesti dati personali.',
     '- L\'app non contiene pubblicità, statistiche d\'uso o strumenti che seguono chi la usa.',
     '- L\'app funziona senza Internet e non invia nulla.',
     '# Cosa resta sul tuo telefono',
-    'Punteggi, progressi, lezioni viste, strumento e lingua scelti, ritmi superati e salvati, La di riferimento, taratura del ritardo e tema chiaro o scuro sono salvati nella memoria dell\'app, solo per farteli ritrovare. Non vengono trasmessi a nessuno e non entrano nelle copie di sicurezza automatiche. Se disinstalli l\'app si cancellano: per tenerli, copia prima il salvataggio.',
+    'Punteggi, progressi, programma del giorno, lezioni viste, strumento e lingua scelti, ritmi superati e salvati, preferenze di suono, video e accordatore, taratura del ritardo e tema chiaro o scuro sono salvati nella memoria dell\'app, solo per farteli ritrovare. L\'app non li trasmette a nessuno. Cambiando telefono, Android può copiarli su quello nuovo.',
+    'Puoi cancellarli quando vuoi con «Cancella i dati salvati», nelle Impostazioni: resta solo la lingua. Se disinstalli l\'app si cancellano: per tenerli, copia prima il salvataggio.',
     '# Microfono',
     'Si attiva solo in «Intonazione Voce», «Accordatore» e negli esercizi di canto del giorno, dopo il tuo consenso. L\'audio è analizzato in tempo reale sul telefono per calcolare l\'altezza della nota: non viene registrato né inviato.',
     '# Notifiche',
     'Servono solo a mostrare il pulsante «Ferma» quando il metronomo suona a schermo spento. Se non le permetti, il metronomo funziona lo stesso.',
     '# Se mi scrivi',
-    'Se invii un suggerimento ricevo il tuo indirizzo email e il testo del messaggio. Li uso solo per risponderti e migliorare l\'app, e li conservo per il tempo necessario. La base giuridica è la tua richiesta di contatto.',
+    'Se invii un suggerimento ricevo il tuo indirizzo email e il testo del messaggio. Li uso solo per risponderti e migliorare l\'app, e li cancello quando la conversazione è finita. La base giuridica è la tua richiesta di contatto.',
     '# I tuoi diritti',
     'Puoi chiedere accesso, correzione o cancellazione dei tuoi dati, e opporti al loro uso, scrivendo al contatto indicato sopra. Puoi anche rivolgerti al Garante per la protezione dei dati personali (garanteprivacy.it).',
   ],
@@ -80,5 +82,5 @@ const _mit =
 void registerLicenses() => LicenseRegistry.addLicense(() async* {
       yield LicenseEntryWithLineBreaks(['Inter'], await rootBundle.loadString('assets/licenses/inter-ofl.txt'));
       yield const LicenseEntryWithLineBreaks(['Feather Icons'], 'The MIT License (MIT)\n\nCopyright (c) 2013-2023 Cole Bemis\n\n$_mit');
-      yield const LicenseEntryWithLineBreaks(['Supertonic 3'], 'Synthetic voice of the lessons, © Supertone Inc., OpenRAIL-M license.\n\nhttps://huggingface.co/Supertone');
+      yield LicenseEntryWithLineBreaks(['Supertonic 3'], 'Model used to generate the synthetic voice of the lessons. © Supertone Inc.\nhttps://huggingface.co/Supertone/supertonic-3\n\n${await rootBundle.loadString('assets/licenses/supertonic-openrail.txt')}');
     });

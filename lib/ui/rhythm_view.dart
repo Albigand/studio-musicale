@@ -11,6 +11,7 @@ import '../core/rhythm.dart';
 import '../features/metro.dart';
 import '../features/rhythm.dart';
 import 'exercise_view.dart';
+import 'instrument.dart' show markNames;
 import 'metro_page.dart';
 import 'shell.dart';
 import 'theme.dart';
@@ -257,10 +258,12 @@ class _Strip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = e.steps, cols = n <= 8 ? n : n.isEven && n <= 16 ? n ~/ 2 : n % 3 == 0 && n <= 24 ? n ~/ (n / 8).ceil() : 8;
+    int step() => e.playing && e.clock.heardStep >= 0 ? e.clock.heardStep.floor() % n : -1;
     return Frames(
         on: e.playing,
+        watch: step,
         builder: (context) {
-          final now = e.playing && e.clock.heardStep >= 0 ? e.clock.heardStep.floor() % n : -1;
+          final now = step();
           Widget cell(bool main, int i) {
             final on = (main ? e.a : e.b)[i], mark = main ? e.marks?.elementAt(i) : null, color = main ? colorA : colorB;
             final fill = switch (mark) { Mark.correct => const Color(0xFF34D399), Mark.wrong => const Color(0xFFF87171), Mark.hint => const Color(0xFFFDE047), _ => on ? color : context.c.well };
@@ -268,6 +271,7 @@ class _Strip extends StatelessWidget {
                 child: Semantics(
                     button: true,
                     toggled: on,
+                    value: mark == null ? null : tr(markNames[mark]!),
                     label: tr('${main ? 'Voce principale' : 'Seconda voce'}, passo ${i + 1}'),
                     onTap: () => e.toggleStep(main, i),
                     excludeSemantics: true,
@@ -277,10 +281,16 @@ class _Strip extends StatelessWidget {
                         child: Padding(
                             padding: EdgeInsets.fromLTRB(e.isStrong(i) && i % cols != 0 ? 5 : 1.5, 2, 1.5, 2),
                             child: Container(
-                                height: 40,
+                                height: 44,
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(9), border: Border.all(width: i == now ? 3 : 1, color: i == now ? context.c.primary : e.isPulse(i) ? context.c.muted : context.c.border)),
-                                child: main ? Text('${i + 1}', textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 12, fontWeight: e.isPulse(i) ? FontWeight.w800 : FontWeight.w500, color: on || mark != null ? ink : context.c.secondary)) : null)))));
+                                child: main
+                                    ? Column(mainAxisSize: MainAxisSize.min, children: [
+                                        Text('${i + 1}', textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 12, fontWeight: e.isPulse(i) ? FontWeight.w800 : FontWeight.w500, color: on || mark != null ? ink : context.c.secondary)),
+                                        // l'esito non può stare solo nel colore
+                                        if (mark != null) Icon(switch (mark) { Mark.wrong => Icons.close, Mark.hint => Icons.priority_high, _ => Icons.check }, size: 14, color: ink),
+                                      ])
+                                    : null)))));
           }
 
           return Column(children: [
@@ -375,46 +385,16 @@ class _Library extends StatelessWidget {
             for (final r in all)
               if (r.group == g.key) ...[
                 Pill(e.pick == 'mix' && g.key == 'meters' ? '${tr(r.name)}  ${r.meter}' : tr(r.name), raw: true, on: r.id == e.rhythm.id, onTap: () => e.choose(r)),
-                if (g.key == 'mine') _Delete(r, () {
-                  RhythmStore.remove(r);
-                  e.refresh();
-                }),
+                if (g.key == 'mine')
+                  ConfirmButton('Elimina ${r.name}', key: ValueKey(r.id), confirm: 'Elimino?', compact: true, onConfirm: () {
+                    RhythmStore.remove(r);
+                    e.refresh();
+                  }),
               ],
           ]),
         ],
     ]);
   }
-}
-
-class _Delete extends StatefulWidget {
-  _Delete(this.r, this.onConfirm) : super(key: ValueKey(r.id));
-  final RhythmDef r;
-  final VoidCallback onConfirm;
-  @override
-  State<_Delete> createState() => _DeleteState();
-}
-
-class _DeleteState extends State<_Delete> {
-  bool _ask = false;
-  Timer? _calm;
-  void _tap() {
-    if (_ask) return widget.onConfirm();
-    setState(() => _ask = true); // due tocchi, come per il Reset
-    _calm = Timer(const Duration(seconds: 3), () => setState(() => _ask = false));
-  }
-
-  @override
-  void dispose() {
-    _calm?.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => Tap(
-      label: _ask ? 'Elimino?' : 'Elimina ${widget.r.name}',
-      onTap: _tap,
-      color: _ask ? const Color(0xFFDC2626) : null,
-      child: _ask ? const T('Elimino?', size: 13, weight: FontWeight.w700, color: Colors.white) : Icon(Icons.delete_outline, size: 20, color: context.c.primary));
 }
 
 class _Share extends StatefulWidget {

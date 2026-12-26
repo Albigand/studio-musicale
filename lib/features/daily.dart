@@ -18,7 +18,16 @@ typedef DailyResult = ({bool review, int ok, int tot, int minutes, List<(DailyBl
 /// Programma di oggi: resta lo stesso per tutto il giorno, finché non cambiano strumento, corde o canto.
 class DailyPlan {
   static const _key = 'studioDaily_v1';
-  static DailyResult? last;
+  static DailyResult? _last;
+  static String _lastDay = '';
+
+  /// Risultato appena ottenuto: dopo mezzanotte non riguarda più il programma mostrato.
+  static DailyResult? get last => _lastDay == dayKey() ? _last : null;
+  static void forget() => _last = null;
+  static void remember(DailyResult r) {
+    _last = r;
+    _lastDay = dayKey();
+  }
 
   static List<DailyBlock> today() {
     final s = Store.map(_key), day = dayKey(), player = settings.player, voice = settings.dailyVoice, who = '${player.id ?? 'any'}${Strings.count(player.id)}';
@@ -60,7 +69,8 @@ class DailySession extends ChangeNotifier {
   final List<List<int>> results;
   final _t0 = DateTime.now();
   int i = 0, done = 0;
-  Timer? _timer;
+  Timer? _timer, _fresh;
+
   /// In secondo piano niente deve partire da solo, microfono compreso: al ritorno c'è «Prossimo blocco».
   late final AppLifecycleListener _life;
   Exercise? exercise;
@@ -91,6 +101,8 @@ class DailySession extends ChangeNotifier {
   void _open() {
     done = 0;
     final e = exercise = _create(block, _answered);
+    _fresh?.cancel();
+    _fresh = Timer(const Duration(milliseconds: 600), () {});
     // il canto comincia da sé: senza microfono non si può rispondere
     if (e is VoiceExercise) {
       e.next(autoPlay: false);
@@ -110,10 +122,20 @@ class DailySession extends ChangeNotifier {
       exercise!.last = true;
       if (ok) _timer = Timer(const Duration(milliseconds: 1700), next); // se è sbagliata si lascia il tempo di guardare
     } else if (ok && const {'rhythm', 'pulse', 'cadence'}.contains(block.mode)) {
-      _timer = Timer(const Duration(milliseconds: 3200), () => exercise!.next(byButton: true));
+      final e = exercise!;
+      e.advanceIn(3200, () => e.next(byButton: true)); // chi preme «Prossimo» prima lo annulla
     }
     // l'esercizio sta ancora aggiornando i suoi messaggi
     scheduleMicrotask(notifyListeners);
+  }
+
+  /// Pulsante della barra: un doppio tocco su «Prossimo blocco» non deve saltare anche quello appena aperto.
+  void skip() => _fresh?.isActive ?? false ? null : next();
+
+  /// Tutto fermo mentre si chiede se interrompere.
+  void hold() {
+    _timer?.cancel();
+    exercise?.pause();
   }
 
   void next() {
@@ -141,16 +163,19 @@ class DailySession extends ChangeNotifier {
   void _finish() {
     progress.weighted = false;
     final ok = results.fold(0, (s, r) => s + r[0]), tot = results.fold(0, (s, r) => s + r[1]);
-    result = DailyPlan.last = (review: review, ok: ok, tot: tot, minutes: max(1, jsRound(DateTime.now().difference(_t0).inSeconds / 60)), rows: [for (final (k, b) in blocks.indexed) (b, results[k])]);
-    if (review || tot == 0) return;
-    final day = dayKey(), old = progress.daily[day];
-    if (old == null || old[1] == 0 || ok / tot >= old[0] / old[1]) progress.daily[day] = [ok, tot];
+    final r = result = (review: review, ok: ok, tot: tot, minutes: max(1, jsRound(DateTime.now().difference(_t0).inSeconds / 60)), rows: [for (final (k, b) in blocks.indexed) (b, results[k])]);
+    DailyPlan.remember(r);
+    if (!review && tot > 0) {
+      final day = dayKey(), old = progress.daily[day];
+      if (old == null || old[1] == 0 || ok / tot >= old[0] / old[1]) progress.daily[day] = [ok, tot];
+    }
     progress.save();
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _fresh?.cancel();
     _life.dispose();
     progress.weighted = false;
     exercise?.pause();

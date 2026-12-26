@@ -48,7 +48,8 @@ Future<void> clearAllData() async {
   metro.stop();
   await Store.clear();
   await _loadSaved();
-  DailyPlan.last = null;
+  DailyPlan.forget();
+  synth.extraDelay = 0;
   settings.update(() => settings.language = code);
 }
 
@@ -95,6 +96,8 @@ class StudioApp extends StatefulWidget {
 }
 
 class _StudioAppState extends State<StudioApp> {
+  // creati una volta sola: un tema nuovo a ogni impostazione farebbe ridisegnare tutta l'app per 200 ms
+  static final _dark = appTheme(false), _light = appTheme(true);
   String _shown = '${lang.code}$notation';
   @override
   void initState() {
@@ -127,7 +130,7 @@ class _StudioAppState extends State<StudioApp> {
   Widget build(BuildContext context) => MaterialApp(
       title: 'Studio Musicale',
       debugShowCheckedModeBanner: false,
-      theme: appTheme(settings.light),
+      theme: settings.light ? _light : _dark,
       locale: Locale(lang.code),
       supportedLocales: [for (final l in I18n.languages.keys) Locale(l)],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,

@@ -68,8 +68,7 @@ class PulseView extends StatelessWidget {
               // altezza riservata: i testi cambiano mentre si accelera
               ConstrainedBox(constraints: BoxConstraints(minHeight: MediaQuery.textScalerOf(context).scale(13) * 5.5), child: T(text.text, size: 13, color: context.c.secondary, align: TextAlign.center)),
               if (!song && !e.hidden)
-                Semantics(
-                    label: tr('Velocità: da 1 a 1000 colpi al secondo (60 – 60.000 BPM)'),
+                Named('Velocità: da 1 a 1000 colpi al secondo (60 – 60.000 BPM)',
                     child: Slider(value: (log(e.gliding ? low : e.low) / ln10).clamp(0, 3), max: 3, onChanged: (v) => e.setLow(pow(10, v).toDouble()), semanticFormatterCallback: (_) => text.big)),
             ]);
           }),

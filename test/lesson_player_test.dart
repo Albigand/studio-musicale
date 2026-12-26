@@ -111,6 +111,9 @@ void main() {
       await t.tap(find.byIcon(Icons.fullscreen));
       await wait(t, 500);
       await shot('lezione_intero');
+      final before = p.time.value;
+      await wait(t, 1000);
+      expect(p.time.value, greaterThan(before + 0.8), reason: 'a schermo intero il video deve andare avanti');
       await t.tap(find.byIcon(Icons.fullscreen_exit));
       await wait(t, 500);
       p.pause();

@@ -45,12 +45,11 @@ class _TodayTabState extends State<TodayTab> {
           const SizedBox(height: 12),
           Panel(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Icon(Icons.local_fire_department, color: n > 0 ? context.c.accent : context.c.muted),
-              const SizedBox(width: 8),
-              Expanded(child: T(n > 0 ? '$n ${n == 1 ? 'giorno' : 'giorni'} di fila' : 'Comincia oggi la tua serie di giorni', weight: FontWeight.w800)),
+            Ends(
+              icon: Icon(Icons.local_fire_department, color: n > 0 ? context.c.accent : context.c.muted),
+              T(n > 0 ? '$n ${n == 1 ? 'giorno' : 'giorni'} di fila' : 'Comincia oggi la tua serie di giorni', weight: FontWeight.w800),
               T('Circa ${DailyPlan.minutes(plan)} minuti', size: 12, color: context.c.secondary),
-            ]),
+            ),
             const SizedBox(height: 14),
             const T('Dieci minuti, cinque esercizi', size: 20, weight: FontWeight.w800),
             const SizedBox(height: 4),
@@ -59,15 +58,13 @@ class _TodayTabState extends State<TodayTab> {
             for (final (i, b) in plan.indexed)
               Padding(
                   padding: const EdgeInsets.symmetric(vertical: 7),
-                  child: Row(children: [
-                    Icon(blockIcon(b), color: context.c.accent, size: 22),
-                    const SizedBox(width: 12),
-                    Expanded(child: T('${i + 1}. ${tr(b.title)}', raw: true, size: 14, weight: FontWeight.w700)),
-                    const SizedBox(width: 8),
+                  child: Ends(
+                    icon: Icon(blockIcon(b), color: context.c.accent, size: 22),
+                    T('${i + 1}. ${tr(b.title)}', raw: true, size: 14, weight: FontWeight.w700),
                     T('${b.n} domande', size: 12, color: context.c.muted),
-                  ])),
+                  )),
             const SizedBox(height: 10),
-            SizedBox(width: double.infinity, child: PrimaryButton(done == null ? 'Inizia' : 'Rifallo', icon: done == null ? Icons.play_arrow : Icons.replay, onTap: () => startDaily(context, plan))),
+            SizedBox(width: double.infinity, child: PrimaryButton(done == null ? 'Inizia' : 'Rifallo', icon: done == null ? Icons.play_arrow : Icons.replay, onTap: () => startDaily(context, DailyPlan.today()))),
             if (done != null && last == null)
               Padding(padding: const EdgeInsets.only(top: 10), child: T('Oggi l\'hai già fatto: ${done[0]} su ${done[1]}. Torna domani per uno nuovo, oppure rifallo.', size: 13, weight: FontWeight.w700, color: context.c.good)),
           ])),
@@ -85,7 +82,7 @@ class _TodayTabState extends State<TodayTab> {
       });
 }
 
-Future<void> startDaily(BuildContext context, List<DailyBlock> blocks, {bool review = false}) => openPage(context, DailyPage(blocks, review: review));
+Future<void> startDaily(BuildContext context, List<DailyBlock> blocks, {bool review = false}) => openPage(context, DailyPage(DailySession(blocks, review: review)));
 
 class ResultPanel extends StatelessWidget {
   const ResultPanel(this.r, {super.key});
@@ -111,15 +108,14 @@ class ResultPanel extends StatelessWidget {
 
 /// Allenamento in corso: barra in alto, esercizio sotto.
 class DailyPage extends StatefulWidget {
-  const DailyPage(this.blocks, {super.key, this.review = false});
-  final List<DailyBlock> blocks;
-  final bool review;
+  const DailyPage(this.session, {super.key});
+  final DailySession session;
   @override
   State<DailyPage> createState() => DailyPageState();
 }
 
 class DailyPageState extends State<DailyPage> {
-  late final session = DailySession(widget.blocks, review: widget.review);
+  DailySession get session => widget.session;
   bool _leaving = false;
 
   @override
@@ -130,6 +126,7 @@ class DailyPageState extends State<DailyPage> {
 
   Future<void> _leave() async {
     final nav = Navigator.of(context);
+    session.hold();
     final ok = session.result != null ||
         session.fraction == 0 ||
         await showDialog<bool>(
@@ -145,7 +142,7 @@ class DailyPageState extends State<DailyPage> {
             true;
     if (!ok || !mounted || _leaving) return;
     setState(() => _leaving = true);
-    session.exercise?.pause();
+    session.hold();
     nav.pop();
   }
 
@@ -173,14 +170,14 @@ class DailyPageState extends State<DailyPage> {
           }));
 
   Widget _bar(BuildContext context) => Column(children: [
-        Row(children: [
-          Expanded(child: T('Blocco ${session.i + 1} di ${session.blocks.length} · ${session.done}/${session.block.n}', size: 13, weight: FontWeight.w700, color: context.c.secondary)),
-          Pill(session.full ? (session.i == session.blocks.length - 1 ? 'Vedi il risultato' : 'Prossimo blocco') : 'Salta blocco', on: session.full, onTap: session.next),
-        ]),
+        Ends(
+          T('Blocco ${session.i + 1} di ${session.blocks.length} · ${session.done}/${session.block.n}', size: 13, weight: FontWeight.w700, color: context.c.secondary),
+          Pill(session.full ? (session.i == session.blocks.length - 1 ? 'Vedi il risultato' : 'Prossimo blocco') : 'Salta blocco', on: session.full, onTap: session.skip),
+        ),
         const SizedBox(height: 8),
         Semantics(
             label: tr('Avanzamento'),
             value: '${(session.fraction * 100).round()}%',
-            child: ClipRRect(borderRadius: BorderRadius.circular(6), child: LinearProgressIndicator(minHeight: 8, value: session.fraction, color: amber, backgroundColor: context.c.well))),
+            child: ClipRRect(borderRadius: BorderRadius.circular(6), child: LinearProgressIndicator(minHeight: 8, value: session.fraction, color: context.c.accent, backgroundColor: context.c.hover))),
       ]);
 }

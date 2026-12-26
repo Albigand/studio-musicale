@@ -37,11 +37,9 @@ class PlayerPicker extends StatelessWidget {
 class MinePage extends StatelessWidget {
   const MinePage({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const T('Il Mio Strumento')),
-      body: ListenableBuilder(
+  Widget build(BuildContext context) => ListenableBuilder(
           listenable: settings,
-          builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
+          builder: (context, _) => SubPage('Il Mio Strumento', children: [
                 const SectionTitle('Che strumento suoni?'),
                 const PlayerPicker(),
                 const SizedBox(height: 6),
@@ -53,5 +51,5 @@ class MinePage extends StatelessWidget {
                       title: data['generators'][g]['title'],
                       info: data['generators'][g]['info'],
                       onTap: () => openPage(context, ExercisePage(title: data['generators'][g]['title'], create: () => MineExercise(gen: g), options: const {Opt.difficulty}))),
-              ])));
+              ]));
 }

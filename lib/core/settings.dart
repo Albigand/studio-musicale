@@ -35,9 +35,8 @@ class Settings extends ChangeNotifier {
     octave = get('octave', instruments[instrument]!.defaultOctave, (v) => v >= 1 && v <= 7);
     a4 = get<num>('a4', 440, (v) => v >= 380 && v <= 480).toDouble();
     player = Player.load();
+    _notation = get<String>('notation', '', (v) => v == 'it' || v == 'en');
     applyLanguage();
-    // senza una scelta, inglesi e tedeschi leggono C D E
-    notation = get('notation', code == 'en' || code == 'de' ? 'en' : 'it', (v) => v == 'it' || v == 'en');
   }
 
   String get code {
@@ -48,7 +47,10 @@ class Settings extends ChangeNotifier {
     return 'en';
   }
 
-  void applyLanguage() => setLanguage(code);
+  void applyLanguage() {
+    setLanguage(code);
+    music.notation = _notation.isNotEmpty ? _notation : code == 'en' || code == 'de' ? 'en' : 'it';
+  }
 
   /// Cambia qualcosa, salva e avvisa le schermate.
   void update(void Function() change) {
@@ -57,14 +59,15 @@ class Settings extends ChangeNotifier {
     if (before != code) applyLanguage();
     Store.write(_key, {
       'light': light, 'showPrevious': showPrevious, 'dailyVoice': dailyVoice, 'language': language ?? '', 'lessonLanguage': lessonLanguage, 'instrument': instrument,
-      'difficulty': difficulty, 'intervalMode': intervalMode, 'rootPc': rootPc, 'octave': octave, 'a4': a4, 'notation': notation,
+      'difficulty': difficulty, 'intervalMode': intervalMode, 'rootPc': rootPc, 'octave': octave, 'a4': a4, 'notation': _notation,
     });
     notifyListeners();
   }
 
-  /// Notazione delle note: Do Re Mi oppure C D E.
+  /// Notazione delle note: Do Re Mi oppure C D E. Senza una scelta segue la lingua: inglesi e tedeschi leggono C D E.
+  String _notation = '';
   String get notation => music.notation;
-  set notation(String v) => music.notation = v;
+  set notation(String v) => music.notation = _notation = v;
 
   void setInstrument(String id) => update(() {
         instrument = id;

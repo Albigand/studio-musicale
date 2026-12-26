@@ -265,7 +265,7 @@ void main() {
       await look('progressi');
       await close(t);
 
-      await push(DailyPage(DailyPlan.today()));
+      await push(DailyPage(DailySession(DailyPlan.today())));
       await look('programma');
       t.state<DailyPageState>(find.byType(DailyPage)).session
         ..results.first[0] = 1

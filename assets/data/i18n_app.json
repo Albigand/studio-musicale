@@ -532,13 +532,6 @@
   "Qué queda en tu teléfono",
   "O que fica no seu celular"
  ],
- "Punteggi, progressi, lezioni viste, strumento e lingua scelti, ritmi superati e salvati, La di riferimento, taratura del ritardo e tema chiaro o scuro sono salvati nella memoria dell'app, solo per farteli ritrovare. Non vengono trasmessi a nessuno e non entrano nelle copie di sicurezza automatiche. Se disinstalli l'app si cancellano: per tenerli, copia prima il salvataggio.": [
-  "Scores, progress, watched lessons, chosen instrument and language, passed and saved rhythms, reference A, delay calibration and light or dark theme are saved in the app's storage, only so you find them again. They are never sent to anyone and aren't included in automatic backups. Uninstalling the app deletes them: to keep them, copy the backup first.",
-  "Scores, progrès, leçons vues, instrument et langue choisis, rythmes réussis et enregistrés, La de référence, calibrage du retard et thème clair ou sombre sont gardés dans la mémoire de l'application, uniquement pour vous les restituer. Ils ne sont transmis à personne et ne sont pas inclus dans les sauvegardes automatiques. Si vous désinstallez l'application, ils sont effacés : pour les garder, copiez d'abord la sauvegarde.",
-  "Punkte, Fortschritt, gesehene Lektionen, gewähltes Instrument und Sprache, geschaffte und gespeicherte Rhythmen, Kammerton, Verzögerungskalibrierung und helles oder dunkles Design werden im Speicher der App abgelegt, nur damit du sie wiederfindest. Sie werden an niemanden übertragen und sind nicht in automatischen Backups enthalten. Beim Deinstallieren werden sie gelöscht: Kopier vorher die Sicherung, wenn du sie behalten willst.",
-  "Puntuaciones, progreso, lecciones vistas, instrumento e idioma elegidos, ritmos superados y guardados, La de referencia, calibración del retraso y tema claro u oscuro se guardan en la memoria de la app, solo para que los encuentres. No se transmiten a nadie ni entran en las copias automáticas. Si desinstalas la app se borran: para conservarlos, copia antes la copia de seguridad.",
-  "Pontuações, progresso, lições vistas, instrumento e idioma escolhidos, ritmos concluídos e salvos, Lá de referência, calibração do atraso e tema claro ou escuro ficam na memória do app, só para você reencontrá-los. Não são transmitidos a ninguém nem entram nos backups automáticos. Se você desinstalar o app, eles são apagados: para guardá-los, copie antes o backup."
- ],
  "Si attiva solo in «Intonazione Voce», «Accordatore» e negli esercizi di canto del giorno, dopo il tuo consenso. L'audio è analizzato in tempo reale sul telefono per calcolare l'altezza della nota: non viene registrato né inviato.": [
   "It turns on only in “Vocal Pitch”, “Tuner” and the daily singing exercises, after you agree. The audio is analysed live on your phone to work out the pitch: it's never recorded or sent.",
   "Il ne s'active que dans « Justesse vocale », « Accordeur » et les exercices de chant du jour, avec votre accord. Le son est analysé en direct sur le téléphone pour calculer la hauteur : il n'est ni enregistré ni envoyé.",
@@ -559,13 +552,6 @@
   "Sie zeigen nur die Taste „Stopp“, wenn das Metronom bei ausgeschaltetem Bildschirm läuft. Ohne Erlaubnis funktioniert das Metronom trotzdem.",
   "Solo sirven para mostrar el botón «Parar» cuando el metrónomo suena con la pantalla apagada. Si no las permites, el metrónomo funciona igual.",
   "Servem só para mostrar o botão “Parar” quando o metrônomo toca com a tela apagada. Se você não permitir, o metrônomo funciona do mesmo jeito."
- ],
- "Se invii un suggerimento ricevo il tuo indirizzo email e il testo del messaggio. Li uso solo per risponderti e migliorare l'app, e li conservo per il tempo necessario. La base giuridica è la tua richiesta di contatto.": [
-  "If you send feedback I receive your email address and the message. I use them only to reply and improve the app, and keep them as long as needed. The legal basis is your request for contact.",
-  "Si vous envoyez une suggestion, je reçois votre adresse e-mail et le texte du message. Je les utilise seulement pour répondre et améliorer l'application, et je les garde le temps nécessaire. La base légale est votre demande de contact.",
-  "Wenn du Feedback schickst, erhalte ich deine E-Mail-Adresse und den Text. Ich nutze sie nur zum Antworten und Verbessern der App und bewahre sie so lange wie nötig auf. Rechtsgrundlage ist deine Kontaktanfrage.",
-  "Si envías una sugerencia recibo tu dirección de correo y el texto del mensaje. Los uso solo para responderte y mejorar la app, y los conservo el tiempo necesario. La base jurídica es tu solicitud de contacto.",
-  "Se você enviar uma sugestão, recebo seu e-mail e o texto da mensagem. Uso-os só para responder e melhorar o app, e os guardo pelo tempo necessário. A base legal é o seu pedido de contato."
  ],
  "Puoi chiedere accesso, correzione o cancellazione dei tuoi dati, e opporti al loro uso, scrivendo al contatto indicato sopra. Puoi anche rivolgerti al Garante per la protezione dei dati personali (garanteprivacy.it).": [
   "You can ask to access, correct or delete your data, and object to its use, by writing to the contact above. You can also turn to the Italian data protection authority (garanteprivacy.it).",
@@ -787,9 +773,9 @@
  "Non hai suonato: premi <strong>Inizia la Prova</strong> e batti toccando il cerchio o il pulsante.": [
   "You didn't play: press <strong>Start the Test</strong> and tap the circle or the button.",
   "Vous n'avez pas joué : appuyez sur <strong>Commencer l'essai</strong> et tapez sur le cercle ou le bouton.",
-  "Du hast nicht gespielt: Drück <strong>Test starten</strong> und tippe auf den Kreis oder die Taste.",
+  "Du hast nicht gespielt: Drück <strong>Versuch starten</strong> und tippe auf den Kreis oder die Taste.",
   "No has tocado: pulsa <strong>Empezar la prueba</strong> y marca tocando el círculo o el botón.",
-  "Você não tocou: aperte <strong>Começar o teste</strong> e bata no círculo ou no botão."
+  "Você não tocou: aperte <strong>Começar a prova</strong> e bata no círculo ou no botão."
  ],
  "Batti insieme a ogni suono, con il pulsante…": [
   "Tap along with each sound, using the button…",
@@ -965,5 +951,40 @@
   "{} Kleine Terz",
   "{} Tercera menor",
   "{} Terça menor"
+ ],
+ "Se invii un suggerimento ricevo il tuo indirizzo email e il testo del messaggio. Li uso solo per risponderti e migliorare l'app, e li cancello quando la conversazione è finita. La base giuridica è la tua richiesta di contatto.": [
+  "If you send feedback I receive your email address and the message. I use them only to reply and improve the app, and delete them once our conversation is over. The legal basis is your request for contact.",
+  "Si vous envoyez une suggestion, je reçois votre adresse e-mail et le texte du message. Je les utilise seulement pour répondre et améliorer l'application, et je les supprime une fois la conversation terminée. La base légale est votre demande de contact.",
+  "Wenn du Feedback schickst, erhalte ich deine E-Mail-Adresse und den Text. Ich nutze sie nur zum Antworten und Verbessern der App und lösche sie, wenn unser Austausch beendet ist. Rechtsgrundlage ist deine Kontaktanfrage.",
+  "Si envías una sugerencia recibo tu dirección de correo y el texto del mensaje. Los uso solo para responderte y mejorar la app, y los borro cuando la conversación ha terminado. La base jurídica es tu solicitud de contacto.",
+  "Se você enviar uma sugestão, recebo seu e-mail e o texto da mensagem. Uso-os só para responder e melhorar o app, e os apago quando a conversa termina. A base legal é o seu pedido de contato."
+ ],
+ "Punteggi, progressi, programma del giorno, lezioni viste, strumento e lingua scelti, ritmi superati e salvati, preferenze di suono, video e accordatore, taratura del ritardo e tema chiaro o scuro sono salvati nella memoria dell'app, solo per farteli ritrovare. L'app non li trasmette a nessuno. Cambiando telefono, Android può copiarli su quello nuovo.": [
+  "Scores, progress, daily workout, watched lessons, chosen instrument and language, passed and saved rhythms, sound, video and tuner preferences, delay calibration and light or dark theme are saved in the app's storage, only so you find them again. The app never sends them to anyone. When you change phone, Android may copy them to the new one.",
+  "Scores, progrès, programme du jour, leçons vues, instrument et langue choisis, rythmes réussis et enregistrés, préférences de son, de vidéo et d'accordeur, calibrage du retard et thème clair ou sombre sont gardés dans la mémoire de l'application, uniquement pour vous les restituer. L'application ne les transmet à personne. Si vous changez de téléphone, Android peut les copier sur le nouveau.",
+  "Punkte, Fortschritt, Tagesprogramm, gesehene Lektionen, gewähltes Instrument und Sprache, geschaffte und gespeicherte Rhythmen, Einstellungen für Klang, Video und Stimmgerät, Verzögerungskalibrierung und helles oder dunkles Design werden im Speicher der App abgelegt, nur damit du sie wiederfindest. Die App überträgt sie an niemanden. Beim Handywechsel kann Android sie auf das neue Gerät kopieren.",
+  "Puntuaciones, progreso, programa del día, lecciones vistas, instrumento e idioma elegidos, ritmos superados y guardados, preferencias de sonido, vídeo y afinador, calibración del retraso y tema claro u oscuro se guardan en la memoria de la app, solo para que los encuentres. La app no los transmite a nadie. Al cambiar de teléfono, Android puede copiarlos en el nuevo.",
+  "Pontuações, progresso, programa do dia, lições vistas, instrumento e idioma escolhidos, ritmos concluídos e salvos, preferências de som, vídeo e afinador, calibração do atraso e tema claro ou escuro ficam na memória do app, só para você reencontrá-los. O app não os transmite a ninguém. Ao trocar de celular, o Android pode copiá-los para o novo."
+ ],
+ "Puoi cancellarli quando vuoi con «Cancella i dati salvati», nelle Impostazioni: resta solo la lingua. Se disinstalli l'app si cancellano: per tenerli, copia prima il salvataggio.": [
+  "You can delete them at any time with “Delete saved data” in Settings: only the language stays. Uninstalling the app deletes them: to keep them, copy the backup first.",
+  "Vous pouvez les effacer quand vous voulez avec « Effacer les données enregistrées », dans les Réglages : seule la langue reste. Si vous désinstallez l'application, ils sont effacés : pour les garder, copiez d'abord la sauvegarde.",
+  "Du kannst sie jederzeit mit „Gespeicherte Daten löschen“ in den Einstellungen löschen: Nur die Sprache bleibt. Beim Deinstallieren werden sie gelöscht: Kopier vorher die Sicherung, wenn du sie behalten willst.",
+  "Puedes borrarlos cuando quieras con «Borrar los datos guardados», en Ajustes: solo queda el idioma. Si desinstalas la app se borran: para conservarlos, copia antes la copia de seguridad.",
+  "Você pode apagá-los quando quiser com “Apagar os dados salvos”, nas Configurações: só o idioma fica. Se você desinstalar o app, eles são apagados: para guardá-los, copie antes o backup."
+ ],
+ "Informativa dell'app Studio Musicale, aggiornata il 26 dicembre 2026.": [
+  "Privacy notice of the Studio Musicale app, updated on 26 December 2026.",
+  "Politique de confidentialité de l'application Studio Musicale, mise à jour le 26 décembre 2026.",
+  "Datenschutzhinweis der App Studio Musicale, Stand 26. Dezember 2026.",
+  "Aviso de privacidad de la app Studio Musicale, actualizado el 26 de diciembre de 2026.",
+  "Aviso de privacidade do app Studio Musicale, atualizado em 26 de dezembro de 2026."
+ ],
+ "La voce delle lezioni è sintetica, creata al computer.": [
+  "The voice in the lessons is synthetic, computer-generated.",
+  "La voix des leçons est une voix de synthèse, créée par ordinateur.",
+  "Die Stimme der Lektionen ist künstlich, am Computer erzeugt.",
+  "La voz de las lecciones es sintética, creada por ordenador.",
+  "A voz das lições é sintética, criada por computador."
  ]
 }

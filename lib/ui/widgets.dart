@@ -78,7 +78,7 @@ class Panel extends StatelessWidget {
 
 /// Superficie da toccare: ombra d'inchiostro, bordo, ruolo per i lettori di schermo.
 class Tap extends StatelessWidget {
-  const Tap({super.key, required this.child, required this.onTap, this.color, this.gradient, this.border, this.radius = 14, this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 10), this.selected, this.label, this.minHeight = 44});
+  const Tap({super.key, required this.child, required this.onTap, this.color, this.gradient, this.border, this.radius = 14, this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 10), this.selected, this.label, this.minHeight = 48});
   final Widget child;
   final VoidCallback? onTap;
   final Color? color, border;
@@ -106,7 +106,7 @@ class Tap extends StatelessWidget {
             child: InkWell(
                 borderRadius: r,
                 onTap: onTap,
-                child: ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight, minWidth: 44), child: Padding(padding: padding, child: Center(widthFactor: 1, heightFactor: 1, child: child)))),
+                child: ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight, minWidth: 48), child: Padding(padding: padding, child: Center(widthFactor: 1, heightFactor: 1, child: child)))),
           ),
         ),
       ),
@@ -210,8 +210,8 @@ class Waves extends StatefulWidget {
 class _WavesState extends State<Waves> with SingleTickerProviderStateMixin {
   late final _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 650));
   @override
-  void initState() {
-    super.initState();
+  void didChangeDependencies() {
+    super.didChangeDependencies();
     _sync();
   }
 
@@ -221,7 +221,7 @@ class _WavesState extends State<Waves> with SingleTickerProviderStateMixin {
     _sync();
   }
 
-  void _sync() => widget.on ? (_a.isAnimating ? null : _a.repeat()) : _a.stop();
+  void _sync() => widget.on && !MediaQuery.disableAnimationsOf(context) ? (_a.isAnimating ? null : _a.repeat()) : _a.stop();
   @override
   void dispose() {
     _a.dispose();
@@ -229,7 +229,7 @@ class _WavesState extends State<Waves> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedBuilder(
+  Widget build(BuildContext context) => RepaintBoundary(child: SizedBox(width: 20, height: 18, child: AnimatedBuilder(
       animation: _a,
       builder: (_, _) => Row(mainAxisSize: MainAxisSize.min, children: [
             for (final d in const [0.0, 0.23, 0.46, 0.15])
@@ -238,7 +238,7 @@ class _WavesState extends State<Waves> with SingleTickerProviderStateMixin {
                   height: 18 * (widget.on ? 0.35 + 0.65 * (1 - (2 * ((_a.value + d) % 1) - 1).abs()) : 0.45),
                   margin: const EdgeInsets.symmetric(horizontal: 1),
                   decoration: BoxDecoration(color: ink.withValues(alpha: widget.on ? 0.9 : 0.3), borderRadius: BorderRadius.circular(2))),
-          ]));
+          ]))));
 }
 
 /// Icona disegnata dello strumento, dai tracciati del sito.
@@ -408,7 +408,7 @@ InputDecoration fieldStyle(BuildContext context, String label) {
       fillColor: context.c.control,
       contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       enabledBorder: b(context.c.subtle),
-      focusedBorder: b(amber));
+      focusedBorder: b(context.c.accent));
 }
 
 /// Parte apribile, chiusa finché non serve.
@@ -447,21 +447,66 @@ class LabeledSlider extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.c.secondary)),
-        Semantics(label: tr(name ?? label), child: Slider(value: value.clamp(min, max), min: min, max: max, divisions: divisions, onChanged: onChanged, semanticFormatterCallback: (_) => label)),
+        Named(name ?? label, child: Slider(value: value.clamp(min, max), min: min, max: max, divisions: divisions, onChanged: onChanged, semanticFormatterCallback: (_) => label)),
       ]);
 }
 
-/// Ridisegna a ogni fotogramma finché [on] è vero.
+/// Dà il nome a un cursore: senza la fusione il lettore di schermo legge solo il valore.
+class Named extends StatelessWidget {
+  const Named(this.name, {super.key, required this.child});
+  final String name;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => MergeSemantics(child: Semantics(label: tr(name), child: child));
+}
+
+/// Una riga con qualcosa ai due estremi, che va a capo quando il testo è ingrandito.
+class Ends extends StatelessWidget {
+  const Ends(this.start, this.end, {super.key, this.icon});
+  final Widget start, end;
+  final Widget? icon;
+  @override
+  Widget build(BuildContext context) => SizedBox(
+      width: double.infinity,
+      child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
+        Row(mainAxisSize: MainAxisSize.min, children: [if (icon != null) ...[icon!, const SizedBox(width: 10)], Flexible(child: start)]),
+        end,
+      ]));
+}
+
+/// Pagina interna: titolo, larghezza comoda anche su tablet, niente sotto la tacca o la barra di navigazione.
+class SubPage extends StatelessWidget {
+  const SubPage(this.title, {super.key, required this.children});
+  final String title;
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) => Scaffold(
+      appBar: AppBar(title: T(title)),
+      body: SafeArea(
+          top: false,
+          bottom: false,
+          child: Center(
+              child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 720),
+                  child: ListView(padding: EdgeInsets.fromLTRB(16, 8, 16, 32 + MediaQuery.paddingOf(context).bottom), children: children)))));
+}
+
+/// Ridisegna finché [on] è vero: a ogni fotogramma, o solo quando cambia [watch].
 class Frames extends StatefulWidget {
-  const Frames({super.key, required this.on, required this.builder});
+  const Frames({super.key, required this.on, required this.builder, this.watch});
   final bool on;
+  final Object? Function()? watch;
   final Widget Function(BuildContext) builder;
   @override
   State<Frames> createState() => _FramesState();
 }
 
 class _FramesState extends State<Frames> with SingleTickerProviderStateMixin {
-  late final _t = createTicker((_) => setState(() {}));
+  Object? _seen;
+  late final _t = createTicker((_) {
+    final now = widget.watch?.call();
+    if (widget.watch == null || now != _seen) setState(() => _seen = now);
+  });
   void _sync() => widget.on == _t.isActive ? null : (widget.on ? _t.start() : _t.stop());
   @override
   void initState() {
@@ -482,7 +527,7 @@ class _FramesState extends State<Frames> with SingleTickerProviderStateMixin {
   }
 
   @override
-  Widget build(BuildContext context) => KeepAwake(on: widget.on, child: widget.builder(context));
+  Widget build(BuildContext context) => KeepAwake(on: widget.on, child: RepaintBoundary(child: widget.builder(context)));
 }
 
 /// Tiene acceso lo schermo finché [on] è vero, anche con più richieste insieme.

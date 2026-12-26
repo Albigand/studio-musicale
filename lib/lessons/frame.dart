@@ -11,8 +11,8 @@ import 'scene.dart';
 const _own = {'keys', 'neck', 'cochlea'};
 
 /// La scena con una cinepresa leggera: respira piano e sobbalza appena sui suoni.
-void _shot(Pen c, Scene s, double zoom) {
-  final z = zoom * (1.004 + 0.012 * sin(s.T * 0.4) + 0.008 * s.kick);
+void _shot(Pen c, Scene s, double zoom, bool still) {
+  final z = still ? 1.0 : zoom * (1.004 + 0.012 * sin(s.T * 0.4) + 0.008 * s.kick);
   c
     ..save()
     ..translate(cx, cy)
@@ -24,20 +24,20 @@ void _shot(Pen c, Scene s, double zoom) {
 
 int _size(Json? a) => ((a?['v'] ?? a?['st']) as List?)?.length ?? -1;
 
-/// Un fotogramma completo del video, come nel sito.
-void drawFrame(Canvas canvas, Lesson l, String lang, double time, {bool captions = true}) {
+/// Un fotogramma completo del video, come nel sito. [still]: per chi ha chiesto al telefono meno movimento.
+void drawFrame(Canvas canvas, Lesson l, String lang, double time, {bool captions = true, bool still = false}) {
   final c = Pen(canvas), s = Scene.at(l, lang, time), n = l.scenes.length, move = s.i > 0 && !l.flow ? s.t / 0.5 : 1.0;
   canvas.drawRect(const Rect.fromLTWH(0, 0, sheetW, sheetH), Paint()..color = vBg);
-  drawAir(c, s);
+  if (!still) drawAir(c, s);
   final now = _size(s.a), before = _size(s.prev);
   if (move >= 1 || (s.same && (_own.contains(s.draw) || (now < 0 ? 1 : now) == (before < 0 ? 0 : before)))) {
-    _shot(c, s, 1);
+    _shot(c, s, 1, still);
   } else {
     // stesso disegno = si trasforma sul posto; disegno nuovo = quello vecchio si avvicina e svanisce, il nuovo arriva da dietro
     final old = Scene.at(l, lang, time - s.t - 0.02);
     String? pattern(Json? a) => (a?['rows'] as List?)?.first['p'] as String?;
     final g = pattern(s.a), soft = s.same && !(g != null && g.length != pattern(s.prev)?.length);
-    void on(Scene x, double zoom, double alpha, BlendMode mode) => alpha <= 0.01 ? null : c.layer(min(1, alpha), mode, () => _shot(c, x, zoom));
+    void on(Scene x, double zoom, double alpha, BlendMode mode) => alpha <= 0.01 ? null : c.layer(min(1, alpha), mode, () => _shot(c, x, zoom, still));
     // i valori già calcolati restano fermi, scorre solo l'orologio generale
     old
       ..t = old.t
@@ -77,7 +77,7 @@ void _heading(Pen c, Scene s) {
   for (final (i, w) in head.split(' ').indexed) {
     final k = s.i > 0 ? easeOut((s.t - i * 0.07) / 0.4) : 1.0, wide = Pen.measure(w, px, 900);
     c
-      ..alpha = k
+      ..alpha = (k * 10).round() / 10 // a gradini, come i sottotitoli: le scritte preparate si riusano
       ..text(w, x + wide / 2, 262 + 46 * (1 - k), px, w: 900);
     x += wide + space;
   }

@@ -15,11 +15,9 @@ import 'widgets.dart';
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const T('Impostazioni')),
-      body: ListenableBuilder(
+  Widget build(BuildContext context) => ListenableBuilder(
           listenable: settings,
-          builder: (context, _) => ListView(padding: const EdgeInsets.fromLTRB(16, 0, 16, 32), children: [
+          builder: (context, _) => SubPage('Impostazioni', children: [
                 const SectionTitle('Lingua'),
                 Pills<String>(align: WrapAlignment.start, raw: true, label: 'Lingua', items: I18n.languages, value: settings.code, onPick: (v) => settings.update(() => settings.language = v)),
                 const SectionTitle('Suono'),
@@ -42,7 +40,7 @@ class SettingsPage extends StatelessWidget {
                   SectionTile(icon: Icon(icon), title: title, onTap: () => openPage(context, page())),
                 SectionTile(icon: const Icon(Icons.description_outlined), title: 'Licenze', onTap: () => showLicensePage(context: context, applicationName: 'Studio Musicale', applicationVersion: appVersion, applicationLegalese: '© 2026 $author')),
                 Padding(padding: const EdgeInsets.only(top: 12), child: Text('Studio Musicale $appVersion', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: context.c.muted))),
-              ])));
+              ]));
 }
 
 class _ClearData extends StatefulWidget {

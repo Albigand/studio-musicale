@@ -19,13 +19,11 @@ String areaName(String a) => data['areas'][a] as String;
 class ProgressPage extends StatelessWidget {
   const ProgressPage({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(
-      appBar: AppBar(title: const T('Progressi')),
-      body: ListenableBuilder(
+  Widget build(BuildContext context) => ListenableBuilder(
           listenable: progress,
           builder: (context, _) {
             final all = progress.topics(), weak = progress.weak().take(6).toList(), review = DailyPlan.review();
-            return ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
+            return SubPage('Progressi', children: [
               const Panel(child: StatsLine()),
               const SectionTitle('Risposte negli ultimi 14 giorni'),
               const _Chart(),
@@ -45,7 +43,7 @@ class ProgressPage extends StatelessWidget {
                   ]),
               const SavePanel(),
             ]);
-          }));
+          });
 }
 
 class _TopicRow extends StatelessWidget {

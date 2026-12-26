@@ -72,6 +72,7 @@ class Shell extends StatefulWidget {
 }
 
 class _ShellState extends State<Shell> with WidgetsBindingObserver {
+  bool _lessons = false;
   @override
   void initState() {
     super.initState();
@@ -98,7 +99,8 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder(valueListenable: shellTab, builder: (context, tab, _) => Scaffold(
-        body: IndexedStack(index: tab, children: const [TodayTab(), TrainTab(), LessonsTab(), ToolsTab()]),
+        // le trenta copertine si disegnano solo quando si apre Lezioni, non all'avvio
+        body: IndexedStack(index: tab, children: [const TodayTab(), const TrainTab(), (_lessons |= tab == 2) ? const LessonsTab() : const SizedBox(), const ToolsTab()]),
         bottomNavigationBar: NavigationBar(selectedIndex: tab, onDestinationSelected: (i) => shellTab.value = i, destinations: [
           NavigationDestination(icon: const Icon(Icons.today_outlined), selectedIcon: const Icon(Icons.today), label: tr('Oggi')),
           NavigationDestination(icon: const Icon(Icons.hearing_outlined), selectedIcon: const Icon(Icons.hearing), label: tr('Allena')),

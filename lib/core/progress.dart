@@ -39,7 +39,7 @@ class Stats extends ChangeNotifier {
   void restore(Object? raw) {
     int n(String k) {
       final v = raw is Map ? raw[k] : null;
-      return v is num && v.isFinite && v >= 0 ? v.floor() : 0;
+      return v is num && v.isFinite && v >= 0 ? min(v, 1e9).floor() : 0;
     }
 
     score = n('score');
@@ -81,10 +81,10 @@ class Progress extends ChangeNotifier {
 
   /// I dati possono arrivare anche da un salvataggio incollato: si tiene solo ciò che ha la forma giusta.
   void restore(Object? raw) {
-    int n(Object? v) => v is num && v.isFinite && v >= 0 ? v.floor() : 0;
+    int n(Object? v) => v is num && v.isFinite && v >= 0 ? min(v, 1e9).floor() : 0;
     Map part(String k) => raw is Map && raw[k] is Map ? raw[k] as Map : const {};
     Map<String, List<int>> dates(String k) => {
-          for (final MapEntry(key: d, value: v) in part(k).entries)
+          for (final MapEntry(key: d, value: v) in part(k).entries.take(5000))
             if (v is List && RegExp(r'^\d{4}-\d\d-\d\d$').hasMatch('$d'))
               '$d': () {
                 final tot = v.length > 1 ? n(v[1]) : 0;
@@ -94,15 +94,15 @@ class Progress extends ChangeNotifier {
     days = dates('days');
     daily = dates('daily');
     String cut(Object? v, int len) {
-      final s = '${v ?? ''}';
+      final s = v is String ? v : '';
       return s.length > len ? s.substring(0, len) : s;
     }
 
     _topics = {
-      for (final MapEntry(key: k, value: v) in part('topics').entries)
-        if (v is Map && (data['areas'] as Map).containsKey('$k'.split('|').first) && '$k'.length <= 60)
+      for (final MapEntry(key: k, value: v) in part('topics').entries.take(2000))
+        if (v is Map && '$k'.contains('|') && (data['areas'] as Map).containsKey('$k'.split('|').first) && '$k'.length <= 60)
           '$k': () {
-            final tot = n(v['tot']), last = '${v['last'] ?? ''}'.replaceAll(RegExp('[^01]'), '');
+            final tot = n(v['tot']), last = cut(v['last'], 60).replaceAll(RegExp('[^01]'), '');
             return <String, dynamic>{'name': cut(v['name'], 60), 'ok': min(n(v['ok']), tot), 'tot': tot, 'last': last.substring(max(0, last.length - 12))};
           }(),
     };
@@ -168,6 +168,7 @@ String exportCode(Progress p, Stats s) {
 }
 
 bool importCode(String text, Progress p, Stats s) {
+  if (text.length > 1000000) return false;
   final m = RegExp('STUDIO1:([A-Za-z0-9+/=]+)').firstMatch(text.replaceAll(RegExp(r'\s+'), ''));
   if (m == null) return false;
   Object? all;
@@ -177,7 +178,7 @@ bool importCode(String text, Progress p, Stats s) {
   } catch (_) {
     return false;
   }
-  if (all is! Map) return false;
+  if (all is! Map || all['p'] is! Map || all['s'] is! Map) return false; // vuoto: cancellerebbe tutto dicendo «ripristinato»
   p.restore(all['p']);
   s.restore(all['s']);
   RhythmStore.setPassed(all['t']);

@@ -106,7 +106,7 @@ void main() {
       progress.days[addDays(dayKey(), -3)] = [12, 20];
       progress.days[addDays(dayKey(), -5)] = [50, 60];
       progress.save();
-      DailyPlan.last = null;
+      DailyPlan.forget();
       await wait(t, 300);
       Future<void> shot(String n) async {
         expect(t.takeException(), null, reason: n);

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../core/i18n.dart';
@@ -488,7 +490,7 @@ Future<void> showOptions(BuildContext context, Set<Opt> options, Exercise? e) =>
     builder: (context, _) {
       final setup = e is PitchExercise ? e.setup : null;
       return SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+        padding: EdgeInsets.fromLTRB(16, 0, 16, 24 + MediaQuery.paddingOf(context).bottom),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -545,28 +547,37 @@ Future<void> showOptions(BuildContext context, Set<Opt> options, Exercise? e) =>
   ),
 );
 
-/// Pulsante che chiede conferma cambiando scritta, come sul sito.
+/// Pulsante che chiede conferma cambiando scritta, come sul sito. Dopo qualche secondo ci ripensa da solo.
 class ConfirmButton extends StatefulWidget {
-  const ConfirmButton(this.text, {super.key, required this.onConfirm, this.confirm = 'Sicuro?'});
+  const ConfirmButton(this.text, {super.key, required this.onConfirm, this.confirm = 'Sicuro?', this.compact = false});
   final String text, confirm;
   final VoidCallback onConfirm;
+
+  /// Solo il cestino, finché non lo si tocca.
+  final bool compact;
   @override
   State<ConfirmButton> createState() => _ConfirmButtonState();
 }
 
 class _ConfirmButtonState extends State<ConfirmButton> {
-  bool _ask = false;
+  Timer? _ask;
+  void _tap() {
+    final sure = _ask != null;
+    _ask?.cancel();
+    setState(() => _ask = sure ? null : Timer(const Duration(seconds: 6), () => setState(() => _ask = null)));
+    if (sure) widget.onConfirm();
+  }
+
   @override
-  Widget build(BuildContext context) => Pill(
-    _ask ? widget.confirm : widget.text,
-    on: _ask,
-    color: const Color(0xFFDC2626),
-    icon: const Icon(Icons.delete_outline),
-    onTap: () {
-      if (_ask) widget.onConfirm();
-      setState(() => _ask = !_ask);
-    },
-  );
+  void dispose() {
+    _ask?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.compact && _ask == null
+      ? Tap(label: widget.text, onTap: _tap, child: Icon(Icons.delete_outline, size: 20, color: context.c.primary))
+      : Pill(_ask != null ? widget.confirm : widget.text, on: _ask != null, color: const Color(0xFFDC2626), icon: const Icon(Icons.delete_outline), onTap: _tap);
 }
 
 class InstrumentPicker extends StatelessWidget {

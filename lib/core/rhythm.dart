@@ -168,7 +168,7 @@ String encodeRhythm(String name, Meter m, List<bool> a, List<bool> b, int bpm, S
       Uri.encodeComponent(cleanRhythmName(name)).replaceAll('-', '%2D'),
     ].join('-');
 
-final _code = RegExp(r'RITMO-(\d{1,2})-(4|8|16)-([1-4])-([1-9]{1,16})-([0-9a-f]{1,9})-([0-9a-f]{1,9})-(\d{2,3})-([0-6])-([0-6])-([^\s-]+)');
+final _code = RegExp(r'RITMO-(\d{1,2})-(4|8|16)-([1-4])-([1-9]{1,16})-([0-9a-f]{1,9})-([0-9a-f]{1,9})-(\d{2,3})-([0-6])-([0-6])-([^\s-]{1,400})');
 
 /// Controlla tutto: il codice può arrivare da chiunque.
 RhythmDef? decodeRhythm(String? text) {
@@ -216,7 +216,7 @@ class RhythmStore {
         for (final k in ['easy', 'medium', 'hard'])
           k: [
             if (v is Map && v[k] is List)
-              for (final x in v[k] as List)
+              for (final x in (v[k] as List).take(500))
                 if (x is String && x.length < 60) x,
           ],
       };

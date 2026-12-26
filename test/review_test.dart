@@ -1,8 +1,9 @@
 import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studio_musicale/audio/mic.dart';
-import 'package:studio_musicale/core/progress.dart' show blockOf;
+import 'package:studio_musicale/audio/synth.dart';
+import 'package:studio_musicale/core/progress.dart' show DailyBlock, blockOf;
 import 'package:studio_musicale/core/rhythm.dart';
 import 'package:studio_musicale/core/settings.dart';
 import 'package:studio_musicale/features/daily.dart';
@@ -11,10 +12,17 @@ import 'package:studio_musicale/features/pitch.dart';
 import 'package:studio_musicale/features/rhythm.dart';
 import 'package:studio_musicale/features/voice.dart';
 import 'package:studio_musicale/main.dart' show clearAllData;
+import 'package:studio_musicale/ui/shell.dart' show Shell;
+import 'package:studio_musicale/ui/today_tab.dart';
 
 import 'support/app.dart';
 import 'support/mic.dart';
 import 'support/solve.dart';
+
+Future<void> startAndForget(WidgetTester t, List<DailyBlock> blocks) async {
+  startDaily(t.element(find.byType(Shell)), blocks).ignore();
+  await wait(t, 500);
+}
 
 /// Difetti trovati dalle revisioni: non devono tornare.
 void main() {
@@ -40,6 +48,49 @@ void main() {
     expect((out.log.length, FakeMic.open), (heard, 0));
     state(t, false);
     s.dispose();
+  });
+
+  testWidgets('Programma del giorno: doppio tocco su «Prossimo blocco» e domanda già cambiata', (t) async {
+    await openApp(t);
+    await startAndForget(t, [blockOf('rhythm', settings.player)!, blockOf('notes', settings.player)!, blockOf('chords', settings.player)!]);
+    final s = t.state<DailyPageState>(find.byType(DailyPage)).session, e = s.exercise! as RhythmExercise;
+    await wait(t, 700);
+    // «Prossimo» premuto prima dei 3,2 s: la domanda nuova non deve cambiare da sola
+    await solve(t, e, true);
+    e.next(byButton: true);
+    final asked = e.rhythm.id;
+    await wait(t, 4000);
+    expect(e.rhythm.id, asked);
+    await t.tap(find.text('Salta blocco'));
+    await t.tap(find.text('Salta blocco'));
+    await wait(t, 700);
+    expect(s.i, 1);
+    // con la domanda «Interrompere?» aperta tutto sta fermo
+    while (!s.full) {
+      await solve(t, s.exercise!, true);
+      if (!s.full) s.exercise!.next();
+    }
+    await t.tap(find.byIcon(Icons.close));
+    await wait(t, 3000);
+    expect((s.i, find.text('Interrompi').evaluate().length), (1, 1));
+    await t.tap(find.text('Interrompi'));
+    await wait(t, 500);
+  });
+
+  testWidgets('La notazione segue la lingua finché non la si sceglie', (t) async {
+    await openApp(t);
+    expect(settings.notation, 'it');
+    settings.update(() => settings.language = 'de');
+    expect(settings.notation, 'en');
+    settings.update(() => settings.light = false);
+    settings.update(() => settings.language = 'fr');
+    expect(settings.notation, 'it');
+    settings.update(() => settings.notation = 'en');
+    settings.update(() => settings.language = 'it');
+    expect(settings.notation, 'en');
+    synth.setExtraDelay(0.2);
+    await t.runAsync(clearAllData);
+    expect((settings.notation, synth.extraDelay), ('it', 0));
   });
 
   testWidgets('Programma del giorno: «Suona a tempo» cambia ritmo dopo una prova giusta', (t) async {

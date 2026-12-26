@@ -36,6 +36,8 @@ class _LessonsTabState extends State<LessonsTab> {
             final columns = (box.maxWidth / 170).floor().clamp(2, 4), width = (box.maxWidth - (columns - 1) * 10) / columns;
             return Wrap(spacing: 10, runSpacing: 14, children: [for (final l in shown) SizedBox(width: width, child: _Card(l))]);
           }),
+          const SizedBox(height: 14),
+          T('La voce delle lezioni è sintetica, creata al computer.', size: 12, color: context.c.muted),
         ]);
       });
 }
@@ -50,6 +52,7 @@ class _Card extends StatelessWidget {
         button: true,
         label: '$title, ${tr(lessonCategories[l.category]!)}, $time${seen ? ', ${tr('Già vista')}' : ''}',
         excludeSemantics: true,
+        onTap: () => openPage(context, LessonPage(l)),
         child: InkWell(
             borderRadius: BorderRadius.circular(16),
             onTap: () => openPage(context, LessonPage(l)),

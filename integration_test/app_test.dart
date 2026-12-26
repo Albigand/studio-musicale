@@ -340,6 +340,7 @@ void main() {
   }, timeout: const Timeout(Duration(minutes: 3)));
 
   testWidgets('F8. lezioni: audio, velocità, disegni', (t) async {
+    await clearAllData(); // la velocità di un giro interrotto resta salvata
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(const StudioApp());
     shellTab.value = 2;

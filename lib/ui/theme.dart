@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 /// Colori delle voci nei disegni.
 const voiceColors = [Color(0xFFFBBF24), Color(0xFF38BDF8), Color(0xFFF472B6), Color(0xFF34D399)];
-const amber = Color(0xFFF59E0B), indigo = Color(0xFF6366F1), emerald = Color(0xFF10B981), red = Color(0xFFEF4444), sky = Color(0xFF38BDF8), ink = Color(0xFF030712);
+const amber = Color(0xFFF59E0B), indigo = Color(0xFF4F46E5), emerald = Color(0xFF10B981), red = Color(0xFFEF4444), sky = Color(0xFF38BDF8), ink = Color(0xFF030712);
 
 /// Colori del sito, tema scuro e chiaro.
 @immutable
@@ -40,7 +40,7 @@ ThemeData appTheme(bool light) {
         backgroundColor: p.page, foregroundColor: p.primary, surfaceTintColor: Colors.transparent, titleTextStyle: TextStyle(fontFamily: 'Inter', fontSize: 17, fontWeight: FontWeight.w800, color: p.primary)),
     navigationBarTheme: NavigationBarThemeData(backgroundColor: p.card, indicatorColor: amber.withValues(alpha: 0.2), surfaceTintColor: Colors.transparent, height: 66),
     bottomSheetTheme: BottomSheetThemeData(backgroundColor: p.card, surfaceTintColor: Colors.transparent, showDragHandle: true),
-    sliderTheme: SliderThemeData(activeTrackColor: amber, thumbColor: amber, inactiveTrackColor: p.hover, overlayColor: amber.withValues(alpha: 0.15)),
+    sliderTheme: SliderThemeData(activeTrackColor: p.accent, thumbColor: p.accent, inactiveTrackColor: p.subtle, overlayColor: p.accent.withValues(alpha: 0.15)),
     switchTheme: SwitchThemeData(thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? ink : p.secondary), trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? amber : p.hover)),
     snackBarTheme: SnackBarThemeData(backgroundColor: p.hover, contentTextStyle: TextStyle(color: p.primary, fontFamily: 'Inter')),
     splashFactory: InkSparkle.splashFactory,

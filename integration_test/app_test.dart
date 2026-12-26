@@ -85,13 +85,17 @@ Future<void> closeSection(WidgetTester t) async {
 double peakOf(List<double> s) => s.fold(0.0, (m, x) => max(m, x.abs()));
 Exercise exercise(WidgetTester t) => t.widget<ExerciseView>(find.byType(ExerciseView)).exercise;
 
+/// --dart-define=SOLO=F8 esegue solo le prove che cominciano così.
+const _only = String.fromEnvironment('SOLO');
+void test(String name, WidgetTesterCallback body, {Timeout? timeout}) => testWidgets(name, body, timeout: timeout, skip: !name.startsWith(_only));
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     await startUp();
   });
 
-  testWidgets('B. accento e battito nello stesso rapporto del sito', (t) async {
+  test('B. accento e battito nello stesso rapporto del sito', (t) async {
     await t.pumpWidget(const MaterialApp(home: Scaffold(body: Text('audio'))));
     final s = await capture(const Duration(seconds: 3), () {
       final t0 = synth.now + 0.3;
@@ -106,7 +110,7 @@ void main() {
     expect(a[1] - a[0], closeTo(44100, 44));
   });
 
-  testWidgets('C. orologio dopo 10 s di silenzio', (t) async {
+  test('C. orologio dopo 10 s di silenzio', (t) async {
     await Future<void>.delayed(const Duration(seconds: 10));
     final wall = Stopwatch()..start();
     final a = synth.now;
@@ -119,7 +123,7 @@ void main() {
     expect(worst, lessThan(0.1));
   });
 
-  testWidgets('note di tutti gli strumenti e tempo di preparazione', (t) async {
+  test('note di tutti gli strumenti e tempo di preparazione', (t) async {
     for (final inst in instruments.values) {
       final w = Stopwatch()..start();
       final m = 12 * (inst.defaultOctave + 1);
@@ -138,7 +142,7 @@ void main() {
     expect(silence.fold(0.0, (a, b) => max(a, b.abs())), lessThan(0.01), reason: 'flush deve zittire tutto');
   });
 
-  testWidgets('microfono vero: arrivano analisi', (t) async {
+  test('microfono vero: arrivano analisi', (t) async {
     final tracker = PitchTracker();
     var n = 0;
     await tracker.start(MicOptions.voice, (_, _) => n++);
@@ -148,7 +152,7 @@ void main() {
     expect(n, greaterThan(20));
   });
 
-  testWidgets('F4. partita completa dalle schermate vere', (t) async {
+  test('F4. partita completa dalle schermate vere', (t) async {
     await t.pumpWidget(const StudioApp());
     await t.pump(const Duration(seconds: 1));
     settings.update(() {
@@ -193,7 +197,7 @@ void main() {
     expect(stats.accuracy, '100%');
   });
 
-  testWidgets('F5. ritmi, voce, poliritmie, accordatore', (t) async {
+  test('F5. ritmi, voce, poliritmie, accordatore', (t) async {
     await t.pumpWidget(const StudioApp());
     await frames(t, 800);
     await openSection(t, 'rhythm');
@@ -263,7 +267,7 @@ void main() {
     await closeSection(t);
   }, timeout: const Timeout(Duration(minutes: 5)));
 
-  testWidgets('F5. metronomo: tocco vero, secondo piano, schermo spento', (t) async {
+  test('F5. metronomo: tocco vero, secondo piano, schermo spento', (t) async {
     await t.pumpWidget(const StudioApp());
     await frames(t, 800);
     await openSection(t, 'metro');
@@ -313,7 +317,7 @@ void main() {
     await closeSection(t);
   }, timeout: const Timeout(Duration(minutes: 5)));
 
-  testWidgets('F6. programma del giorno', (t) async {
+  test('F6. programma del giorno', (t) async {
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(const StudioApp());
     await frames(t, 1000);
@@ -340,7 +344,7 @@ void main() {
     await frames(t, 700);
   }, timeout: const Timeout(Duration(minutes: 3)));
 
-  testWidgets('F8. lezioni: audio, velocità, disegni', (t) async {
+  test('F8. lezioni: audio, velocità, disegni', (t) async {
     await clearAllData(); // la velocità di un giro interrotto resta salvata
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(const StudioApp());

@@ -4,7 +4,7 @@ Regole lette il 26 dicembre 2026. Prima di ogni invio conviene ricontrollare le 
 
 ## Solo il titolare dell'account
 
-1. **Email.** Con l'account personale Google mostra a tutti nome legale, paese ed email dello sviluppatore. Conviene una casella dedicata. Se cambia, va cambiata anche in `lib/core/info.dart` (`contactEmail`), poi si rigenera `privacy.html`.
+1. **Email.** Con l'account personale Google mostra a tutti nome legale, paese ed email dello sviluppatore. Si usa la casella dedicata `sitomusicale@gmail.com`. Se cambia, va cambiata anche in `lib/core/info.dart` (`contactEmail`), poi si rigenera `privacy.html`.
 2. **Account Play Console.** 25 dollari una volta sola, 18 anni compiuti, verifica di identità e di un telefono Android vero. [Requisiti](https://support.google.com/googleplay/android-developer/answer/6112435)
 3. **Chiave di caricamento.** Si crea una volta. Il comando chiede la password; il nome dentro la chiave è quello dell'app, senza dati personali:
 

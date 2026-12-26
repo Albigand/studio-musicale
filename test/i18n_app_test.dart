@@ -33,7 +33,7 @@ import 'support/solve.dart';
 /// Nomi propri, gradi degli accordi, unità di misura: uguali in ogni lingua.
 bool _universal(String m) {
   final s = m.replaceFirst('~ ', '');
-  return RegExp(r'^[IiVv♭♯–→/° ]+$').hasMatch(s) || RegExp(r'^[−+]?[\d.,–\s\u202f]*(BPM|Hz)$').hasMatch(s) || const {'Alberto Gandolfi', 'alberto.gandolfi05@gmail.com', 'TAP TAP', 'Blues', 'Drop D', 'Drop C', 'DADGAD', 'Banjo', 'Bouzouki', ...['Grave', 'Largo', 'Adagio', 'Andante', 'Moderato', 'Allegro', 'Presto', 'Prestissimo'], ...['Rock', 'Backbeat', 'Reggaeton', 'Dembow', 'Bulería', 'Flamenco', 'Rachenitsa', 'Kalamatianos', 'Karsilama']}.contains(s) ||
+  return RegExp(r'^[IiVv♭♯–→/° ]+$').hasMatch(s) || RegExp(r'^[−+]?[\d.,–\s\u202f]*(BPM|Hz)$').hasMatch(s) || const {'Alberto Gandolfi', contactEmail, 'TAP TAP', 'Blues', 'Drop D', 'Drop C', 'DADGAD', 'Banjo', 'Bouzouki', ...['Grave', 'Largo', 'Adagio', 'Andante', 'Moderato', 'Allegro', 'Presto', 'Prestissimo'], ...['Rock', 'Backbeat', 'Reggaeton', 'Dembow', 'Bulería', 'Flamenco', 'Rachenitsa', 'Kalamatianos', 'Karsilama']}.contains(s) ||
       s.split(RegExp(r' – |, | m\b')).every((n) => n.isEmpty || RegExp(r'^(Do|Dó|Re|Ré|Mi|Fa|Fá|Sol|La|Lá|Si|[A-H])[♯♭]?-?\d?$').hasMatch(n));
 }
 

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
-const appVersion = '4.1.0', author = 'Alberto Gandolfi', contactEmail = 'alberto.gandolfi05@gmail.com';
+const appVersion = '4.1.0', author = 'Alberto Gandolfi', contactEmail = 'sitomusicale@gmail.com';
 
 /// Testi delle pagine informative, dal sito e adattati all'app. '#' = titoletto, '-' = voce d'elenco.
 const infoPages = <String, List<String>>{

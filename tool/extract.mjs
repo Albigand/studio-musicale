@@ -12,7 +12,7 @@ const out = await page.evaluate(() => {
   });
   return {
     data: plain({
-      version: APP_VERSION, config: CFG, noteNames: NOTE_NAMES, letters: LETTERS, chords: CHORD_TYPES, intervals: INTERVAL_TYPES,
+      version: APP_VERSION, noteNames: NOTE_NAMES, letters: LETTERS, chords: CHORD_TYPES, intervals: INTERVAL_TYPES,
       instruments: INSTRUMENT_META, stringSets: STRING_SETS, icons: ICON_PATHS, timbres: TIMBRES, valves: VALVES,
       rhythms: RHYTHMS, rhythmGroups: RHYTHM_GROUPS, meters: METERS, groupingNames: GROUPING_NAMES, tapOrder: TAP_ORDER,
       polyRatios: POLY_RATIOS, polyChords: POLY_CHORDS, scales: SCALES, scalePatterns: SCALE_PATTERNS, tempoNames: TEMPO_NAMES,

@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/i18n.dart';
 import '../core/info.dart';
 import '../theme/theme.dart';
+import 'shell.dart';
 import 'widgets.dart';
 
 class InfoPage extends StatelessWidget {
@@ -77,6 +78,10 @@ class _FeedbackPageState extends State<FeedbackPage> {
         const SizedBox(height: Gap.s),
         TextField(controller: _text, minLines: 5, maxLines: 10, maxLength: 1500, textCapitalization: TextCapitalization.sentences, decoration: fieldStyle(context, 'Messaggio')),
         const SizedBox(height: Gap.s),
+        T('Se mi scrivi ricevo il tuo indirizzo email. Come lo uso e come dire di no:', size: Txt.small, color: context.c.secondary),
+        const SizedBox(height: Gap.s),
+        SecondaryButton('Privacy', icon: Icons.shield_outlined, onTap: () => openPage(context, const InfoPage('Privacy'))),
+        const SizedBox(height: Gap.m),
         PrimaryButton('Prepara l\'email', icon: Icons.mail_outline, onTap: _send),
         const SizedBox(height: Gap.s),
         SecondaryButton('Copia testo', icon: Icons.copy, onTap: _copy),

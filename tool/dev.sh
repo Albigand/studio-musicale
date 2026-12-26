@@ -10,10 +10,15 @@ adb_() { timeout "${ADB_TIMEOUT:-90}" "$SDK/platform-tools/adb" -s "$SERIAL" "$@
 emu_on() { [ -f "$PIDF" ] && kill -0 "$(cat "$PIDF")" 2>/dev/null && grep -aq studio_musicale "/proc/$(cat "$PIDF")/cmdline"; }
 need_mb() { local i; for i in $(seq 1 80); do [ "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)" -ge "$1" ] && return; sleep 15; done; echo "MEMORIA INSUFFICIENTE (servono $1 MB)"; exit 75; }
 lock() { exec 9>"$NIGHT/lock"; flock -w 1200 9 || { echo "OCCUPATO"; exit 75; }; }
-cmd="${1:?uso: dev.sh build|test|emu-up|emu-down|device|itest-run}"; shift
+# L'informativa promette che l'app non può usare Internet: nessuna libreria deve aggiungere il permesso di nascosto.
+offline() { local m; m=$(find build/app/intermediates/merged_manifests/release -name AndroidManifest.xml 2>/dev/null) || true
+            [ -z "$m" ] || ! grep -l 'permission.INTERNET' $m || { echo "ERRORE: la versione release chiede il permesso Internet, l'informativa sarebbe falsa"; exit 1; }; }
+cmd="${1:?uso: dev.sh build|bundle|test|emu-up|emu-down|device|itest-run}"; shift
 case "$cmd" in
   build)    emu_on && { echo "RIFIUTO: emulatore acceso"; exit 1; }; lock; need_mb 6000
-            flutter build apk --no-android-gradle-daemon "$@" 9>&- ;;
+            flutter build apk --no-android-gradle-daemon "$@" 9>&-; offline ;;
+  bundle)   emu_on && { echo "RIFIUTO: emulatore acceso"; exit 1; }; lock; need_mb 6000 # per il Play Store
+            flutter build appbundle --no-android-gradle-daemon "$@" 9>&-; offline ;;
   test)     emu_on && { echo "RIFIUTO: emulatore acceso"; exit 1; }; lock; flutter test -j 2 "$@" 9>&- ;;
   emu-up)   emu_on && { echo "già acceso"; exit 0; }; lock; need_mb 5000
             ANDROID_AVD_HOME="$NIGHT/avd" setsid nohup bash -c '"$@"; echo "USCITA EMULATORE: $?"' studio_musicale "$SDK/emulator/emulator" -avd studio_musicale -port 5580 -no-window -no-audio \

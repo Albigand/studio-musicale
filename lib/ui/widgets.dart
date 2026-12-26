@@ -48,7 +48,10 @@ class Rich extends StatelessWidget {
 
 /// Testo tradotto.
 class T extends StatelessWidget {
-  const T(this.text, {super.key, this.size, this.weight, this.color, this.align, this.lines});
+  const T(this.text, {super.key, this.size, this.weight, this.color, this.align, this.lines, this.raw = false});
+
+  /// Testo già tradotto.
+  final bool raw;
   final String text;
   final double? size;
   final FontWeight? weight;
@@ -56,7 +59,7 @@ class T extends StatelessWidget {
   final TextAlign? align;
   final int? lines;
   @override
-  Widget build(BuildContext context) => Text(tr(text),
+  Widget build(BuildContext context) => Text(raw ? text : tr(text),
       textAlign: align, maxLines: lines, overflow: lines == null ? null : TextOverflow.ellipsis, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? context.c.primary));
 }
 
@@ -409,7 +412,8 @@ InputDecoration fieldStyle(BuildContext context, String label) {
 
 /// Parte apribile, chiusa finché non serve.
 class Fold extends StatelessWidget {
-  const Fold(this.title, {super.key, required this.icon, required this.children});
+  const Fold(this.title, {super.key, required this.icon, required this.children, this.raw = false});
+  final bool raw;
   final String title;
   final IconData icon;
   final List<Widget> children;
@@ -423,7 +427,7 @@ class Fold extends StatelessWidget {
           child: ExpansionTile(
               shape: const Border(),
               leading: Icon(icon, color: context.c.accent),
-              title: T(title, size: 14, weight: FontWeight.w700),
+              title: T(title, raw: raw, size: 14, weight: FontWeight.w700),
               iconColor: context.c.secondary,
               collapsedIconColor: context.c.secondary,
               childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),

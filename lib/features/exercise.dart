@@ -62,8 +62,12 @@ abstract class Exercise extends ChangeNotifier {
     });
   }
 
+  /// Ultima domanda del blocco: la prossima mossa la decide il programma del giorno.
+  bool last = false;
+
   void advanceIn(int ms, [void Function()? then]) {
     _advance?.cancel();
+    if (last) return;
     _advance = Timer(Duration(milliseconds: ms), then ?? next);
   }
 

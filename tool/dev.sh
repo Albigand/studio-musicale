@@ -27,9 +27,16 @@ case "$cmd" in
             PKG=io.github.albigand.studio_musicale; OUT="$NIGHT/itest.txt"
             adb_ install -r -g "${1:-build/app/outputs/flutter-apk/app-debug.apk}" | tail -1
             adb_ shell am force-stop $PKG; adb_ logcat -c; adb_ shell am start -n $PKG/.MainActivity >/dev/null
-            # a ogni riga "FOTO nome" del test si fotografa lo schermo
+            # righe stampate dal test: "FOTO nome" fotografa lo schermo, "TASTO …" agisce come una persona
             mkdir -p "$NIGHT/foto"; rm -f "$NIGHT"/foto/*.png
-            (ADB_TIMEOUT=600 adb_ logcat -s flutter:V | grep --line-buffered -o 'FOTO [a-z0-9_-]*' | while read -r _ n; do adb_ exec-out screencap -p >"$NIGHT/foto/$n.png" </dev/null; done) & SHOTS=$!
+            (ADB_TIMEOUT=600 adb_ logcat -s flutter:V | grep --line-buffered -oE '(FOTO|TASTO) [a-z0-9_ -]*' | while read -r what n x y; do case "$what $n" in
+              FOTO*) adb_ exec-out screencap -p >"$NIGHT/foto/$n.png" ;;
+              "TASTO casa") adb_ shell input keyevent KEYCODE_HOME ;;
+              "TASTO spegni") adb_ shell input keyevent KEYCODE_SLEEP ;;
+              "TASTO torna") adb_ shell "input keyevent KEYCODE_WAKEUP; wm dismiss-keyguard; am start -n $PKG/.MainActivity" ;;
+              "TASTO tocca") adb_ shell input tap "$x" "$y" ;;
+              "TASTO servizi") adb_ shell "dumpsys activity services $PKG | grep -E 'isForeground|foregroundServiceType'; dumpsys notification --noredact | grep -A3 'pkg=$PKG' | head -8" >"$NIGHT/servizi.txt" ;;
+            esac </dev/null >/dev/null; done) & SHOTS=$!
             trap 'kill $SHOTS 2>/dev/null || true' EXIT
             for i in $(seq 1 120); do adb_ logcat -d -s flutter:V AndroidRuntime:E >"$OUT"
               grep -q 'All tests passed!' "$OUT" && { grep -E 'NOTTE' "$OUT" | cut -c1-220 || true; echo "ESITO: VERDE"; exit 0; }

@@ -10,7 +10,10 @@ import '../features/voice.dart';
 import 'exercise_view.dart';
 import 'metro_page.dart';
 import 'settings_page.dart';
+import 'lessons_tab.dart';
+import 'mine_page.dart';
 import 'theme.dart';
+import 'today_tab.dart';
 import 'tuner_page.dart';
 import 'widgets.dart';
 
@@ -23,6 +26,9 @@ class Section {
 }
 
 final sections = <String, List<Section>>{
+  'Su misura': [
+    Section('mine', 'Il Mio Strumento', Icons.person_outline, 'esercizi pensati per quello che suoni.', MinePage.new),
+  ],
   'Altezza': [
     Section('notes', 'Note Singole', Icons.music_note, 'ascolta una nota e trovala sullo strumento.',
         () => ExercisePage(title: 'Note Singole', create: NotesExercise.new, options: Opt.values.toSet())),
@@ -89,10 +95,12 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: IndexedStack(index: _tab, children: const [TrainTab(), TrainTab()]),
+        body: IndexedStack(index: _tab, children: const [TodayTab(), TrainTab(), LessonsTab(), ToolsTab()]),
         bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (i) => setState(() => _tab = i), destinations: [
-          NavigationDestination(icon: const Icon(Icons.star_outline), selectedIcon: const Icon(Icons.star), label: tr('Oggi')),
+          NavigationDestination(icon: const Icon(Icons.today_outlined), selectedIcon: const Icon(Icons.today), label: tr('Oggi')),
           NavigationDestination(icon: const Icon(Icons.hearing_outlined), selectedIcon: const Icon(Icons.hearing), label: tr('Allena')),
+          NavigationDestination(icon: const Icon(Icons.play_circle_outline), selectedIcon: const Icon(Icons.play_circle), label: tr('Lezioni')),
+          NavigationDestination(icon: const Icon(Icons.speed_outlined), selectedIcon: const Icon(Icons.speed), label: tr('Strumenti')),
         ]),
       );
 }
@@ -150,9 +158,15 @@ class TrainTab extends StatelessWidget {
   const TrainTab({super.key});
   @override
   Widget build(BuildContext context) => TabPage(title: 'Allena', children: [
-        for (final g in sections.entries) ...[
-          SectionTitle(g.key),
-          for (final s in g.value) SectionTile(icon: Icon(s.icon), title: s.title, info: s.info, onTap: () => openPage(context, s.build())),
-        ],
+        for (final g in sections.entries)
+          if (g.key != 'Strumenti') ...[SectionTitle(g.key), ...sectionTiles(context, g.value)],
       ]);
 }
+
+class ToolsTab extends StatelessWidget {
+  const ToolsTab({super.key});
+  @override
+  Widget build(BuildContext context) => TabPage(title: 'Strumenti', children: sectionTiles(context, sections['Strumenti']!));
+}
+
+List<Widget> sectionTiles(BuildContext context, List<Section> l) => [for (final s in l) SectionTile(icon: Icon(s.icon), title: s.title, info: s.info, onTap: () => openPage(context, s.build()))];

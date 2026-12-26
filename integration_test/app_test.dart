@@ -1,7 +1,9 @@
 import 'dart:async';
+import 'dart:developer' show Timeline;
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -11,10 +13,16 @@ import 'package:studio_musicale/audio/mic.dart';
 import 'package:studio_musicale/audio/synth.dart';
 import 'package:studio_musicale/core/music.dart';
 import 'package:studio_musicale/core/settings.dart';
+import 'package:studio_musicale/features/exercise.dart';
+import 'package:studio_musicale/features/metro.dart';
 import 'package:studio_musicale/features/pitch.dart';
+import 'package:studio_musicale/features/pulse.dart';
+import 'package:studio_musicale/features/rhythm.dart';
+import 'package:studio_musicale/features/voice.dart';
 import 'package:studio_musicale/main.dart';
 import 'package:studio_musicale/ui/exercise_view.dart';
 import 'package:studio_musicale/ui/shell.dart';
+import 'package:studio_musicale/ui/tuner_page.dart';
 
 /// Cattura l'uscita del mixer (dopo il compressore), canale sinistro.
 Future<List<double>> capture(Duration d, FutureOr<void> Function() body) async {
@@ -50,8 +58,29 @@ List<int> attacks(List<double> s, {double level = 0.01, int quiet = 2000}) {
 double energy(List<double> s, int from, int n) => sqrt([for (var i = from; i < min(from + n, s.length); i++) s[i] * s[i]].fold(0.0, (a, b) => a + b) / n);
 void note(String s) => debugPrint('NOTTE $s');
 
+/// Aspetta mentre l'app disegna.
+Future<void> frames(WidgetTester t, int ms) async {
+  final end = DateTime.now().add(Duration(milliseconds: ms));
+  while (DateTime.now().isBefore(end)) {
+    await t.pump(const Duration(milliseconds: 16));
+  }
+}
+
+Future<void> openSection(WidgetTester t, String id) async {
+  t.state<NavigatorState>(find.byType(Navigator).first).push(MaterialPageRoute<void>(builder: (_) => sectionOf(id).build()));
+  await frames(t, 900);
+}
+
+Future<void> closeSection(WidgetTester t) async {
+  t.state<NavigatorState>(find.byType(Navigator).first).pop();
+  await frames(t, 900);
+}
+
+double peakOf(List<double> s) => s.fold(0.0, (m, x) => max(m, x.abs()));
+Exercise exercise(WidgetTester t) => t.widget<ExerciseView>(find.byType(ExerciseView)).exercise;
+
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
     await startUp();
   });
@@ -157,4 +186,124 @@ void main() {
     expect(stats.totalQuestions, before + 5);
     expect(stats.accuracy, '100%');
   });
+
+  testWidgets('F5. ritmi, voce, poliritmie, accordatore', (t) async {
+    await t.pumpWidget(const StudioApp());
+    await frames(t, 800);
+    await openSection(t, 'rhythm');
+    final r = exercise(t) as RhythmExercise..setSub(RhythmSub.tap);
+    await frames(t, 300);
+    r.play();
+    final times = [for (final x in r.expected) x.t];
+    var i = 0;
+    while (r.playing) {
+      await t.pump(const Duration(milliseconds: 8));
+      while (i < times.length && synth.heard >= times[i]) {
+        r.tap(synth.heard - times[i++]);
+      }
+      if (i == 5) debugPrint('FOTO ritmo');
+    }
+    note('F5 prova a tempo: ${r.tapResult}');
+    expect(r.tapResult, 'Precisione 100%');
+    await closeSection(t);
+
+    await openSection(t, 'pulse');
+    final p = exercise(t) as PulseExercise..play();
+    await frames(t, 1500);
+    p.setLow(110);
+    await frames(t, 700);
+    final s = await capture(const Duration(milliseconds: 100), () => frames(t, 900));
+    debugPrint('FOTO pulse');
+    final hz = detectPitch(Float32List.fromList(s.sublist(8000, 12096)), MicOptions.tuner);
+    note('F5 poliritmie: picco ${peakOf(s).toStringAsFixed(2)}, altezza ${hz.toStringAsFixed(1)} Hz (attesa 110)');
+    expect(hz, closeTo(110, 1));
+    // nessun buco: ogni 20 ms c'è suono
+    var holes = 0;
+    for (var k = 2000; k + 882 < s.length - 4410; k += 882) {
+      if (peakOf(s.sublist(k, k + 882)) < 0.02) holes++;
+    }
+    note('F5 buchi nel suono continuo: $holes');
+    expect(holes, 0);
+    p.setSub(PulseSub.song);
+    p.play();
+    await frames(t, 1500);
+    final song = await capture(const Duration(milliseconds: 100), () => frames(t, 900));
+    note('F5 canzone: picco ${peakOf(song).toStringAsFixed(2)}');
+    expect(peakOf(song), greaterThan(0.1));
+    await closeSection(t);
+
+    await openSection(t, 'vocal');
+    final v = exercise(t) as VoiceExercise;
+    await v.toggleMic();
+    await frames(t, 4000);
+    note('F5 voce: ${v.history.length} analisi');
+    debugPrint('FOTO voce');
+    expect(v.history.length, greaterThan(50));
+    await closeSection(t);
+    expect(v.mic.running, false);
+
+    await openSection(t, 'tuner');
+    final tuner = t.state<TunerPageState>(find.byType(TunerPage)).t;
+    await tuner.toggleMic();
+    await frames(t, 3000);
+    note('F5 accordatore: ${tuner.history.length} analisi, «${tuner.status}»');
+    debugPrint('FOTO accordatore');
+    expect(tuner.history.length, greaterThan(15));
+    final held = await capture(const Duration(milliseconds: 100), () async {
+      tuner.playRef(45);
+      await frames(t, 1200);
+    });
+    expect(peakOf(held), greaterThan(0.05));
+    await closeSection(t);
+  }, timeout: const Timeout(Duration(minutes: 5)));
+
+  testWidgets('F5. metronomo: tocco vero, secondo piano, schermo spento', (t) async {
+    await t.pumpWidget(const StudioApp());
+    await frames(t, 800);
+    await openSection(t, 'metro');
+    binding.shouldPropagateDevicePointerEvents = true;
+    final ages = <int>[];
+    void watch(PointerEvent e) => e is PointerDownEvent ? ages.add(Timeline.now - e.timeStamp.inMicroseconds) : null;
+    GestureBinding.instance.pointerRouter.addGlobalRoute(watch);
+    final at = t.getCenter(find.text('TAP TAP')) * t.view.devicePixelRatio;
+    for (var i = 0; i < 3; i++) {
+      debugPrint('TASTO tocca ${at.dx.round()} ${at.dy.round()}');
+      await frames(t, 1500);
+    }
+    GestureBinding.instance.pointerRouter.removeGlobalRoute(watch);
+    binding.shouldPropagateDevicePointerEvents = false;
+    note('F5 età dei tocchi veri in µs: $ages; ${metro.tapInfo}');
+    expect(ages, isNotEmpty);
+    expect(ages.every((a) => a > 0 && a < 300000), true, reason: 'stessa base dei tempi');
+
+    metro.setBpm(120);
+    metro.start();
+    await frames(t, 2000);
+    debugPrint('FOTO metronomo');
+    void regular(List<double> s, String when) {
+      final a = attacks(s, level: 0.02, quiet: 4000), d = [for (var i = 1; i < a.length; i++) (a[i] - a[i - 1]) / 44100];
+      note('F5 metronomo $when: ${a.length} colpi, distanze ${d.map((x) => x.toStringAsFixed(3)).toSet().take(6).join(' ')}');
+      expect(a.length, greaterThan(8));
+      expect(d.every((x) => (x - 0.5).abs() < 0.02), true);
+    }
+
+    regular(await capture(const Duration(milliseconds: 100), () => frames(t, 6000)), 'in primo piano');
+    debugPrint('TASTO casa');
+    await Future<void>.delayed(const Duration(seconds: 4));
+    regular(await capture(const Duration(seconds: 8), () {}), 'in secondo piano');
+    debugPrint('TASTO spegni');
+    debugPrint('TASTO servizi');
+    await Future<void>.delayed(const Duration(seconds: 15));
+    regular(await capture(const Duration(seconds: 15), () {}), 'a schermo spento');
+    debugPrint('TASTO torna');
+    await Future<void>.delayed(const Duration(seconds: 4));
+    expect(metro.playing, true);
+    await frames(t, 500);
+    metro.setBpm(60);
+    await frames(t, 1000);
+    metro.stop();
+    final after = await capture(const Duration(milliseconds: 100), () => frames(t, 1500));
+    expect(peakOf(after.sublist(8820)), lessThan(0.01), reason: 'fermato = silenzio');
+    await closeSection(t);
+  }, timeout: const Timeout(Duration(minutes: 5)));
 }

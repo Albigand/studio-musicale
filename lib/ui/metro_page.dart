@@ -34,7 +34,7 @@ class MetroPage extends StatelessWidget {
                                 child: Row(children: [
                                   Expanded(child: TapPad(label: 'TAP TAP', height: 64, onTap: metro.tap)),
                                   const SizedBox(width: 10),
-                                  Expanded(child: PrimaryButton(metro.playing ? 'Ferma' : 'Avvia Metronomo', icon: metro.playing ? Icons.stop : Icons.play_arrow, busy: metro.playing, onTap: metro.toggle)),
+                                  Expanded(child: PrimaryButton(metro.playing ? 'Ferma' : 'Inizia', icon: metro.playing ? Icons.stop : Icons.play_arrow, busy: metro.playing ? true : null, onTap: metro.toggle)),
                                 ])),
                           ])))))));
 

@@ -101,7 +101,7 @@ class RhythmView extends StatelessWidget {
 
   List<Widget> _explore(BuildContext context) {
     final n = RhythmExercise.hits(e.a), g = gaps(e.a);
-    Widget fact(String label, String value) => Expanded(child: MergeSemantics(child: Column(children: [T(label, size: 11, color: context.c.muted), Text(tr(value), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: context.c.primary))])));
+    Widget fact(String label, String value) => Expanded(child: MergeSemantics(child: Column(children: [T(label, size: 11, color: context.c.muted), T(value, align: TextAlign.center, size: 14, weight: FontWeight.w800)])));
     return [
       _Strip(e),
       const SizedBox(height: 10),

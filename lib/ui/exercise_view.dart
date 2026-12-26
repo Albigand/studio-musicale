@@ -59,10 +59,7 @@ class StatsLine extends StatelessWidget {
         child: MergeSemantics(
           child: Column(
             children: [
-              Text(
-                value,
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: color),
-              ),
+              T(value, raw: true, size: 18, weight: FontWeight.w800, color: color),
               FittedBox(
                 fit: BoxFit.scaleDown,
                 child: T(label, size: 11, color: context.c.secondary),

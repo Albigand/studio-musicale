@@ -96,13 +96,11 @@ class ResultPanel extends StatelessWidget {
         for (final (b, [ok, tot]) in r.rows)
           Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(children: [
-                Icon(blockIcon(b), size: 20, color: context.c.accent),
-                const SizedBox(width: 10),
-                Expanded(child: T(b.title, size: 14)),
-                const SizedBox(width: 8),
+              child: Ends(
+                icon: Icon(blockIcon(b), size: 20, color: context.c.accent),
+                T(b.title, size: 14),
                 T(tot > 0 ? '$ok su $tot' : 'saltato', size: 14, weight: FontWeight.w800, color: tot > 0 ? context.c.primary : context.c.muted),
-              ])),
+              )),
       ]));
 }
 

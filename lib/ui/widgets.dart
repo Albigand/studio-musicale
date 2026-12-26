@@ -5,6 +5,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 import '../core/i18n.dart';
 import '../core/music.dart';
 import 'theme.dart';
+import 'whole_words.dart';
 
 final _tag = RegExp(r'<(/?)(strong|b|em|i|kbd|code|s)>|<br ?/?>');
 
@@ -59,8 +60,10 @@ class T extends StatelessWidget {
   final TextAlign? align;
   final int? lines;
   @override
-  Widget build(BuildContext context) => Text(raw ? text : tr(text),
-      textAlign: align, maxLines: lines, overflow: lines == null ? null : TextOverflow.ellipsis, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? context.c.primary));
+  Widget build(BuildContext context) {
+    final t = Text(raw ? text : tr(text), textAlign: align, maxLines: lines, overflow: lines == null ? null : TextOverflow.ellipsis, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? context.c.primary));
+    return lines == null ? WholeWords(child: t) : t;
+  }
 }
 
 class Panel extends StatelessWidget {
@@ -135,7 +138,7 @@ class Pill extends StatelessWidget {
         border: on ? color : null,
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           if (icon != null) ...[IconTheme(data: IconThemeData(color: fg, size: 18), child: icon!), const SizedBox(width: 6)],
-          Flexible(child: Text(raw ? text : tr(text), textAlign: TextAlign.center, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: fg))),
+          Flexible(child: T(text, raw: raw, align: TextAlign.center, size: 13, weight: FontWeight.w700, color: fg)),
         ]));
   }
 }
@@ -175,7 +178,7 @@ class PrimaryButton extends StatelessWidget {
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         Icon(icon, color: ink, size: 24),
         const SizedBox(width: 10),
-        Flexible(child: Text(tr(text), textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: ink))),
+        Flexible(child: T(text, align: TextAlign.center, size: 16, weight: FontWeight.w800, color: ink)),
         if (busy != null) ...[const SizedBox(width: 10), ExcludeSemantics(child: Waves(on: busy!))],
       ]));
 }
@@ -195,7 +198,7 @@ class SecondaryButton extends StatelessWidget {
       border: highlight ? amber : null,
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (icon != null) ...[Icon(icon, size: 19, color: highlight ? ink : context.c.accent), const SizedBox(width: 8)],
-        Flexible(child: Text(tr(text), textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: highlight ? ink : context.c.primary))),
+        Flexible(child: T(text, align: TextAlign.center, size: 14, weight: FontWeight.w700, color: highlight ? ink : context.c.primary)),
       ]));
 }
 
@@ -290,8 +293,8 @@ class ChoiceCard extends StatelessWidget {
         child: Row(children: [
           Expanded(
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(rawTitle ? title : tr(title), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: fg)),
-            if (sub != null) Text(tr(sub!), style: TextStyle(fontSize: 12, color: fg.withValues(alpha: mark == null ? 0.72 : 0.95))),
+            T(title, raw: rawTitle, size: 14, weight: FontWeight.w800, color: fg),
+            if (sub != null) T(sub!, size: 12, color: fg.withValues(alpha: mark == null ? 0.72 : 0.95)),
           ])),
           if (mark == Mark.correct) Icon(Icons.check_circle, color: fg, size: 20) else if (mark == Mark.wrong) Icon(Icons.cancel, color: fg, size: 20),
           if (badge != null && mark == null)
@@ -299,7 +302,7 @@ class ChoiceCard extends StatelessWidget {
                 margin: const EdgeInsets.only(left: 6),
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(color: amber.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(6)),
-                child: Text(badge!, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: context.c.accent))),
+                child: Text(badge!, softWrap: false, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: context.c.accent))),
         ]),
       ),
     );

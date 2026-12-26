@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:studio_musicale/audio/mic.dart';
 import 'package:studio_musicale/audio/synth.dart';
@@ -18,6 +19,7 @@ import 'package:studio_musicale/features/voice.dart';
 import 'package:studio_musicale/ui/info_page.dart';
 import 'package:studio_musicale/ui/lesson_page.dart';
 import 'package:studio_musicale/ui/lessons_tab.dart';
+import 'package:studio_musicale/ui/mine_page.dart' show playerName;
 import 'package:studio_musicale/ui/progress_page.dart';
 import 'package:studio_musicale/ui/settings_page.dart';
 import 'package:studio_musicale/ui/shell.dart';
@@ -52,7 +54,10 @@ void main() {
   for (final code in Platform.environment['LINGUE']?.split(',') ?? I18n.languages.keys) {
     testWidgets('Tutta l\'app in $code', (t) async {
       final photos = Platform.environment['FOTO'];
-      await openApp(t, size: photos == null ? const Size(320, 640) : const Size(390, 844), scale: photos == null ? 1.3 : 1, language: code);
+      // MISURA=800x360 SCALA=2 TEMA=chiaro per provare altri schermi
+      final env = Platform.environment, box = env['MISURA']?.split('x').map(double.parse).toList() ?? (photos == null ? [320.0, 640.0] : [390.0, 844.0]);
+      await openApp(t, size: Size(box[0], box[1]), scale: double.parse(env['SCALA'] ?? (photos == null ? '1.3' : '1')), language: code);
+      settings.update(() => settings.light = env['TEMA'] == 'chiaro');
       PitchTracker.clock = () => synth.out.rawTime;
       FakeMic.denied = false;
       lang.misses.clear();
@@ -70,6 +75,10 @@ void main() {
           }
           if (p.hasContentDimensions) p.jumpTo(0);
           await t.pump();
+        }
+        for (final x in find.byType(RichText).evaluate()) {
+          final p = x.renderObject! as RenderParagraph;
+          if (p.hasSize && p.overflow != TextOverflow.ellipsis && !_universal(p.text.toPlainText()) && !p.text.toPlainText().contains('@') && p.getMinIntrinsicWidth(double.infinity) > p.size.width + 0.5) broken.add('$where: parola spezzata in «${p.text.toPlainText()}»');
         }
         final e = t.takeException();
         if (e != null) broken.add('$where: ${'$e'.split('\n').first}');
@@ -278,6 +287,12 @@ void main() {
       await close(t);
       shellTab.value = 2;
       await wait(t, 300);
+      while (find.byType(LessonCover).evaluate().isEmpty) {
+        await t.drag(find.byType(LessonsTab), const Offset(0, -200));
+        await t.pump();
+      }
+      await t.ensureVisible(find.byType(LessonCover).first);
+      await t.pump();
       await t.tap(find.byType(LessonCover).first);
       await wait(t, 700);
       t.state<LessonPageState>(find.byType(LessonPage)).player.pause();
@@ -285,9 +300,7 @@ void main() {
       await close(t);
 
       expect(broken, isEmpty);
-      for (final f in instruments.values) {
-        _done.add(tr(f.name));
-      }
+      _done.addAll([for (final f in instruments.values) tr(f.name), for (final id in (data['players'] as Map).keys) tr(playerName('$id'))]);
       final left = [for (final m in lang.misses) if (!_universal(m) && !_alreadyDone(m) && !_rhythms.contains(m.replaceFirst('~ ', ''))) m];
       if (code != 'it') expect(left, isEmpty, reason: left.join('\n'));
     }, timeout: const Timeout(Duration(minutes: 10)));

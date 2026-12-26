@@ -67,7 +67,7 @@ class _Card extends StatelessWidget {
                         if (seen) const Positioned(left: 8, top: 8, child: _Tag(Icon(Icons.check, size: 14, color: Color(0xFF34D399)))),
                       ]))),
               const SizedBox(height: 6),
-              Text(title, style: TextStyle(fontSize: 13, height: 1.25, fontWeight: FontWeight.w800, color: context.c.primary)),
+              T(title, raw: true, size: 13, weight: FontWeight.w800),
               T(lessonCategories[l.category]!, size: 11, color: context.c.muted),
             ])));
   }

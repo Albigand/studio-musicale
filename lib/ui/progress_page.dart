@@ -59,7 +59,7 @@ class _TopicRow extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (withArea) T(areaName(t.area), size: 11, weight: FontWeight.w700, color: context.c.muted),
               Row(children: [
-                Expanded(child: Text(topicName(t), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: context.c.primary))),
+                Expanded(child: T(topicName(t), raw: true, size: 14, weight: FontWeight.w600)),
                 if (pct < 70 && t.last.length >= 3) Padding(padding: const EdgeInsets.only(right: 4), child: Icon(Icons.priority_high, size: 16, color: color)),
                 Text('$pct% · ${tr('${t.tot} ${t.tot == 1 ? 'volta' : 'volte'}')}', style: TextStyle(fontSize: 12, color: context.c.secondary)),
               ]),

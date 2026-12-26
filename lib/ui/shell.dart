@@ -101,12 +101,12 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   Widget build(BuildContext context) => ValueListenableBuilder(valueListenable: shellTab, builder: (context, tab, _) => Scaffold(
         // le trenta copertine si disegnano solo quando si apre Lezioni, non all'avvio
         body: IndexedStack(index: tab, children: [const TodayTab(), const TrainTab(), (_lessons |= tab == 2) ? const LessonsTab() : const SizedBox(), const ToolsTab()]),
-        bottomNavigationBar: NavigationBar(selectedIndex: tab, onDestinationSelected: (i) => shellTab.value = i, destinations: [
+        bottomNavigationBar: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.1, child: NavigationBar(selectedIndex: tab, onDestinationSelected: (i) => shellTab.value = i, destinations: [
           NavigationDestination(icon: const Icon(Icons.today_outlined), selectedIcon: const Icon(Icons.today), label: tr('Oggi')),
           NavigationDestination(icon: const Icon(Icons.hearing_outlined), selectedIcon: const Icon(Icons.hearing), label: tr('Allena')),
           NavigationDestination(icon: const Icon(Icons.play_circle_outline), selectedIcon: const Icon(Icons.play_circle), label: tr('Lezioni')),
           NavigationDestination(icon: const Icon(Icons.speed_outlined), selectedIcon: const Icon(Icons.speed), label: tr('Strumenti')),
-        ]),
+        ])),
       ));
 }
 

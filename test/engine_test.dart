@@ -40,7 +40,10 @@ void main() {
     expect(worst, lessThan(0.015));
     for (var i = 0; i < 500; i++) {
       wall += 0.02;
-      expect(s.now, lessThan(out.time + 0.17)); // fermo: il tempo non scappa in avanti
+      final t = s.now;
+      expect(t, lessThan(out.time + 0.17)); // fermo: il tempo non scappa in avanti
+      expect(t, greaterThanOrEqualTo(last)); // né torna indietro
+      last = t;
     }
     final gap = wall - out.time;
     for (var i = 0; i < 50; i++) {
@@ -109,4 +112,47 @@ void main() {
     expect(fake.stopped, isTrue);
     expect(t.running, isFalse);
   });
+
+  test('microfono: uscire e rientrare durante il permesso, e chiusura dal telefono', () async {
+    final first = Completer<Stream<Uint8List>>(), second = Completer<Stream<Uint8List>>(), live = StreamController<Uint8List>();
+    final queue = [first, second], mics = <SlowMic>[];
+    newMic = () => (mics..add(SlowMic(queue.removeAt(0).future))).last;
+    final t = PitchTracker();
+    var lost = 0;
+    final a = t.start(MicOptions.voice, (_, _) {});
+    await t.stop();
+    final b = t.start(MicOptions.voice, (_, _) {}, onLost: () => lost++);
+    first.complete(const Stream.empty());
+    await a;
+    expect((mics[0].stopped, t.starting), (true, true), reason: 'il primo avvio si chiude senza toccare il secondo');
+    second.complete(live.stream);
+    await b;
+    expect(t.running, isTrue);
+    await live.close();
+    await pumpEventQueue();
+    expect((t.running, lost, mics[1].stopped), (false, 1, true));
+    newMic = () => SlowMic(Future.error(MicDenied()));
+    await expectLater(t.start(MicOptions.voice, (_, _) {}), throwsA(isA<MicDenied>()));
+    expect((t.running, t.starting), (false, false));
+  });
+
+  test('un suono fallito si ritenta al tocco successivo', () async {
+    final out = FakeOut()..time = 1, s = Synth(out, clock: () => out.time);
+    await s.init();
+    out.broken = true;
+    await expectLater(s.note('piano', 60), throwsStateError);
+    out.broken = false;
+    await s.note('piano', 60);
+    expect(out.log.single.kind, 'piano');
+  });
+}
+
+class SlowMic implements MicSource {
+  SlowMic(this.pcm);
+  final Future<Stream<Uint8List>> pcm;
+  bool stopped = false;
+  @override
+  Future<Stream<Uint8List>> start() => pcm;
+  @override
+  Future<void> stop() async => stopped = true;
 }

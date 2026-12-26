@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 
+import '../audio/synth.dart';
 import 'music.dart';
+import 'music.dart' as music;
 import 'players.dart';
 import 'progress.dart';
 import 'util.dart';
@@ -12,7 +14,9 @@ class Settings extends ChangeNotifier {
   String? language; // null = lingua del telefono
   String instrument = 'piano', difficulty = 'easy', intervalMode = 'find', lessonLanguage = '';
   int rootPc = 0, octave = 4;
-  double a4 = 440;
+  /// Frequenza del La4: è il sintetizzatore a tenerla.
+  double get a4 => synth.a4;
+  set a4(double v) => synth.a4 = v;
   Player player = const Player(null);
 
   void load() {
@@ -29,7 +33,7 @@ class Settings extends ChangeNotifier {
     intervalMode = get('intervalMode', 'find', (v) => v == 'find' || v == 'identify');
     rootPc = get('rootPc', 0, (v) => v >= 0 && v < 12);
     octave = get('octave', instruments[instrument]!.defaultOctave, (v) => v >= 1 && v <= 7);
-    a4 = get<num>('a4', 440, (v) => v >= 400 && v <= 480).toDouble();
+    a4 = get<num>('a4', 440, (v) => v >= 380 && v <= 480).toDouble();
     player = Player.load();
     applyLanguage();
     // senza una scelta, inglesi e tedeschi leggono C D E
@@ -57,6 +61,10 @@ class Settings extends ChangeNotifier {
     });
     notifyListeners();
   }
+
+  /// Notazione delle note: Do Re Mi oppure C D E.
+  String get notation => music.notation;
+  set notation(String v) => music.notation = v;
 
   void setInstrument(String id) => update(() {
         instrument = id;

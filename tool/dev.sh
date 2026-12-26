@@ -27,6 +27,10 @@ case "$cmd" in
             PKG=io.github.albigand.studio_musicale; OUT="$NIGHT/itest.txt"
             adb_ install -r -g "${1:-build/app/outputs/flutter-apk/app-debug.apk}" | tail -1
             adb_ shell am force-stop $PKG; adb_ logcat -c; adb_ shell am start -n $PKG/.MainActivity >/dev/null
+            # a ogni riga "FOTO nome" del test si fotografa lo schermo
+            mkdir -p "$NIGHT/foto"; rm -f "$NIGHT"/foto/*.png
+            (ADB_TIMEOUT=600 adb_ logcat -s flutter:V | grep --line-buffered -o 'FOTO [a-z0-9_-]*' | while read -r _ n; do adb_ exec-out screencap -p >"$NIGHT/foto/$n.png" </dev/null; done) & SHOTS=$!
+            trap 'kill $SHOTS 2>/dev/null || true' EXIT
             for i in $(seq 1 120); do adb_ logcat -d -s flutter:V AndroidRuntime:E >"$OUT"
               grep -q 'All tests passed!' "$OUT" && { grep -E 'NOTTE' "$OUT" | cut -c1-220 || true; echo "ESITO: VERDE"; exit 0; }
               grep -qE 'Some tests failed|FATAL EXCEPTION' "$OUT" && { cut -c1-220 "$OUT" | tail -60; echo "ESITO: ROSSO"; exit 1; }; sleep 5; done

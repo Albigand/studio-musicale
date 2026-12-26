@@ -48,33 +48,41 @@ class PitchTracker {
   StreamSubscription<Uint8List>? _sub;
   MicOptions _o = MicOptions.voice;
   Float32List _ring = Float32List(0);
-  int _new = 0, _filled = 0;
+  int _new = 0, _filled = 0, _skipped = 0;
   final _clock = Stopwatch()..start();
   double _muteUntil = 0;
   bool get running => _sub != null;
-  bool starting = false;
+  bool get starting => _starting != 0;
+  int _turn = 0, _starting = 0; // ogni avvio ha il suo numero: uno vecchio non può disturbare quello nuovo
 
   /// Ignora il microfono per un po': sta suonando l'app.
   void mute(double seconds) => _muteUntil = max(_muteUntil, _clock.elapsedMicroseconds / 1e6 + seconds);
 
   /// [onPitch] riceve la frequenza (-1 = silenzio) e i secondi passati dall'analisi precedente.
-  Future<void> start(MicOptions options, void Function(double hz, double dt) onPitch) async {
+  /// [onLost]: il telefono ha chiuso il microfono da solo.
+  Future<void> start(MicOptions options, void Function(double hz, double dt) onPitch, {void Function()? onLost}) async {
     if (running || starting) return;
-    starting = true;
+    final turn = _starting = ++_turn;
     _o = options;
     _ring = Float32List(options.size);
-    _new = _filled = 0;
-    final mic = _mic = newMic();
+    _new = _filled = _skipped = 0;
+    final mic = newMic();
     try {
       final stream = await mic.start();
-      if (!starting || _mic != mic) return await mic.stop(); // l'utente ha cambiato sezione durante la richiesta del permesso
-      _sub = stream.listen((b) => _feed(b, onPitch), onError: (_) {});
+      if (turn != _turn) return await mic.stop(); // l'utente ha cambiato sezione durante la richiesta del permesso
+      _mic = mic;
+      void lost() {
+        if (turn != _turn) return;
+        stop().ignore();
+        onLost?.call();
+      }
+
+      _sub = stream.listen((b) => _feed(b, onPitch), onError: (_) => lost(), onDone: lost);
     } catch (_) {
-      if (_mic == mic) _mic = null;
-      unawaited(mic.stop().catchError((_) {}));
-      rethrow;
+      mic.stop().ignore();
+      if (turn == _turn) rethrow;
     } finally {
-      starting = false;
+      if (_starting == turn) _starting = 0;
     }
   }
 
@@ -98,21 +106,24 @@ class PitchTracker {
       // telefono lento: si saltano le analisi intermedie, mai l'ultima del blocco
       if (spent.elapsedMilliseconds > 12 && n - i >= hop) {
         _new = 0;
+        _skipped++;
         continue;
       }
       _new = 0;
       final captured = arrived - (n - i) / sampleRate;
-      onPitch(captured < _muteUntil ? -1 : detectPitch(_ring, _o), hop / sampleRate);
+      onPitch(captured < _muteUntil ? -1 : detectPitch(_ring, _o), hop * (1 + _skipped) / sampleRate);
+      _skipped = 0;
       if (_sub == null) return;
     }
   }
 
   Future<void> stop() async {
-    starting = false;
+    _turn++;
+    _starting = 0;
     final sub = _sub, mic = _mic;
     _sub = null;
     _mic = null;
     await sub?.cancel();
-    if (sub != null) await mic?.stop();
+    await mic?.stop();
   }
 }

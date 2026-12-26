@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../core/i18n.dart';
 import '../core/music.dart';
@@ -369,4 +370,156 @@ class Stepper2 extends StatelessWidget {
         Flexible(child: Container(constraints: const BoxConstraints(minWidth: 92), padding: const EdgeInsets.symmetric(horizontal: 6), child: Text(value, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: context.c.accent)))),
         Tap(onTap: onMore, label: more, padding: EdgeInsets.zero, child: Icon(Icons.add, color: context.c.primary)),
       ]);
+}
+
+/// Scelta fra molte voci: menù a tendina.
+class Select<V> extends StatelessWidget {
+  const Select(this.label, {super.key, required this.items, required this.value, required this.onPick, this.raw = false});
+  final String label;
+  final Map<V, String> items;
+  final V value;
+  final bool raw;
+  final void Function(V) onPick;
+  @override
+  Widget build(BuildContext context) => DropdownButtonFormField<V>(
+      key: ValueKey((value, items.length)), // il valore può cambiare anche da fuori
+      initialValue: value,
+      isExpanded: true,
+      itemHeight: null,
+      menuMaxHeight: 420,
+      dropdownColor: context.c.control,
+      style: TextStyle(fontFamily: 'Inter', fontSize: 14, fontWeight: FontWeight.w600, color: context.c.primary),
+      decoration: fieldStyle(context, label),
+      items: [for (final e in items.entries) DropdownMenuItem(value: e.key, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(raw ? e.value : tr(e.value))))],
+      selectedItemBuilder: (_) => [for (final e in items.values) Text(raw ? e : tr(e), maxLines: 1, overflow: TextOverflow.ellipsis)],
+      onChanged: (v) => v is V ? onPick(v) : null);
+}
+
+InputDecoration fieldStyle(BuildContext context, String label) {
+  OutlineInputBorder b(Color c) => OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c));
+  return InputDecoration(
+      labelText: tr(label),
+      labelStyle: TextStyle(color: context.c.secondary),
+      filled: true,
+      fillColor: context.c.control,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      enabledBorder: b(context.c.subtle),
+      focusedBorder: b(amber));
+}
+
+/// Parte apribile, chiusa finché non serve.
+class Fold extends StatelessWidget {
+  const Fold(this.title, {super.key, required this.icon, required this.children});
+  final String title;
+  final IconData icon;
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) => Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Material(
+          color: context.c.card,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: context.c.border)),
+          child: ExpansionTile(
+              shape: const Border(),
+              leading: Icon(icon, color: context.c.accent),
+              title: T(title, size: 14, weight: FontWeight.w700),
+              iconColor: context.c.secondary,
+              collapsedIconColor: context.c.secondary,
+              childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+              expandedCrossAxisAlignment: CrossAxisAlignment.start,
+              children: children)));
+}
+
+/// Cursore con etichetta e valore sopra.
+class LabeledSlider extends StatelessWidget {
+  const LabeledSlider({super.key, required this.label, required this.value, required this.min, required this.max, required this.onChanged, this.divisions, this.name});
+  final String label;
+  final String? name;
+  final double value, min, max;
+  final int? divisions;
+  final void Function(double)? onChanged;
+  @override
+  Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.c.secondary)),
+        Semantics(label: tr(name ?? label), child: Slider(value: value.clamp(min, max), min: min, max: max, divisions: divisions, onChanged: onChanged, semanticFormatterCallback: (_) => label)),
+      ]);
+}
+
+/// Ridisegna a ogni fotogramma finché [on] è vero.
+class Frames extends StatefulWidget {
+  const Frames({super.key, required this.on, required this.builder});
+  final bool on;
+  final Widget Function(BuildContext) builder;
+  @override
+  State<Frames> createState() => _FramesState();
+}
+
+class _FramesState extends State<Frames> with SingleTickerProviderStateMixin {
+  late final _t = createTicker((_) => setState(() {}));
+  void _sync() => widget.on == _t.isActive ? null : (widget.on ? _t.start() : _t.stop());
+  @override
+  void initState() {
+    super.initState();
+    _sync();
+  }
+
+  @override
+  void didUpdateWidget(Frames oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _sync();
+  }
+
+  @override
+  void dispose() {
+    _t.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => KeepAwake(on: widget.on, child: widget.builder(context));
+}
+
+/// Tiene acceso lo schermo finché [on] è vero, anche con più richieste insieme.
+class KeepAwake extends StatefulWidget {
+  const KeepAwake({super.key, required this.on, required this.child});
+  final bool on;
+  final Widget child;
+  static int _wanted = 0;
+  static void _add(int n) {
+    final before = _wanted > 0;
+    _wanted += n;
+    if (before != _wanted > 0) WakelockPlus.toggle(enable: _wanted > 0).ignore();
+  }
+
+  @override
+  State<KeepAwake> createState() => _KeepAwakeState();
+}
+
+class _KeepAwakeState extends State<KeepAwake> {
+  bool _on = false;
+  void _set(bool on) {
+    if (on != _on) KeepAwake._add((_on = on) ? 1 : -1);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _set(widget.on);
+  }
+
+  @override
+  void didUpdateWidget(KeepAwake oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _set(widget.on);
+  }
+
+  @override
+  void dispose() {
+    _set(false);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

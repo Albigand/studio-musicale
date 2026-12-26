@@ -10,7 +10,11 @@ import 'package:studio_musicale/audio/dsp.dart';
 import 'package:studio_musicale/audio/mic.dart';
 import 'package:studio_musicale/audio/synth.dart';
 import 'package:studio_musicale/core/music.dart';
-import 'package:studio_musicale/core/util.dart';
+import 'package:studio_musicale/core/settings.dart';
+import 'package:studio_musicale/features/pitch.dart';
+import 'package:studio_musicale/main.dart';
+import 'package:studio_musicale/ui/exercise_view.dart';
+import 'package:studio_musicale/ui/shell.dart';
 
 /// Cattura l'uscita del mixer (dopo il compressore), canale sinistro.
 Future<List<double>> capture(Duration d, FutureOr<void> Function() body) async {
@@ -49,10 +53,7 @@ void note(String s) => debugPrint('NOTTE $s');
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   setUpAll(() async {
-    await Store.init();
-    await loadData();
-    synth = Synth(SoLoudOut());
-    await synth.init();
+    await startUp();
   });
 
   testWidgets('B. accento e battito nello stesso rapporto del sito', (t) async {
@@ -110,5 +111,50 @@ void main() {
     await tracker.stop();
     note('microfono: $n analisi in 3 s');
     expect(n, greaterThan(20));
+  });
+
+  testWidgets('F4. partita completa dalle schermate vere', (t) async {
+    await t.pumpWidget(const StudioApp());
+    await t.pump(const Duration(seconds: 1));
+    settings.update(() {
+      settings.language = 'it';
+      settings.notation = 'it';
+      settings.difficulty = 'easy';
+    });
+    Future<void> frames(int ms) async {
+      final end = DateTime.now().add(Duration(milliseconds: ms));
+      while (DateTime.now().isBefore(end)) {
+        await t.pump(const Duration(milliseconds: 16));
+      }
+    }
+
+    final before = stats.totalQuestions;
+    for (final id in ['notes', 'intervals', 'chords', 'melody', 'cadence']) {
+      t.state<NavigatorState>(find.byType(Navigator).first).push(MaterialPageRoute<void>(builder: (_) => sectionOf(id).build()));
+      await frames(700);
+      final sound = await capture(const Duration(milliseconds: 100), () => frames(900));
+      final e = t.widget<ExerciseView>(find.byType(ExerciseView)).exercise;
+      switch (e) {
+        case NotesExercise():
+          e.press(e.target!);
+        case IntervalsExercise():
+          e.press(e.target!.root + e.target!.type.semitones);
+        case ChordsExercise():
+          e.guess(e.target!.type);
+        case MelodyExercise():
+          e.notes.skip(1).toList().forEach(e.press);
+        case CadenceExercise():
+          e.guess(e.target!);
+        default:
+      }
+      await frames(600);
+      note('F4 $id: picco ${sound.fold(0.0, (m, x) => max(m, x.abs())).toStringAsFixed(2)}, ${stats.score} punti');
+      debugPrint('FOTO $id');
+      await frames(1200);
+      t.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await frames(500);
+    }
+    expect(stats.totalQuestions, before + 5);
+    expect(stats.accuracy, '100%');
   });
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer' show Timeline;
 import 'dart:math';
 import 'dart:typed_data';
+import 'dart:ui' show FrameTiming;
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';

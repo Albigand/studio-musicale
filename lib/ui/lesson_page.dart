@@ -197,7 +197,7 @@ class _LessonControlsState extends State<LessonControls> {
                     const SizedBox(width: 12),
                     Text(clockText(t), textScaler: TextScaler.noScaling, style: small),
                     Expanded(
-                        child: Slider(
+                        child: Semantics(label: tr('Posizione nel video'), child: Slider(
                             semanticFormatterCallback: clockText,
                             max: p.duration,
                             value: t.clamp(0, p.duration),
@@ -206,7 +206,7 @@ class _LessonControlsState extends State<LessonControls> {
                               p.pause();
                             },
                             onChanged: p.seek,
-                            onChangeEnd: (_) => _resume ? p.play() : null)),
+                            onChangeEnd: (_) => _resume ? p.play() : null))),
                     Text(clockText(p.duration), textScaler: TextScaler.noScaling, style: small),
                     const SizedBox(width: 12),
                   ])),

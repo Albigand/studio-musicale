@@ -36,7 +36,7 @@ const controls = await page.evaluate(() => {
 });
 await browser.close();
 console.log([writeJson('assets/data/data.json', out.data), writeJson('assets/data/i18n.json', out.i18n), writeJson('assets/data/lessons.json', out.lessons),
-  writeJson('assets/data/lesson_times.json', out.times), writeJson('assets/data/info.json', out.info)].join('\n'));
+  writeJson('assets/data/lesson_times.json', out.times)].join('\n'));
 const parity = path.join(ROOT, 'tool/parita.json');
 fs.writeFileSync(parity, JSON.stringify(controls, null, 1));
 const by = {}; controls.forEach(c => { by[c.area] = (by[c.area] || 0) + 1; });

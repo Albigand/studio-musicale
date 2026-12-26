@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -12,6 +14,7 @@ import 'core/util.dart';
 import 'features/daily.dart';
 import 'features/lesson.dart';
 import 'features/metro.dart';
+import 'selftest.dart';
 import 'ui/shell.dart';
 import 'ui/theme.dart';
 
@@ -28,6 +31,7 @@ Future<void> startUp([AudioOut? out, double Function()? clock]) async {
   synth = Synth(out ?? SoLoudOut(), clock: clock);
   await _loadSaved();
   await synth.init();
+  if (selfTestOn) unawaited(selfTest());
 }
 
 Future<void> _loadSaved() async {

@@ -42,7 +42,8 @@ class FeedbackPage extends StatefulWidget {
 
 class _FeedbackPageState extends State<FeedbackPage> {
   final _text = TextEditingController();
-  String _status = '';
+  String _status = '', _type = _types.first;
+  static const _types = ['Segnalo un errore', 'Propongo un\'idea', 'Contenuto musicale da correggere', 'Altro'];
   @override
   void dispose() {
     _text.dispose();
@@ -54,7 +55,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
   Future<void> _send() async {
     if (_text.text.trim().isEmpty) return _say('Scrivi prima il messaggio.');
-    final uri = Uri.parse('mailto:$contactEmail?subject=${Uri.encodeComponent('[Studio Musicale] ${tr('Suggerimento')}')}&body=${Uri.encodeComponent(_body)}');
+    final uri = Uri.parse('mailto:$contactEmail?subject=${Uri.encodeComponent('[Studio Musicale] ${tr(_type)}')}&body=${Uri.encodeComponent(_body)}');
     var ok = false;
     try {
       ok = await launchUrl(uri);
@@ -76,6 +77,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
       body: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
         T('Hai trovato un errore, o ti manca un esercizio? Scrivimelo qui.', size: 14, color: context.c.secondary),
         const SizedBox(height: 12),
+        Select<String>('Tipo di messaggio', items: {for (final x in _types) x: x}, value: _type, onPick: (v) => setState(() => _type = v)),
+        const SizedBox(height: 10),
         TextField(controller: _text, minLines: 5, maxLines: 10, maxLength: 1500, textCapitalization: TextCapitalization.sentences, decoration: fieldStyle(context, 'Messaggio')),
         const SizedBox(height: 8),
         PrimaryButton('Prepara l\'email', icon: Icons.mail_outline, onTap: _send),

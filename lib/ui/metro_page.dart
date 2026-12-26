@@ -8,6 +8,7 @@ import '../features/exercise.dart' show Tone;
 import '../features/metro.dart';
 import 'exercise_view.dart' show Feedback2;
 import 'rhythm_view.dart';
+import 'shell.dart' show sectionOf;
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -117,6 +118,11 @@ class MetroPage extends StatelessWidget {
                       textAlign: TextAlign.center, style: TextStyle(fontSize: 18, letterSpacing: 2, color: context.c.accent))),
             ])),
             SwitchRow('Aggiungi il clic sulle pulsazioni', value: m.pulse, onChanged: (v) => m.change(() => m.pulse = v)),
+            SecondaryButton('Disegna un altro ritmo nel cerchio', icon: Icons.edit_outlined, onTap: () {
+              m.stop();
+              Navigator.of(context).pushReplacement(MaterialPageRoute<void>(builder: (_) => sectionOf('rhythm').build()));
+            }),
+            const SizedBox(height: 8),
             T('In «Ritmi → Esplora» costruisci il ritmo e premi «Usalo come metronomo».', size: 12, color: context.c.muted),
           ],
       },

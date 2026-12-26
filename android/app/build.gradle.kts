@@ -27,6 +27,7 @@ android {
     // Chiave di pubblicazione: android/key.properties (mai nel repo) con storeFile, storePassword, keyAlias, keyPassword.
     // Senza quel file si firma con la chiave di prova: va bene per installare a mano, non per il Play Store.
     val keys = Properties().apply { rootProject.file("key.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) } }
+    if (keys.isEmpty) logger.warn("ATTENZIONE: manca android/key.properties, l'APK sarà firmato con la chiave di prova (il Play Store lo rifiuta).")
     signingConfigs {
         if (!keys.isEmpty) create("release") {
             storeFile = rootProject.file(keys.getProperty("storeFile"))

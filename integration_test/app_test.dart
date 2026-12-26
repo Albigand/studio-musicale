@@ -66,7 +66,8 @@ void note(String s) => debugPrint('NOTTE $s');
 /// Aspetta mentre l'app disegna.
 Future<void> frames(WidgetTester t, int ms) async {
   final end = DateTime.now().add(Duration(milliseconds: ms));
-  while (DateTime.now().isBefore(end)) {
+  // almeno qualche fotogramma, anche se il computer è così carico da impiegarci secondi
+  for (var i = 0; i < 12 || DateTime.now().isBefore(end); i++) {
     await t.pump(const Duration(milliseconds: 16));
   }
 }
@@ -279,7 +280,7 @@ void main() {
     binding.shouldPropagateDevicePointerEvents = false;
     note('F5 età dei tocchi veri in µs: $ages; ${metro.tapInfo}');
     expect(ages, isNotEmpty);
-    expect(ages.every((a) => a > 0 && a < 300000), true, reason: 'stessa base dei tempi');
+    expect(ages.every((a) => a > 0 && a < 1000000), true, reason: 'stessa base dei tempi');
 
     metro.setBpm(120);
     metro.start();

@@ -86,6 +86,9 @@ class LessonCover extends StatefulWidget {
   final Lesson lesson;
   final String lang;
   static final _images = <String, ui.Image>{};
+
+  /// Una copertina alla volta: trenta insieme bloccano la scheda grafica dei telefoni modesti.
+  static Future<void> _queue = Future.value();
   @override
   State<LessonCover> createState() => _LessonCoverState();
 }
@@ -95,16 +98,21 @@ class _LessonCoverState extends State<LessonCover> {
   @override
   void initState() {
     super.initState();
-    _draw();
+    _ask();
   }
 
   @override
   void didUpdateWidget(LessonCover old) {
     super.didUpdateWidget(old);
-    _draw();
+    _ask();
+  }
+
+  void _ask() {
+    if (!LessonCover._images.containsKey(_key)) LessonCover._queue = LessonCover._queue.then((_) => _draw()).catchError((Object _) {});
   }
 
   Future<void> _draw() async {
+    if (!mounted) return;
     final key = _key;
     if (LessonCover._images.containsKey(key)) return;
     const size = 400;

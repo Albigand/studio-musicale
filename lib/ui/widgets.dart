@@ -469,12 +469,16 @@ class Ends extends StatelessWidget {
   final Widget start, end;
   final Widget? icon;
   @override
-  Widget build(BuildContext context) => SizedBox(
-      width: double.infinity,
-      child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
-        Row(mainAxisSize: MainAxisSize.min, children: [if (icon != null) ...[icon!, const SizedBox(width: 10)], Flexible(child: start)]),
-        end,
-      ]));
+  Widget build(BuildContext context) {
+    final head = [if (icon != null) ...[icon!, const SizedBox(width: 10)]];
+    if (MediaQuery.textScalerOf(context).scale(10) <= 13) return Row(children: [...head, Expanded(child: start), const SizedBox(width: 8), end]);
+    return SizedBox(
+        width: double.infinity,
+        child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
+          Row(mainAxisSize: MainAxisSize.min, children: [...head, Flexible(child: start)]),
+          end,
+        ]));
+  }
 }
 
 /// Pagina interna: titolo, larghezza comoda anche su tablet, niente sotto la tacca o la barra di navigazione.

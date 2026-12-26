@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 
 import '../core/i18n.dart';
+import '../theme/theme.dart';
 import '../core/music.dart';
 import 'widgets.dart';
 
@@ -63,7 +64,7 @@ class InstrumentViewState extends State<InstrumentView> {
         if (target != null && spots.any((x) => x - 24 >= offset && x + 24 <= offset + _view)) return; // già in vista
         final middle = offset + _view / 2, x = spots.reduce((a, b) => (a - middle).abs() <= (b - middle).abs() ? a : b);
         final to = (target == null ? x : x - _view / 2).clamp(0.0, _scroll.position.maxScrollExtent);
-        jump ? _scroll.jumpTo(to) : _scroll.animateTo(to, duration: const Duration(milliseconds: 260), curve: Curves.easeOut);
+        jump ? _scroll.jumpTo(to) : _scroll.animateTo(to, duration: Motion.slow, curve: Curves.easeOut);
       });
 
   /// Usato dai test: la nota è davvero visibile adesso?
@@ -72,7 +73,7 @@ class InstrumentViewState extends State<InstrumentView> {
 
   void _press(int midi) {
     setState(() => _pressed = midi);
-    Future<void>.delayed(const Duration(milliseconds: 150), () {
+    Future<void>.delayed(Motion.quick, () {
       if (mounted) setState(() => _pressed = null);
     });
     widget.onPress(midi);
@@ -131,12 +132,12 @@ class _Edges extends StatelessWidget {
                 Widget side(bool left, bool on) => Align(
                     alignment: left ? Alignment.centerLeft : Alignment.centerRight,
                     child: AnimatedOpacity(
-                        duration: const Duration(milliseconds: 150),
+                        duration: Motion.quick,
                         opacity: on ? 1 : 0,
                         child: Container(
-                            width: 30,
-                            decoration: BoxDecoration(gradient: LinearGradient(begin: left ? Alignment.centerLeft : Alignment.centerRight, end: left ? Alignment.centerRight : Alignment.centerLeft, colors: const [Color(0xCC000000), Color(0x00000000)])),
-                            child: Icon(left ? Icons.chevron_left : Icons.chevron_right, color: Colors.white, size: 22))));
+                            width: 24,
+                            color: Stage.page.withValues(alpha: 0.6),
+                            child: Icon(left ? Icons.chevron_left : Icons.chevron_right, color: paper, size: IconSize.medium))));
                 return Stack(children: [side(true, p != null && p.pixels > 4), side(false, p == null || p.pixels < p.maxScrollExtent - 4)]);
               })));
 }
@@ -273,7 +274,7 @@ class _BodyPainter extends CustomPainter {
           canvas.drawRect(Rect.fromLTRB(x - (k.open ? 6 : bowed ? 1 : 3), top, x, bottom), Paint()..color = k.open ? (bowed ? const Color(0xFFD97706) : const Color(0xFFF8FAFC)) : bowed ? const Color(0x4094A3B8) : const Color(0xFFCBD5E1));
           if (bowed) continue;
           final tp = TextPainter(
-              text: TextSpan(text: roman[k.index], style: TextStyle(fontFamily: 'Inter', fontSize: 11, fontWeight: FontWeight.w700, color: k.open ? const Color(0xFFFBBF24) : id == 'ukulele' ? const Color(0xFFFFF7ED) : const Color(0xFFD6C3B3))),
+              text: TextSpan(text: roman[k.index], style: TextStyle(fontFamily: 'Inter', fontSize: 11, fontWeight: Weight.strong, color: k.open ? const Color(0xFFFBBF24) : id == 'ukulele' ? const Color(0xFFFFF7ED) : const Color(0xFFD6C3B3))),
               textDirection: TextDirection.ltr)
             ..layout();
           tp.paint(canvas, Offset(k.rect.center.dx - tp.width / 2, 12));
@@ -323,12 +324,7 @@ class _BodyPainter extends CustomPainter {
   bool shouldRepaint(_BodyPainter old) => old.id != id || old.layout.width != layout.width || old.layout.keys.length != layout.keys.length || old.layout.keys.first.midi != layout.keys.first.midi;
 }
 
-const _markColors = {
-  Mark.root: ([0xFFFDE68A, 0xFFF59E0B], 0xFF111827),
-  Mark.correct: ([0xFF86EFAC, 0xFF22C55E], 0xFF052E16),
-  Mark.wrong: ([0xFFEF4444, 0xFFDC2626], 0xFFFFFFFF),
-  Mark.hint: ([0xFFFEF08A, 0xFFFACC15], 0xFF111827),
-};
+const _markColors = {Mark.root: Stage.root, Mark.correct: Stage.correct, Mark.wrong: Stage.wrong, Mark.hint: Stage.answer};
 const markNames = {Mark.root: 'evidenziata', Mark.correct: 'giusta', Mark.wrong: 'sbagliata', Mark.hint: 'risposta corretta'};
 
 class _Key extends StatelessWidget {
@@ -342,16 +338,15 @@ class _Key extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = mark == null ? null : _markColors[mark], sharp = isBlack(spot.midi), cell = spot.kind == _Kind.cell, harp = spot.kind == _Kind.harp;
-    Widget label(Color color, double size) => FittedBox(fit: BoxFit.scaleDown, child: Text(midiName(spot.midi), maxLines: 1, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: size, fontWeight: FontWeight.w800, color: m == null ? color : Color(m.$2))));
-    final glow = m == null ? const <BoxShadow>[] : [BoxShadow(color: Color(m.$1.last).withValues(alpha: 0.6), blurRadius: 14)];
+    Widget label(Color color, double size) => FittedBox(fit: BoxFit.scaleDown, child: Text(midiName(spot.midi), maxLines: 1, textScaler: TextScaler.noScaling, style: TextStyle(fontSize: size, fontWeight: Weight.heavy, color: m == null ? color : m.$2)));
     final dashed = previous && mark == null;
     Widget pill() => AnimatedScale(
-        duration: const Duration(milliseconds: 90),
+        duration: Motion.press,
         scale: pressed ? 0.9 : mark == Mark.root ? 1.1 : 1,
         child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
             decoration: BoxDecoration(
-                color: m == null ? const Color(0xE60F172A) : Color(m.$1.last), borderRadius: BorderRadius.circular(20), border: Border.all(width: dashed ? 2.5 : 1, color: dashed ? const Color(0xFFA5B4FC) : const Color(0x7394A3B8)), boxShadow: glow),
+                color: m == null ? const Color(0xE60F172A) : m.$1, borderRadius: BorderRadius.circular(20), border: Border.all(width: dashed ? 2.5 : 1, color: dashed ? const Color(0xFFA5B4FC) : const Color(0x7394A3B8))),
             child: label(const Color(0xFFF8FAFC), 12)));
 
     final Widget body;
@@ -362,9 +357,9 @@ class _Key extends StatelessWidget {
         final base = pc(spot.midi) == 0 ? const Color(0xFFEF4444) : pc(spot.midi) == 5 ? const Color(0xFF60A5FA) : const Color(0xFFFFF7E6);
         body = Stack(alignment: Alignment.bottomCenter, children: [
           AnimatedSlide(
-              duration: const Duration(milliseconds: 60),
+              duration: Motion.press,
               offset: Offset(pressed ? 0.12 : 0, 0),
-              child: Center(child: Container(width: m != null ? 5 : sharp ? 2 : 3, decoration: BoxDecoration(color: m == null ? base.withValues(alpha: sharp ? 0.55 : 1) : Color(m.$1.last), boxShadow: glow)))),
+              child: Center(child: Container(width: m != null ? 5 : sharp ? 2 : 3, decoration: BoxDecoration(color: m == null ? base.withValues(alpha: sharp ? 0.55 : 1) : m.$1)))),
           Padding(padding: EdgeInsets.only(bottom: sharp ? 44 : 8), child: pill()),
         ]);
       default:
@@ -384,7 +379,7 @@ class _Key extends StatelessWidget {
             alignment: round ? Alignment.center : Alignment.bottomCenter,
             padding: EdgeInsets.fromLTRB(1, 0, 1, round ? 0 : 8),
             decoration: BoxDecoration(
-                gradient: _v(m?.$1 ?? colors), borderRadius: radius, border: Border.all(width: dashed ? 3 : 1, color: dashed ? const Color(0xFF818CF8) : Color(edge)), boxShadow: [if (!pressed && !round) BoxShadow(color: Color(edge), offset: const Offset(0, 4)), ...glow]),
+                color: m?.$1, gradient: m == null ? _v(colors) : null, borderRadius: radius, border: Border.all(width: dashed ? 3 : 1, color: dashed ? const Color(0xFF818CF8) : Color(edge)), boxShadow: [if (!pressed && !round) BoxShadow(color: Color(edge), offset: const Offset(0, 4))]),
             child: valves == null
                 ? label(Color(text), spot.kind == _Kind.black ? 11 : 12)
                 : Column(mainAxisAlignment: MainAxisAlignment.end, children: [

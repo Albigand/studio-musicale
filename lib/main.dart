@@ -16,7 +16,7 @@ import 'features/lesson.dart';
 import 'features/metro.dart';
 import 'selftest.dart';
 import 'ui/shell.dart';
-import 'ui/theme.dart';
+import 'theme/theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -78,15 +78,15 @@ class _BootState extends State<Boot> {
                       child: !s.hasError
                           ? const CircularProgressIndicator()
                           : Padding(
-                              padding: const EdgeInsets.all(24),
+                              padding: const EdgeInsets.all(Gap.xl),
                               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                                const Icon(Icons.volume_off, size: 48, color: amber),
-                                const SizedBox(height: 16),
+                                const Icon(Icons.volume_off, size: IconSize.hero, color: amber),
+                                const SizedBox(height: Gap.l),
                                 // i dizionari potrebbero non essere stati caricati: due lingue bastano
-                                const Text('L\'app non riesce ad avviarsi.\nThe app could not start.', textAlign: TextAlign.center, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                                const SizedBox(height: 8),
-                                Text('${s.error}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 12)),
-                                const SizedBox(height: 16),
+                                const Text('L\'app non riesce ad avviarsi.\nThe app could not start.', textAlign: TextAlign.center, style: TextStyle(fontSize: Txt.title, fontWeight: Weight.strong)),
+                                const SizedBox(height: Gap.s),
+                                Text('${s.error}', textAlign: TextAlign.center, style: const TextStyle(fontSize: Txt.caption)),
+                                const SizedBox(height: Gap.l),
                                 FilledButton(onPressed: () => setState(() => _ready = widget.start()), child: const Text('Riprova · Retry')),
                               ]))))));
 }
@@ -158,10 +158,10 @@ class AudioBanner extends StatelessWidget {
                   child: SafeArea(
                       bottom: false,
                       child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          padding: const EdgeInsets.symmetric(horizontal: Gap.l),
                           child: Row(children: [
-                            Expanded(child: Text(tr('L\'audio del telefono non risponde.'), style: const TextStyle(color: ink, fontWeight: FontWeight.w700))),
-                            TextButton(onPressed: SoLoudOut.retry, child: Text(tr('Riattiva audio'), style: const TextStyle(color: ink, fontWeight: FontWeight.w800))),
+                            Expanded(child: Text(tr('L\'audio del telefono non risponde.'), style: const TextStyle(color: ink, fontWeight: Weight.strong))),
+                            TextButton(onPressed: SoLoudOut.retry, child: Text(tr('Riattiva audio'), style: const TextStyle(color: ink, fontWeight: Weight.heavy))),
                           ])))),
             Expanded(child: child!),
           ]));

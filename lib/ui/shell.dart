@@ -13,7 +13,7 @@ import 'metro_page.dart';
 import 'settings_page.dart';
 import 'lessons_tab.dart';
 import 'mine_page.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'today_tab.dart';
 import 'tuner_page.dart';
 import 'widgets.dart';
@@ -121,12 +121,12 @@ class TabPage extends StatelessWidget {
       child: Center(
           child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 720),
-              child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: [
+              child: ListView(padding: const EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xl), children: [
                 Row(children: [
-                  Expanded(child: Semantics(header: true, child: T(title, size: 26, weight: FontWeight.w800))),
+                  Expanded(child: Semantics(header: true, child: T(title, size: Txt.page, weight: Weight.heavy))),
                   IconButton(tooltip: tr('Impostazioni'), icon: const Icon(Icons.settings_outlined), onPressed: () => openPage(context, const SettingsPage())),
                 ]),
-                const SizedBox(height: 8),
+                const SizedBox(height: Gap.s),
                 ...children,
               ]))));
 }
@@ -141,19 +141,19 @@ class SectionTile extends StatelessWidget {
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) => Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: Gap.s),
       child: Tap(
           onTap: onTap,
-          radius: 16,
+          radius: Radii.control,
           color: context.c.card,
           border: context.c.border,
           minHeight: 64,
           child: Row(children: [
-            Container(width: 42, height: 42, alignment: Alignment.center, decoration: BoxDecoration(color: amber.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(12)), child: IconTheme(data: IconThemeData(color: context.c.accent, size: 24), child: icon)),
-            const SizedBox(width: 12),
+            SizedBox(width: Gap.xxl, child: IconTheme(data: IconThemeData(color: context.c.accent, size: IconSize.large), child: Center(child: icon))),
+            const SizedBox(width: Gap.m),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-              T(title, size: 15, weight: FontWeight.w800),
-              if (info != null) Padding(padding: const EdgeInsets.only(top: 2), child: T(capital(tr(info!)), raw: true, size: 12, color: context.c.secondary)),
+              T(title, size: Txt.title, weight: Weight.heavy),
+              if (info != null) Padding(padding: const EdgeInsets.only(top: 2), child: T(capital(tr(info!)), raw: true, size: Txt.caption, color: context.c.secondary)),
             ])),
             trailing ?? Icon(Icons.chevron_right, color: context.c.muted),
           ])));

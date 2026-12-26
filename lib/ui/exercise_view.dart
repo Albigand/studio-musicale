@@ -15,7 +15,7 @@ import 'instrument.dart';
 import 'pulse_view.dart';
 import 'rhythm_view.dart';
 import 'voice_view.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'widgets.dart';
 
 /// Contenuto in alto, comandi in basso (zona del pollice); se non c'è spazio scorre tutto.
@@ -25,7 +25,7 @@ class TopBottom extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) => SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      padding: const EdgeInsets.fromLTRB(Gap.m, Gap.s, Gap.m, Gap.m),
       child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: (box.maxHeight - 20).clamp(0, double.infinity)),
         child: Center(
@@ -36,7 +36,7 @@ class TopBottom extends StatelessWidget {
               children: [
                 Column(mainAxisSize: MainAxisSize.min, children: top),
                 Padding(
-                  padding: const EdgeInsets.only(top: 12),
+                  padding: const EdgeInsets.only(top: Gap.m),
                   child: Column(mainAxisSize: MainAxisSize.min, children: bottom),
                 ),
               ],
@@ -59,10 +59,10 @@ class StatsLine extends StatelessWidget {
         child: MergeSemantics(
           child: Column(
             children: [
-              T(value, raw: true, size: 18, weight: FontWeight.w800, color: color),
+              T(value, raw: true, size: Txt.heading, weight: Weight.heavy, color: color),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                child: T(label, size: 11, color: context.c.secondary),
+                child: T(label, size: Txt.micro, color: context.c.secondary),
               ),
             ],
           ),
@@ -89,30 +89,30 @@ class Feedback2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final color = switch (tone) {
-      Tone.success => emerald,
-      Tone.error => red,
+      Tone.success => context.c.good,
+      Tone.error => context.c.bad,
       _ => null,
     };
     return Semantics(
       liveRegion: true,
       child: AnimatedContainer(
-        duration: const Duration(milliseconds: 180),
+        duration: Motion.quick,
         width: double.infinity,
-        constraints: const BoxConstraints(minHeight: 56),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        constraints: const BoxConstraints(minHeight: Touch.main),
+        padding: const EdgeInsets.symmetric(horizontal: Gap.m, vertical: Gap.s),
         decoration: BoxDecoration(
           color: color?.withValues(alpha: 0.14) ?? context.c.control,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: Radii.control,
           border: Border.all(color: color?.withValues(alpha: 0.6) ?? context.c.border),
         ),
         child: Row(
           children: [
-            if (color != null) ...[Icon(tone == Tone.success ? Icons.check_circle : Icons.cancel, color: tone == Tone.success ? context.c.good : context.c.bad, size: 22), const SizedBox(width: 10)],
+            if (color != null) ...[Icon(tone == Tone.success ? Icons.check_circle : Icons.cancel, color: color, size: IconSize.large), const SizedBox(width: Gap.s)],
             Expanded(
               child: Rich(
                 message,
                 align: color == null ? TextAlign.center : TextAlign.start,
-                style: TextStyle(fontSize: 14, height: 1.35, fontWeight: FontWeight.w500, color: context.c.primary),
+                style: TextStyle(fontSize: Txt.body, height: 1.35, color: context.c.primary),
               ),
             ),
           ],
@@ -139,17 +139,17 @@ class ExerciseView extends StatelessWidget {
       return TopBottom(
         top: [
           header,
-          const SizedBox(height: 10),
+          const SizedBox(height: Gap.s),
           if (e is IntervalsExercise && e.level == null) ...[
             Pills<bool>(items: const {true: 'Trova sullo Strumento', false: 'Riconosci Bicordo'}, value: e.find, onPick: e.setMode, color: indigo, label: 'Sotto-modalità intervalli'),
-            const SizedBox(height: 10),
+            const SizedBox(height: Gap.s),
           ],
           Feedback2(e.tone, e.message),
-          const SizedBox(height: 10),
+          const SizedBox(height: Gap.s),
           Wrap(
             alignment: WrapAlignment.center,
-            spacing: 8,
-            runSpacing: 8,
+            spacing: Gap.s,
+            runSpacing: Gap.s,
             children: [
               PrimaryButton(e.playLabel, onTap: e.play, busy: e.busy),
               if (e is PitchExercise && e.canArpeggiate) SecondaryButton('Arpeggia', icon: Icons.format_list_bulleted, onTap: e.arpeggio),
@@ -161,30 +161,30 @@ class ExerciseView extends StatelessWidget {
             NotesExercise() => _previous(context, e),
             MelodyExercise() => _melody(context, e),
             CadenceExercise() => _cadenceSteps(context, e),
-            MineExercise() => [if (e.q!.neck != null) Padding(padding: const EdgeInsets.only(top: 12), child: NeckFigure(e.q!.neck!))],
+            MineExercise() => [if (e.q!.neck != null) Padding(padding: const EdgeInsets.only(top: Gap.m), child: NeckFigure(e.q!.neck!))],
             _ => const <Widget>[],
           },
         ],
         bottom: [
           if (e is PitchExercise) ...[
             Padding(
-              padding: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.only(bottom: Gap.s),
               child: Text(
                 tr(_caption(e)),
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 12, color: context.c.secondary),
+                style: TextStyle(fontSize: Txt.caption, color: context.c.secondary),
               ),
             ),
             InstrumentView(instrument: e.instrument, notes: e.setup.notes, marks: e.marks, disabled: e.disabledKeys, previous: PreviousNote.on ? e.previous : null, onPress: e.press),
           ],
           if (e is IntervalsExercise && !e.find) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: Gap.m),
             ChoiceGrid(
               children: [for (final t in e.setup.intervals) ChoiceCard(title: t.name, badge: t.symbol, mark: e.choices[t.id], onTap: () => e.guess(t))],
             ),
           ],
           if (e is ChordsExercise) ...[
-            const SizedBox(height: 12),
+            const SizedBox(height: Gap.m),
             ChoiceGrid(
               children: [
                 for (final t in e.setup.chords) ChoiceCard(title: t.name, sub: 'Gradi: ${t.formula}', badge: '${pcName(e.target!.root)}${t.symbol}', mark: e.choices[t.id], onTap: () => e.guess(t)),
@@ -234,39 +234,39 @@ class ExerciseView extends StatelessWidget {
   List<Widget> _previous(BuildContext context, NotesExercise e) => [
     if (PreviousNote.on && e.previous != null)
       Padding(
-        padding: const EdgeInsets.only(top: 10),
+        padding: const EdgeInsets.only(top: Gap.s),
         child: Tap(
           onTap: () => e.hear(e.previous!),
-          border: const Color(0xFF818CF8),
+          border: Stage.ahead,
           child: Text(
             '${tr('Prima era')} ${midiName(e.previous!)} ▸',
-            style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.c.primary),
+            style: TextStyle(fontSize: Txt.small, fontWeight: Weight.strong, color: context.c.primary),
           ),
         ),
       ),
   ];
 
   List<Widget> _melody(BuildContext context, MelodyExercise e) => [
-    const SizedBox(height: 12),
+    const SizedBox(height: Gap.m),
     Semantics(
       container: true,
       label: tr('Le note della melodia'),
       child: Wrap(
         alignment: WrapAlignment.center,
-        spacing: 6,
-        runSpacing: 6,
+        spacing: Gap.s,
+        runSpacing: Gap.s,
         children: [
           for (final (i, m) in e.slots.indexed)
             Container(
               constraints: const BoxConstraints(minWidth: 46),
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
+              padding: const EdgeInsets.symmetric(horizontal: Gap.s, vertical: Gap.s),
               decoration: BoxDecoration(
-                color: e.solved || e.locked[i] ? emerald.withValues(alpha: 0.18) : context.c.well,
-                borderRadius: BorderRadius.circular(12),
+                color: e.solved || e.locked[i] ? goodTint : context.c.well,
+                borderRadius: Radii.control,
                 border: Border.all(
                   width: 2,
                   color: e.solved || e.locked[i]
-                      ? emerald
+                      ? context.c.good
                       : i == e.cursor
                       ? amber
                       : context.c.subtle,
@@ -280,7 +280,7 @@ class ExerciseView extends StatelessWidget {
                     : '?',
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                  fontWeight: FontWeight.w800,
+                  fontWeight: Weight.heavy,
                   color: m == null && e.wrong[i] != null ? context.c.bad : context.c.primary,
                   decoration: m == null && e.wrong[i] != null ? TextDecoration.lineThrough : null,
                 ),
@@ -289,11 +289,11 @@ class ExerciseView extends StatelessWidget {
         ],
       ),
     ),
-    const SizedBox(height: 10),
+    const SizedBox(height: Gap.s),
     Wrap(
       alignment: WrapAlignment.center,
-      spacing: 6,
-      runSpacing: 6,
+      spacing: Gap.s,
+      runSpacing: Gap.s,
       children: [
         Pill('Cancella', icon: const Icon(Icons.backspace_outlined), onTap: e.solved ? null : e.undo),
         Pill('Ascolta la mia', icon: const Icon(Icons.play_arrow), onTap: e.playMine),
@@ -305,34 +305,34 @@ class ExerciseView extends StatelessWidget {
   List<Widget> _cadenceSteps(BuildContext context, CadenceExercise e) {
     final c = e.shown, names = c == null ? null : cadenceChordNames(c, settings.rootPc);
     return [
-      const SizedBox(height: 12),
+      const SizedBox(height: Gap.m),
       Row(
         children: [
           for (var i = 0; i < 4; i++)
             Expanded(
               child: AnimatedContainer(
-                duration: const Duration(milliseconds: 120),
+                duration: Motion.quick,
                 margin: const EdgeInsets.symmetric(horizontal: 3),
-                padding: const EdgeInsets.symmetric(vertical: 10),
+                padding: const EdgeInsets.symmetric(vertical: Gap.s),
                 decoration: BoxDecoration(
-                  color: e.lit == i ? amber.withValues(alpha: 0.25) : context.c.well,
-                  borderRadius: BorderRadius.circular(12),
+                  color: e.lit == i ? amberTint : context.c.well,
+                  borderRadius: Radii.control,
                   border: Border.all(width: 2, color: e.lit == i ? amber : context.c.subtle),
                 ),
                 child: Column(
                   children: [
                     Text(
                       c == null ? '${i + 1}' : c.degrees[i],
-                      style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: context.c.primary),
+                      style: TextStyle(fontSize: Txt.title, fontWeight: Weight.heavy, color: context.c.primary),
                     ),
-                    Text(names?[i] ?? '?', style: TextStyle(fontSize: 12, color: context.c.secondary)),
+                    Text(names?[i] ?? '?', style: TextStyle(fontSize: Txt.caption, color: context.c.secondary)),
                   ],
                 ),
               ),
             ),
         ],
       ),
-      const SizedBox(height: 10),
+      const SizedBox(height: Gap.s),
       Pill('Fammi sentire solo il basso', icon: const Icon(Icons.music_note), onTap: e.bassOnly),
     ];
   }
@@ -369,7 +369,7 @@ class _NeckPainter extends CustomPainter {
       final p = TextPainter(
         text: TextSpan(
           text: t,
-          style: TextStyle(fontFamily: 'Inter', fontSize: 11, fontWeight: FontWeight.w700, color: color ?? c.secondary),
+          style: TextStyle(fontFamily: 'Inter', fontSize: Txt.micro, fontWeight: Weight.strong, color: color ?? c.secondary),
         ),
         textDirection: TextDirection.ltr,
       )..layout();
@@ -466,7 +466,7 @@ class _ExercisePageState extends State<ExercisePage> {
           IconButton(
             tooltip: tr('Opzioni'),
             onPressed: () => showOptions(context, widget.options, e),
-            icon: Row(mainAxisSize: MainAxisSize.min, children: [if (widget.options.contains(Opt.instrument)) InstrumentIcon(settings.instrument), const SizedBox(width: 4), const Icon(Icons.tune)]),
+            icon: Row(mainAxisSize: MainAxisSize.min, children: [if (widget.options.contains(Opt.instrument)) InstrumentIcon(settings.instrument), const SizedBox(width: Gap.xs), const Icon(Icons.tune)]),
           ),
         ],
       ),
@@ -487,7 +487,7 @@ Future<void> showOptions(BuildContext context, Set<Opt> options, Exercise? e) =>
     builder: (context, _) {
       final setup = e is PitchExercise ? e.setup : null;
       return SingleChildScrollView(
-        padding: EdgeInsets.fromLTRB(16, 0, 16, 24 + MediaQuery.paddingOf(context).bottom),
+        padding: EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.xl + MediaQuery.paddingOf(context).bottom),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -535,7 +535,7 @@ Future<void> showOptions(BuildContext context, Set<Opt> options, Exercise? e) =>
                   },
                 ),
               ),
-            const SizedBox(height: 8),
+            const SizedBox(height: Gap.s),
             ConfirmButton('Azzera statistiche', onConfirm: () => stats.restore(null)),
           ],
         ),
@@ -573,8 +573,8 @@ class _ConfirmButtonState extends State<ConfirmButton> {
 
   @override
   Widget build(BuildContext context) => widget.compact && _ask == null
-      ? Tap(label: widget.text, onTap: _tap, child: Icon(Icons.delete_outline, size: 20, color: context.c.primary))
-      : Pill(_ask != null ? widget.confirm : widget.text, on: _ask != null, color: const Color(0xFFDC2626), icon: const Icon(Icons.delete_outline), onTap: _tap);
+      ? Tap(label: widget.text, onTap: _tap, child: Icon(Icons.delete_outline, size: IconSize.medium, color: context.c.primary))
+      : Pill(_ask != null ? widget.confirm : widget.text, on: _ask != null, color: badFill, icon: const Icon(Icons.delete_outline), onTap: _tap);
 }
 
 class InstrumentPicker extends StatelessWidget {
@@ -583,9 +583,9 @@ class InstrumentPicker extends StatelessWidget {
   final void Function(String) onPick;
   @override
   Widget build(BuildContext context) => Wrap(
-    spacing: 6,
-    runSpacing: 6,
-    children: [for (final i in instruments.values) Pill(i.name, icon: InstrumentIcon(i.id, size: 20), on: i.id == value, onTap: () => onPick(i.id))],
+    spacing: Gap.s,
+    runSpacing: Gap.s,
+    children: [for (final i in instruments.values) Pill(i.name, icon: InstrumentIcon(i.id, size: IconSize.medium), on: i.id == value, onTap: () => onPick(i.id))],
   );
 }
 

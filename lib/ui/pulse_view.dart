@@ -10,9 +10,9 @@ import '../features/metro.dart';
 import '../features/pulse.dart';
 import 'exercise_view.dart';
 import 'metro_page.dart';
-import 'rhythm_view.dart' show boardColor, drawLabel, onCircle, stepAngle;
+import 'rhythm_view.dart' show drawLabel, onCircle, stepAngle;
 import 'shell.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'widgets.dart';
 
 class PulseView extends StatelessWidget {
@@ -25,7 +25,7 @@ class PulseView extends StatelessWidget {
     final free = e.level == null, song = e.sub == PulseSub.song, w = MediaQuery.sizeOf(context).width - 24;
     return TopBottom(top: [
       header,
-      const SizedBox(height: 10),
+      const SizedBox(height: Gap.s),
       if (free) ...[
         Pills<PulseSub>(
             color: indigo,
@@ -33,23 +33,23 @@ class PulseView extends StatelessWidget {
             items: const {PulseSub.beat: '1 · Battito', PulseSub.poly: '2 · Intervallo', PulseSub.chord: '3 · Accordo', PulseSub.song: '4 · Canzone', PulseSub.quiz: 'Sfida'},
             value: e.sub,
             onPick: e.setSub),
-        const SizedBox(height: 10),
+        const SizedBox(height: Gap.s),
       ],
       Feedback2(e.tone, e.message),
-      const SizedBox(height: 10),
-      Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+      const SizedBox(height: Gap.s),
+      Wrap(alignment: WrapAlignment.center, spacing: Gap.s, runSpacing: Gap.s, children: [
         PrimaryButton(e.playLabel, icon: e.playing ? Icons.stop : Icons.play_arrow, onTap: e.play, busy: e.busy),
         SecondaryButton(e.nextLabel, icon: Icons.chevron_right, highlight: e.answered, onTap: () => e.next(byButton: true)),
       ]),
-      const SizedBox(height: 10),
+      const SizedBox(height: Gap.s),
       if (e.sub == PulseSub.poly || e.sub == PulseSub.chord) ...[
-        Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 6, children: [
+        Wrap(alignment: WrapAlignment.center, spacing: Gap.s, runSpacing: Gap.s, children: [
           if (e.sub == PulseSub.poly)
             for (final x in PulseExercise.ratioList) Pill('${x.r[1]}:${x.r[0]} ${tr(x.interval)}', raw: true, on: x.id == e.ratio.id, onTap: () => e.pick(ratio: x))
           else
             for (final x in PulseExercise.chordList) Pill('${x.r.join(':')} ${tr(x.name)}', raw: true, on: x.id == e.chord.id, onTap: () => e.pick(chord: x)),
         ]),
-        const SizedBox(height: 10),
+        const SizedBox(height: Gap.s),
       ],
       Frames(
           on: e.playing,
@@ -59,14 +59,14 @@ class PulseView extends StatelessWidget {
               Semantics(
                   image: true,
                   label: tr('Il ritmo disegnato su un cerchio e la sua velocità sul righello'),
-                  child: ClipRRect(borderRadius: BorderRadius.circular(20), child: CustomPaint(size: Size(w, min(w * 0.95, 380)), painter: _PulsePainter(e, low, heard)))),
-              const SizedBox(height: 10),
-              FittedBox(child: T(text.big, size: 36, weight: FontWeight.w900, color: context.c.accent)),
-              T(text.small, size: 13, weight: FontWeight.w600, color: context.c.secondary, align: TextAlign.center),
-              if (text.notes.isNotEmpty) Text(text.notes, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: context.c.primary)),
-              const SizedBox(height: 6),
+                  child: ClipRRect(borderRadius: Radii.card, child: CustomPaint(size: Size(w, min(w * 0.95, 380)), painter: _PulsePainter(e, low, heard)))),
+              const SizedBox(height: Gap.s),
+              FittedBox(child: T(text.big, size: Txt.huge, weight: Weight.heavy, color: context.c.accent)),
+              T(text.small, size: Txt.small, weight: Weight.medium, color: context.c.secondary, align: TextAlign.center),
+              if (text.notes.isNotEmpty) Text(text.notes, textAlign: TextAlign.center, style: TextStyle(fontSize: Txt.body, fontWeight: Weight.heavy, color: context.c.primary)),
+              const SizedBox(height: Gap.s),
               // altezza riservata: i testi cambiano mentre si accelera
-              ConstrainedBox(constraints: BoxConstraints(minHeight: MediaQuery.textScalerOf(context).scale(13) * 5.5), child: T(text.text, size: 13, color: context.c.secondary, align: TextAlign.center)),
+              ConstrainedBox(constraints: BoxConstraints(minHeight: MediaQuery.textScalerOf(context).scale(13) * 5.5), child: T(text.text, size: Txt.small, color: context.c.secondary, align: TextAlign.center)),
               if (!song && !e.hidden)
                 Named('Velocità: da 1 a 1000 colpi al secondo (60 – 60.000 BPM)',
                     child: Slider(value: (log(e.gliding ? low : e.low) / ln10).clamp(0, 3), max: 3, onChanged: (v) => e.setLow(pow(10, v).toDouble()), semanticFormatterCallback: (_) => text.big)),
@@ -75,27 +75,27 @@ class PulseView extends StatelessWidget {
       if (!song && !e.hidden) ...[
         Row(children: [
           Expanded(child: SecondaryButton('Rallenta', icon: Icons.fast_rewind, onTap: e.slower)),
-          const SizedBox(width: 8),
+          const SizedBox(width: Gap.s),
           Expanded(child: SecondaryButton('Accelera', icon: Icons.fast_forward, onTap: e.faster)),
         ]),
-        const SizedBox(height: 8),
+        const SizedBox(height: Gap.s),
         Pills<bool>(label: 'Unità di misura della velocità', items: const {false: 'Colpi al secondo', true: 'BPM'}, value: e.bpm, onPick: (v) {
           e.bpm = v;
           e.refresh();
         }),
       ],
       if (song) ...[
-        Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 6, children: [for (final (i, n) in const ['Cassa', 'Basso', 'Accordi', 'Melodia'].indexed) Pill(n, on: e.layers[i], onTap: () => e.toggleLayer(i))]),
-        const SizedBox(height: 10),
+        Wrap(alignment: WrapAlignment.center, spacing: Gap.s, runSpacing: Gap.s, children: [for (final (i, n) in const ['Cassa', 'Basso', 'Accordi', 'Melodia'].indexed) Pill(n, on: e.layers[i], onTap: () => e.toggleLayer(i))]),
+        const SizedBox(height: Gap.s),
         LabeledSlider(name: 'Rallenta le note fino a farle tornare ritmo →', label: tr('Rallenta le note fino a farle tornare ritmo →'), value: log(e.songDiv) / ln2, min: 0, max: 6.5, onChanged: (v) => e.setDiv(pow(2, v).toDouble())),
       ],
     ], bottom: [
       if (e.sub == PulseSub.quiz)
         ChoiceGrid(minWidth: 140, children: [for (final x in e.options) ChoiceCard(title: x.interval, sub: '${x.r[1]} colpi contro ${x.r[0]}', mark: e.choices[x.id], onTap: () => e.guess(x))]),
-      const SizedBox(height: 10),
+      const SizedBox(height: Gap.s),
       if (!song && !e.hidden) Center(child: SecondaryButton('Confronta col pianoforte', icon: Icons.piano, onTap: e.compareWithPiano)),
       if (free && (e.sub == PulseSub.poly || e.sub == PulseSub.chord) && e.ratios.length <= 3) ...[
-        const SizedBox(height: 8),
+        const SizedBox(height: Gap.s),
         Center(
             child: SecondaryButton('Usa questa poliritmia come metronomo', icon: Icons.timer_outlined, onTap: () {
           e.stop();
@@ -138,8 +138,8 @@ class _PulsePainter extends CustomPainter {
     final hidden = e.hidden, on = heard != null;
     canvas
       ..clipRect(Offset.zero & size)
-      ..drawRect(Offset.zero & size, Paint()..color = boardColor)
-      ..drawCircle(c, radius, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5..color = const Color(0x4094A3B8));
+      ..drawRect(Offset.zero & size, Paint()..color = Stage.page)
+      ..drawCircle(c, radius, Paint()..style = PaintingStyle.stroke..strokeWidth = 1.5..color = Stage.grey.withValues(alpha: 0.25));
     var glow = 0.0;
     if (e.sub == PulseSub.song) {
       glow = _song(canvas, c, radius, markers);
@@ -147,47 +147,43 @@ class _PulsePainter extends CustomPainter {
       final r = e.ratios, fast = blend(low), phase = heard?.phase ?? 0;
       if (!hidden && fast < 1) {
         for (final (k, sides) in r.indexed) {
-          final color = voiceColors[k].withValues(alpha: 1 - fast);
+          final color = Stage.voices[k].withValues(alpha: 1 - fast);
           if (sides > 1) {
             canvas.drawPath(Path()..addPolygon([for (var i = 0; i < sides; i++) onCircle(c, radius, stepAngle(i, sides))], true), Paint()..style = PaintingStyle.stroke..strokeWidth = 2..color = color);
           }
           final age = phase * sides % 1 / (low * sides / r[0]), last = (phase * sides).floor();
           for (var i = 0; i < sides; i++) {
             final g = on && i == last ? max(0.0, 1 - age / 0.2) : 0.0;
-            canvas.drawCircle(onCircle(c, radius, stepAngle(i, sides)), 5.5 + g * 6, Paint()..color = g > 0.5 ? Colors.white.withValues(alpha: 1 - fast) : color);
+            canvas.drawCircle(onCircle(c, radius, stepAngle(i, sides)), 5.5 + g * 6, Paint()..color = g > 0.5 ? paper.withValues(alpha: 1 - fast) : color);
           }
         }
-        if (on) canvas.drawLine(c, onCircle(c, radius, stepAngle(phase, 1)), Paint()..strokeWidth = 2..color = const Color(0xFFF8FAFC).withValues(alpha: max(0, 1 - fast * 1.6)));
+        if (on) canvas.drawLine(c, onCircle(c, radius, stepAngle(phase, 1)), Paint()..strokeWidth = 2..color = Stage.text.withValues(alpha: max(0, 1 - fast * 1.6)));
       }
-      if (!hidden && fast > 0) _wave(canvas, c, radius, r.length == 1 ? const [4] : r, fast, r.length == 1 ? voiceColors[0] : const Color(0xFFF8FAFC));
+      if (!hidden && fast > 0) _wave(canvas, c, radius, r.length == 1 ? const [4] : r, fast, r.length == 1 ? Stage.voices[0] : Stage.text);
       for (final (k, x) in r.indexed) {
         final hz = low * x / r[0];
         if (on) glow = [glow, (1 - blend(hz)) * exp(-(phase * x % 1) / hz * 9), blend(hz) * 0.55].reduce(max);
-        if (!hidden) markers.add((hz, voiceColors[k]));
+        if (!hidden) markers.add((hz, Stage.voices[k]));
       }
-      if (hidden) drawLabel(canvas, '?', c - Offset(0, radius * 0.55), size: 54, weight: FontWeight.w800, color: const Color(0x80FBBF24));
+      if (hidden) drawLabel(canvas, '?', c - Offset(0, radius * 0.55), size: Txt.huge, weight: Weight.heavy, color: Stage.voices[0].withValues(alpha: 0.5));
     }
     // La «cassa» al centro pulsa a ogni colpo
-    final rad = (11 + glow * 15) * 2;
-    canvas.drawCircle(
-        c,
-        rad,
-        Paint()
-          ..shader = RadialGradient(colors: [const Color(0xFFFFEDB4).withValues(alpha: 0.55 + glow * 0.45), const Color(0xFFF59E0B).withValues(alpha: 0.45 + glow * 0.4), const Color(0x00F59E0B)], stops: const [0, 0.45, 1])
-              .createShader(Rect.fromCircle(center: c, radius: rad)));
+    canvas
+      ..drawCircle(c, 14 + glow * 16, Paint()..color = amber.withValues(alpha: 0.3))
+      ..drawCircle(c, 9 + glow * 9, Paint()..color = amber);
     _drawRuler(canvas, w, h, markers);
   }
 
   double _song(Canvas canvas, Offset c, double radius, List<(double, Color)> markers) {
     final s = heard?.song ?? 0, on = heard != null, voices = songVoices(s, e.songDiv, e.layers, synth.a4);
-    for (final (layer, r, color) in [('bass', radius * 0.45, voiceColors[0]), ('chords', radius * 0.8, voiceColors[2]), ('melody', radius * 1.15, voiceColors[1])]) {
+    for (final (layer, r, color) in [('bass', radius * 0.45, Stage.voices[0]), ('chords', radius * 0.8, Stage.voices[2]), ('melody', radius * 1.15, Stage.voices[1])]) {
       final vs = [for (final v in voices) if (v.layer == layer) v];
       if (vs.isEmpty) continue;
       final base = vs.first.hz, pulse = on ? vs.map((v) => exp(-(v.t * v.hz % 1) / v.hz * 9)).reduce(max) * (1 - blend(base)) : 0.0;
       _wave(canvas, c, r * (1 + pulse * 0.08), [for (final v in vs) max(1, (6 * v.hz / base).round())], 0.35 + 0.65 * min(1, on ? vs.first.gain * 5 + pulse : 0.4), color);
       if (on) markers.addAll([for (final v in vs) if (v.hz >= 1) (v.hz, color)]);
     }
-    if (on) markers.add((2, const Color(0xFFF8FAFC)));
+    if (on) markers.add((2, Stage.text));
     return on && e.layers[0] ? exp(-(s % 0.5) * 9) : 0;
   }
 
@@ -197,17 +193,17 @@ class _PulsePainter extends CustomPainter {
     final y = h - _ruler + 14, x20 = x(20), x0 = x(1), x1 = x(1000);
     Paint fill(Color c) => Paint()..color = c;
     canvas
-      ..drawRect(Rect.fromLTRB(x0, y, x20, y + 16), fill(const Color(0x29FBBF24)))
-      ..drawRect(Rect.fromLTRB(x20, y, x1, y + 16), fill(const Color(0x2938BDF8)));
-    drawLabel(canvas, tr('RITMO'), Offset((x0 + x20) / 2, y + 8), size: 10, color: voiceColors[0]);
-    drawLabel(canvas, tr('ALTEZZA'), Offset((x20 + x1) / 2, y + 8), size: 10, color: voiceColors[1]);
+      ..drawRect(Rect.fromLTRB(x0, y, x20, y + 16), fill(Stage.voices[0].withValues(alpha: 0.16)))
+      ..drawRect(Rect.fromLTRB(x20, y, x1, y + 16), fill(Stage.voices[1].withValues(alpha: 0.16)));
+    drawLabel(canvas, tr('RITMO'), Offset((x0 + x20) / 2, y + 8), size: Txt.micro, color: Stage.voices[0]);
+    drawLabel(canvas, tr('ALTEZZA'), Offset((x20 + x1) / 2, y + 8), size: Txt.micro, color: Stage.voices[1]);
     for (var m = 21; m <= 83; m++) {
       final a = x(synth.freq(m - 0.5)), b = x(synth.freq(m + 0.5));
-      canvas.drawRect(Rect.fromLTWH(a, y + 17, max(1, b - a - 0.5), 8), fill(isBlack(m) ? const Color(0xFF1E293B) : const Color(0xFFCBD5E1)));
+      canvas.drawRect(Rect.fromLTWH(a, y + 17, max(1, b - a - 0.5), 8), fill(isBlack(m) ? Stage.lane : Stage.grey));
     }
     for (final v in const [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000]) {
       final s = !e.bpm ? '$v' : v < 20 ? '${v * 60}' : '${PulseExercise.fmt(v * 0.06)}k';
-      drawLabel(canvas, s, Offset(x(v.toDouble()), y + 34), size: 10, weight: FontWeight.w500, color: const Color(0xD994A3B8));
+      drawLabel(canvas, s, Offset(x(v.toDouble()), y + 34), size: Txt.micro, weight: Weight.medium, color: Stage.grey.withValues(alpha: 0.85));
     }
     for (final (hz, color) in markers) {
       final at = x(hz.clamp(1, 1000));

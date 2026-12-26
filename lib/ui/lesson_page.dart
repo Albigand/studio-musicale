@@ -11,7 +11,7 @@ import '../lessons/frame.dart';
 import '../lessons/scene.dart';
 import 'lessons_tab.dart';
 import 'shell.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'widgets.dart';
 
 class LessonPage extends StatefulWidget {
@@ -82,14 +82,14 @@ class LessonPageState extends State<LessonPage> {
                         builder: (context, box) => Center(
                             child: ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 720),
-                                child: ListView(padding: EdgeInsets.fromLTRB(16, 0, 16, 32 + MediaQuery.paddingOf(context).bottom), children: [
-                                  Center(child: ConstrainedBox(constraints: BoxConstraints(maxHeight: (box.maxHeight - 116 - MediaQuery.paddingOf(context).bottom).clamp(240, 900)), child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LessonVideo(player)))),
+                                child: ListView(padding: EdgeInsets.fromLTRB(Gap.l, 0, Gap.l, Gap.xxl + MediaQuery.paddingOf(context).bottom), children: [
+                                  Center(child: ConstrainedBox(constraints: BoxConstraints(maxHeight: (box.maxHeight - 116 - MediaQuery.paddingOf(context).bottom).clamp(240, 900)), child: ClipRRect(borderRadius: Radii.card, child: LessonVideo(player)))),
                                   LessonControls(player, onFull: () => _full(context)),
                                   if (player.silent)
-                                    Padding(padding: const EdgeInsets.only(bottom: 8), child: T('L\'audio di questa lezione non si apre. Intanto puoi seguire i sottotitoli.', size: 13, color: context.c.accent)),
-                                  Semantics(header: true, child: Text(l.title(code), style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800, color: context.c.primary))),
-                                  const SizedBox(height: 12),
-                                  Wrap(spacing: 8, runSpacing: 8, children: [
+                                    Padding(padding: const EdgeInsets.only(bottom: Gap.s), child: T('L\'audio di questa lezione non si apre. Intanto puoi seguire i sottotitoli.', size: Txt.small, color: context.c.accent)),
+                                  Semantics(header: true, child: Text(l.title(code), style: TextStyle(fontSize: Txt.heading, fontWeight: Weight.heavy, color: context.c.primary))),
+                                  const SizedBox(height: Gap.m),
+                                  Wrap(spacing: Gap.s, runSpacing: Gap.s, children: [
                                     Pill('Provalo subito', on: true, icon: const Icon(Icons.track_changes), onTap: _try),
                                     Pill('Precedente', icon: const Icon(Icons.chevron_left), onTap: () => _move(-1)),
                                     Pill('Successiva', icon: const Icon(Icons.chevron_right), onTap: () => _move(1)),
@@ -149,7 +149,7 @@ class _TranscriptState extends State<_Transcript> {
                 button: true,
                 selected: i == now,
                 child: InkWell(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: Radii.control,
                     onTap: () {
                       player.seek(l.start(player.lang, i) + 0.02);
                       if (!player.playing) player.play();
@@ -157,9 +157,9 @@ class _TranscriptState extends State<_Transcript> {
                     child: Container(
                         constraints: const BoxConstraints(minHeight: 48),
                         alignment: Alignment.centerLeft,
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                        decoration: BoxDecoration(color: i == now ? amber.withValues(alpha: 0.14) : null, borderRadius: BorderRadius.circular(12)),
-                        child: Text(l.say(player.lang, i), style: TextStyle(fontSize: 14, height: 1.4, color: i == now ? context.c.primary : context.c.secondary))))),
+                        padding: const EdgeInsets.symmetric(horizontal: Gap.m, vertical: Gap.s),
+                        decoration: BoxDecoration(color: i == now ? amberTint : null, borderRadius: Radii.control),
+                        child: Text(l.say(player.lang, i), style: TextStyle(fontSize: Txt.body, height: 1.4, color: i == now ? context.c.primary : context.c.secondary))))),
         ]);
   }
 }
@@ -180,7 +180,7 @@ class LessonVideo extends StatelessWidget {
               child: Stack(fit: StackFit.expand, children: [
                 RepaintBoundary(child: CustomPaint(painter: _Painter(player.lesson, player.lang, player.time, lessons.captions, MediaQuery.disableAnimationsOf(context)), isComplex: true, willChange: player.playing)),
                 if (!player.playing)
-                  Center(child: Container(width: 76, height: 76, decoration: const BoxDecoration(color: amber, shape: BoxShape.circle), child: const Icon(Icons.play_arrow_rounded, size: 48, color: ink))),
+                  Center(child: Container(width: 76, height: 76, decoration: const BoxDecoration(color: amber, shape: BoxShape.circle), child: const Icon(Icons.play_arrow_rounded, size: IconSize.hero, color: ink))),
               ]))));
 }
 
@@ -215,14 +215,14 @@ class _LessonControlsState extends State<LessonControls> {
   bool _resume = false;
   @override
   Widget build(BuildContext context) {
-    final p = widget.player, color = widget.full ? Colors.white : context.c.primary, small = TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: color);
+    final p = widget.player, color = widget.full ? paper : context.c.primary, small = TextStyle(fontSize: Txt.caption, fontWeight: Weight.heavy, color: color);
     return IconTheme(
         data: IconThemeData(color: color),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           ValueListenableBuilder(
               valueListenable: p.time,
               builder: (context, t, _) => Row(children: [
-                    const SizedBox(width: 12),
+                    const SizedBox(width: Gap.m),
                     Text(clockText(t), textScaler: TextScaler.noScaling, style: small),
                     Expanded(
                         child: Named('Posizione nel video', child: Slider(
@@ -236,7 +236,7 @@ class _LessonControlsState extends State<LessonControls> {
                             onChanged: p.seek,
                             onChangeEnd: (_) => _resume ? p.play() : null))),
                     Text(clockText(p.duration), textScaler: TextScaler.noScaling, style: small),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: Gap.m),
                   ])),
           Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
             IconButton(tooltip: tr('Sottotitoli'), isSelected: lessons.captions, color: color, icon: const Icon(Icons.closed_caption_disabled_outlined), selectedIcon: const Icon(Icons.closed_caption), onPressed: () => lessons.update(() => lessons.captions = !lessons.captions)),
@@ -253,7 +253,7 @@ class _FullScreen extends StatelessWidget {
   final LessonPlayer player;
   @override
   Widget build(BuildContext context) => Scaffold(
-      backgroundColor: const Color(0xFF0E1015),
+      backgroundColor: Stage.video,
       body: SafeArea(
           child: ListenableBuilder(
               listenable: Listenable.merge([player, lessons]),

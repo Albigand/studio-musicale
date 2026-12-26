@@ -9,7 +9,7 @@ import 'exercise_view.dart';
 import 'mine_page.dart';
 import 'progress_page.dart';
 import 'shell.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'widgets.dart';
 
 IconData blockIcon(DailyBlock b) => b.gen != null ? genIcons[b.gen]! : sectionOf(b.mode).icon;
@@ -41,42 +41,42 @@ class _TodayTabState extends State<TodayTab> {
       builder: (context, _) {
         final plan = DailyPlan.today(), n = dailyStreak(progress), done = progress.daily[dayKey()], player = settings.player, last = DailyPlan.last;
         return TabPage(title: 'Oggi', children: [
-          Text(MaterialLocalizations.of(context).formatFullDate(DateTime.now()), style: TextStyle(fontSize: 13, color: context.c.secondary)),
-          const SizedBox(height: 12),
+          Text(MaterialLocalizations.of(context).formatFullDate(DateTime.now()), style: TextStyle(fontSize: Txt.small, color: context.c.secondary)),
+          const SizedBox(height: Gap.m),
           Panel(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Ends(
               icon: Icon(Icons.local_fire_department, color: n > 0 ? context.c.accent : context.c.muted),
-              T(n > 0 ? '$n ${n == 1 ? 'giorno' : 'giorni'} di fila' : 'Comincia oggi la tua serie di giorni', weight: FontWeight.w800),
-              T('Circa ${DailyPlan.minutes(plan)} minuti', size: 12, color: context.c.secondary),
+              T(n > 0 ? '$n ${n == 1 ? 'giorno' : 'giorni'} di fila' : 'Comincia oggi la tua serie di giorni', weight: Weight.heavy),
+              T('Circa ${DailyPlan.minutes(plan)} minuti', size: Txt.caption, color: context.c.secondary),
             ),
-            const SizedBox(height: 14),
-            const T('Dieci minuti, cinque esercizi', size: 20, weight: FontWeight.w800),
-            const SizedBox(height: 4),
-            T('Ogni giorno un programma diverso. Quello che sbagli torna più spesso, e il livello sale da solo quando migliori.', size: 13, color: context.c.secondary),
-            const SizedBox(height: 8),
+            const SizedBox(height: Gap.m),
+            const T('Dieci minuti, cinque esercizi', size: Txt.heading, weight: Weight.heavy),
+            const SizedBox(height: Gap.xs),
+            T('Ogni giorno un programma diverso. Quello che sbagli torna più spesso, e il livello sale da solo quando migliori.', size: Txt.small, color: context.c.secondary),
+            const SizedBox(height: Gap.s),
             for (final (i, b) in plan.indexed)
               Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 7),
+                  padding: const EdgeInsets.symmetric(vertical: Gap.s),
                   child: Ends(
-                    icon: Icon(blockIcon(b), color: context.c.accent, size: 22),
-                    T('${i + 1}. ${tr(b.title)}', raw: true, size: 14, weight: FontWeight.w700),
-                    T('${b.n} domande', size: 12, color: context.c.muted),
+                    icon: Icon(blockIcon(b), color: context.c.accent, size: IconSize.large),
+                    T('${i + 1}. ${tr(b.title)}', raw: true, size: Txt.body, weight: Weight.strong),
+                    T('${b.n} domande', size: Txt.caption, color: context.c.muted),
                   )),
-            const SizedBox(height: 10),
+            const SizedBox(height: Gap.s),
             SizedBox(width: double.infinity, child: PrimaryButton(done == null ? 'Inizia' : 'Rifallo', icon: done == null ? Icons.play_arrow : Icons.replay, onTap: () => startDaily(context, DailyPlan.today()))),
             if (done != null && last == null)
-              Padding(padding: const EdgeInsets.only(top: 10), child: T('Oggi l\'hai già fatto: ${done[0]} su ${done[1]}. Torna domani per uno nuovo, oppure rifallo.', size: 13, weight: FontWeight.w700, color: context.c.good)),
+              Padding(padding: const EdgeInsets.only(top: Gap.s), child: T('Oggi l\'hai già fatto: ${done[0]} su ${done[1]}. Torna domani per uno nuovo, oppure rifallo.', size: Txt.small, weight: Weight.strong, color: context.c.good)),
           ])),
-          if (last != null) ...[const SizedBox(height: 12), ResultPanel(last)],
-          const SizedBox(height: 12),
+          if (last != null) ...[const SizedBox(height: Gap.m), ResultPanel(last)],
+          const SizedBox(height: Gap.m),
           SectionTile(
-              icon: InstrumentIcon(player.id ?? 'any', size: 24),
+              icon: InstrumentIcon(player.id ?? 'any', size: IconSize.large),
               title: player.id == null ? 'Che strumento suoni?' : 'Programma su misura per: ${tr(player.name)}',
               info: 'Serve a scegliere gli esercizi giusti per te e il programma del giorno.',
               onTap: () => openPage(context, const MinePage())),
           SwitchRow('Includi il canto (serve il microfono)', value: settings.dailyVoice, onChanged: (v) => settings.update(() => settings.dailyVoice = v)),
-          const SizedBox(height: 8),
+          const SizedBox(height: Gap.s),
           SectionTile(icon: const Icon(Icons.bar_chart), title: 'Progressi', info: 'Risposte, argomenti da ripassare e salvataggio.', onTap: () => openPage(context, const ProgressPage())),
         ]);
       });
@@ -91,15 +91,15 @@ class ResultPanel extends StatelessWidget {
   Widget build(BuildContext context) => Panel(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         T('${r.review ? 'Ripasso completato' : 'Allenamento completato'}: ${r.ok} su ${r.tot} (${r.tot == 0 ? 0 : jsRound(100 * r.ok / r.tot)}%) in ${r.minutes} ${r.minutes == 1 ? 'minuto' : 'minuti'}',
-            size: 16, weight: FontWeight.w800, color: context.c.good),
-        const SizedBox(height: 8),
+            size: Txt.title, weight: Weight.heavy, color: context.c.good),
+        const SizedBox(height: Gap.s),
         for (final (b, [ok, tot]) in r.rows)
           Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
+              padding: const EdgeInsets.symmetric(vertical: Gap.xs),
               child: Ends(
-                icon: Icon(blockIcon(b), size: 20, color: context.c.accent),
-                T(b.title, size: 14),
-                T(tot > 0 ? '$ok su $tot' : 'saltato', size: 14, weight: FontWeight.w800, color: tot > 0 ? context.c.primary : context.c.muted),
+                icon: Icon(blockIcon(b), size: IconSize.medium, color: context.c.accent),
+                T(b.title, size: Txt.body),
+                T(tot > 0 ? '$ok su $tot' : 'saltato', size: Txt.body, weight: Weight.heavy, color: tot > 0 ? context.c.primary : context.c.muted),
               )),
       ]));
 }
@@ -131,8 +131,8 @@ class DailyPageState extends State<DailyPage> {
                 context: context,
                 builder: (context) => AlertDialog(
                         backgroundColor: context.c.card,
-                        title: const T('Interrompere l\'allenamento?', size: 17, weight: FontWeight.w800),
-                        content: const T('Le risposte già date restano nei progressi, ma il giorno non conta come completato.', size: 14),
+                        title: const T('Interrompere l\'allenamento?', size: Txt.title, weight: Weight.heavy),
+                        content: const T('Le risposte già date restano nei progressi, ma il giorno non conta come completato.', size: Txt.body),
                         actions: [
                           TextButton(onPressed: () => Navigator.pop(context, true), child: const T('Interrompi')),
                           TextButton(onPressed: () => Navigator.pop(context, false), child: const T('Continua')),
@@ -157,9 +157,9 @@ class DailyPageState extends State<DailyPage> {
                 body: SafeArea(
                     top: false,
                     child: r != null
-                        ? ListView(padding: const EdgeInsets.all(16), children: [
+                        ? ListView(padding: const EdgeInsets.all(Gap.l), children: [
                             ResultPanel(r),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: Gap.l),
                             PrimaryButton('Fatto', icon: Icons.check, onTap: _leave),
                           ])
                         : e == null
@@ -169,13 +169,13 @@ class DailyPageState extends State<DailyPage> {
 
   Widget _bar(BuildContext context) => Column(children: [
         Ends(
-          T('Blocco ${session.i + 1} di ${session.blocks.length} · ${session.done}/${session.block.n}', size: 13, weight: FontWeight.w700, color: context.c.secondary),
+          T('Blocco ${session.i + 1} di ${session.blocks.length} · ${session.done}/${session.block.n}', size: Txt.small, weight: Weight.strong, color: context.c.secondary),
           Pill(session.full ? (session.i == session.blocks.length - 1 ? 'Vedi il risultato' : 'Prossimo blocco') : 'Salta blocco', on: session.full, onTap: session.skip),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: Gap.s),
         Semantics(
             label: tr('Avanzamento'),
             value: '${(session.fraction * 100).round()}%',
-            child: ClipRRect(borderRadius: BorderRadius.circular(6), child: LinearProgressIndicator(minHeight: 8, value: session.fraction, color: context.c.accent, backgroundColor: context.c.hover))),
+            child: ClipRRect(borderRadius: Radii.small, child: LinearProgressIndicator(minHeight: 8, value: session.fraction, color: context.c.accent, backgroundColor: context.c.hover))),
       ]);
 }

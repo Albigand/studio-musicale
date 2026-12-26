@@ -5,7 +5,7 @@ import '../core/settings.dart';
 import '../features/pitch.dart';
 import 'exercise_view.dart';
 import 'shell.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'widgets.dart';
 
 const genIcons = {
@@ -23,9 +23,9 @@ class PlayerPicker extends StatelessWidget {
   Widget build(BuildContext context) => ListenableBuilder(
       listenable: settings,
       builder: (context, _) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Wrap(spacing: 6, runSpacing: 6, children: [
+            Wrap(spacing: Gap.s, runSpacing: Gap.s, children: [
               for (final id in [...(data['players'] as Map).keys.cast<String>(), null])
-                Pill(id == null ? 'Nessuno in particolare' : playerName(id), icon: InstrumentIcon(id ?? 'any', size: 20), on: settings.player.id == id, onTap: () {
+                Pill(id == null ? 'Nessuno in particolare' : playerName(id), icon: InstrumentIcon(id ?? 'any', size: IconSize.medium), on: settings.player.id == id, onTap: () {
                   settings.setPlayer(id);
                   onPicked?.call();
                 }),
@@ -42,8 +42,8 @@ class MinePage extends StatelessWidget {
           builder: (context, _) => SubPage('Il Mio Strumento', children: [
                 const SectionTitle('Che strumento suoni?'),
                 const PlayerPicker(),
-                const SizedBox(height: 6),
-                T('Serve a scegliere gli esercizi giusti per te e il programma del giorno.', size: 12, color: context.c.muted),
+                const SizedBox(height: Gap.s),
+                T('Serve a scegliere gli esercizi giusti per te e il programma del giorno.', size: Txt.caption, color: context.c.muted),
                 const SectionTitle('Esercizi su misura'),
                 for (final g in settings.player.gens)
                   SectionTile(

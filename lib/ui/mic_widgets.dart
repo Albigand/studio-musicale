@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../theme/theme.dart';
 import '../audio/mic.dart';
 import 'widgets.dart';
 
@@ -15,13 +16,13 @@ class MicButton extends StatelessWidget {
       on: mic.running,
       child: Tap(
           onTap: onTap,
-          radius: 18,
+          radius: Radii.control,
           minHeight: 52,
-          color: mic.running ? const Color(0xFF047857) : const Color(0xFFBE123C),
+          color: mic.running ? goodFill : badFill,
           child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
-            Icon(mic.running ? Icons.mic : Icons.mic_none, color: Colors.white),
-            const SizedBox(width: 10),
-            Flexible(child: T(mic.running ? 'Microfono Attivo (Stop)' : mic.starting ? 'Richiesta permesso…' : label, weight: FontWeight.w800, color: Colors.white, align: TextAlign.center)),
+            Icon(mic.running ? Icons.mic : Icons.mic_none, color: paper),
+            const SizedBox(width: Gap.s),
+            Flexible(child: T(mic.running ? 'Microfono Attivo (Stop)' : mic.starting ? 'Richiesta permesso…' : label, weight: Weight.heavy, color: paper, align: TextAlign.center)),
           ])));
 }
 

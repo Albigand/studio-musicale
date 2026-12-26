@@ -4,7 +4,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../core/i18n.dart';
 import '../core/music.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'whole_words.dart';
 
 final _tag = RegExp(r'<(/?)(strong|b|em|i|kbd|code|s)>|<br ?/?>');
@@ -26,7 +26,7 @@ class Rich extends StatelessWidget {
       spans.add(TextSpan(
           text: t,
           style: TextStyle(
-              fontWeight: open.any((o) => o == 'strong' || o == 'b' || o == 'kbd') ? FontWeight.w800 : null,
+              fontWeight: open.any((o) => o == 'strong' || o == 'b' || o == 'kbd') ? Weight.heavy : null,
               fontStyle: open.any((o) => o == 'em' || o == 'i') ? FontStyle.italic : null,
               decoration: open.contains('s') ? TextDecoration.lineThrough : null)));
     }
@@ -67,7 +67,7 @@ class T extends StatelessWidget {
 }
 
 class Panel extends StatelessWidget {
-  const Panel({super.key, required this.child, this.padding = const EdgeInsets.all(16), this.color});
+  const Panel({super.key, required this.child, this.padding = const EdgeInsets.all(Gap.l), this.color});
   final Widget child;
   final EdgeInsets padding;
   final Color? color;
@@ -75,24 +75,23 @@ class Panel extends StatelessWidget {
   Widget build(BuildContext context) => Container(
       width: double.infinity,
       padding: padding,
-      decoration: BoxDecoration(color: color ?? context.c.card, borderRadius: BorderRadius.circular(20), border: Border.all(color: context.c.border)),
+      decoration: BoxDecoration(color: color ?? context.c.card, borderRadius: Radii.card, border: Border.all(color: context.c.border)),
       child: child);
 }
 
 /// Superficie da toccare: ombra d'inchiostro, bordo, ruolo per i lettori di schermo.
 class Tap extends StatelessWidget {
-  const Tap({super.key, required this.child, required this.onTap, this.color, this.gradient, this.border, this.radius = 14, this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 10), this.selected, this.label, this.minHeight = 48});
+  const Tap({super.key, required this.child, required this.onTap, this.color, this.border, this.radius = Radii.control, this.padding = const EdgeInsets.symmetric(horizontal: Gap.m, vertical: Gap.s), this.selected, this.label, this.minHeight = Touch.min});
   final Widget child;
   final VoidCallback? onTap;
   final Color? color, border;
-  final Gradient? gradient;
-  final double radius, minHeight;
+  final double minHeight;
+  final BorderRadius radius;
   final EdgeInsets padding;
   final bool? selected;
   final String? label;
   @override
   Widget build(BuildContext context) {
-    final r = BorderRadius.circular(radius);
     return Semantics(
       button: true,
       enabled: onTap != null,
@@ -105,11 +104,11 @@ class Tap extends StatelessWidget {
         child: Material(
           color: Colors.transparent,
           child: Ink(
-            decoration: BoxDecoration(color: gradient == null ? color ?? context.c.control : null, gradient: gradient, borderRadius: r, border: Border.all(color: border ?? context.c.subtle)),
+            decoration: BoxDecoration(color: color ?? context.c.control, borderRadius: radius, border: Border.all(color: border ?? context.c.subtle)),
             child: InkWell(
-                borderRadius: r,
+                borderRadius: radius,
                 onTap: onTap,
-                child: ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight, minWidth: 48), child: Padding(padding: padding, child: Center(widthFactor: 1, heightFactor: 1, child: child)))),
+                child: ConstrainedBox(constraints: BoxConstraints(minHeight: minHeight, minWidth: Touch.min), child: Padding(padding: padding, child: Center(widthFactor: 1, heightFactor: 1, child: child)))),
           ),
         ),
       ),
@@ -128,17 +127,17 @@ class Pill extends StatelessWidget {
   final Widget? icon;
   @override
   Widget build(BuildContext context) {
-    final fg = on ? (color == amber ? ink : Colors.white) : context.c.primary;
+    final fg = on ? (color == amber ? ink : paper) : context.c.primary;
     return Tap(
         onTap: onTap,
         selected: on,
         label: label,
-        radius: 22,
+        radius: Radii.pill,
         color: on ? color : null,
         border: on ? color : null,
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (icon != null) ...[IconTheme(data: IconThemeData(color: fg, size: 18), child: icon!), const SizedBox(width: 6)],
-          Flexible(child: T(text, raw: raw, align: TextAlign.center, size: 13, weight: FontWeight.w700, color: fg)),
+          if (icon != null) ...[IconTheme(data: IconThemeData(color: fg, size: IconSize.medium), child: icon!), const SizedBox(width: Gap.s)],
+          Flexible(child: T(text, raw: raw, align: TextAlign.center, size: Txt.small, weight: Weight.strong, color: fg)),
         ]));
   }
 }
@@ -156,7 +155,7 @@ class Pills<V> extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
       container: true,
       label: label == null ? null : tr(label!),
-      child: Wrap(alignment: align, spacing: 6, runSpacing: 6, children: [for (final e in items.entries) Pill(e.value, raw: raw, on: e.key == value, color: color, onTap: () => onPick(e.key))]));
+      child: Wrap(alignment: align, spacing: Gap.s, runSpacing: Gap.s, children: [for (final e in items.entries) Pill(e.value, raw: raw, on: e.key == value, color: color, onTap: () => onPick(e.key))]));
 }
 
 class PrimaryButton extends StatelessWidget {
@@ -170,16 +169,16 @@ class PrimaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Tap(
       onTap: onTap,
-      radius: 18,
-      minHeight: 54,
+      radius: Radii.control,
+      minHeight: Touch.main,
       border: Colors.transparent,
-      gradient: const LinearGradient(colors: [Color(0xFFF59E0B), Color(0xFFF97316)]),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+      color: amber,
+      padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: Gap.s),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(icon, color: ink, size: 24),
-        const SizedBox(width: 10),
-        Flexible(child: T(text, align: TextAlign.center, size: 16, weight: FontWeight.w800, color: ink)),
-        if (busy != null) ...[const SizedBox(width: 10), ExcludeSemantics(child: Waves(on: busy!))],
+        Icon(icon, color: ink, size: IconSize.large),
+        const SizedBox(width: Gap.s),
+        Flexible(child: T(text, align: TextAlign.center, size: Txt.title, weight: Weight.heavy, color: ink)),
+        if (busy != null) ...[const SizedBox(width: Gap.s), ExcludeSemantics(child: Waves(on: busy!))],
       ]));
 }
 
@@ -192,13 +191,13 @@ class SecondaryButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Tap(
       onTap: onTap,
-      radius: 16,
-      minHeight: 48,
+      radius: Radii.control,
+      minHeight: Touch.min,
       color: highlight ? amber : null,
       border: highlight ? amber : null,
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        if (icon != null) ...[Icon(icon, size: 19, color: highlight ? ink : context.c.accent), const SizedBox(width: 8)],
-        Flexible(child: T(text, align: TextAlign.center, size: 14, weight: FontWeight.w700, color: highlight ? ink : context.c.primary)),
+        if (icon != null) ...[Icon(icon, size: IconSize.medium, color: highlight ? ink : context.c.accent), const SizedBox(width: Gap.s)],
+        Flexible(child: T(text, align: TextAlign.center, size: Txt.body, weight: Weight.strong, color: highlight ? ink : context.c.primary)),
       ]));
 }
 
@@ -240,7 +239,7 @@ class _WavesState extends State<Waves> with SingleTickerProviderStateMixin {
                   width: 3,
                   height: 18 * (widget.on ? 0.35 + 0.65 * (1 - (2 * ((_a.value + d) % 1) - 1).abs()) : 0.45),
                   margin: const EdgeInsets.symmetric(horizontal: 1),
-                  decoration: BoxDecoration(color: ink.withValues(alpha: widget.on ? 0.9 : 0.3), borderRadius: BorderRadius.circular(2))),
+                  decoration: BoxDecoration(color: ink.withValues(alpha: widget.on ? 0.9 : 0.3), borderRadius: Radii.small)),
           ]))));
 }
 
@@ -274,35 +273,31 @@ class ChoiceCard extends StatelessWidget {
   final bool rawTitle;
   @override
   Widget build(BuildContext context) {
-    final fg = switch (mark) { null => context.c.primary, Mark.hint => const Color(0xFF111827), _ => Colors.white };
+    final fill = switch (mark) { Mark.correct => goodFill, Mark.wrong => badFill, Mark.hint => amber, _ => null };
+    final fg = switch (mark) { null || Mark.root => context.c.primary, Mark.hint => ink, _ => paper };
     return Tap(
       onTap: onTap,
-      radius: 16,
-      minHeight: 56,
+      radius: Radii.control,
+      minHeight: Touch.main,
       selected: mark == null ? null : mark == Mark.correct,
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      gradient: switch (mark) {
-        Mark.correct => const LinearGradient(colors: [Color(0xFF047857), Color(0xFF059669)]),
-        Mark.wrong => const LinearGradient(colors: [Color(0xFFB91C1C), Color(0xFFDC2626)]),
-        Mark.hint => const LinearGradient(colors: [Color(0xFFD97706), Color(0xFFF59E0B)]),
-        _ => null,
-      },
-      border: switch (mark) { Mark.correct => const Color(0xFF6EE7B7), Mark.wrong => const Color(0xFFFCA5A5), Mark.hint => const Color(0xFFFDE68A), _ => null },
+      padding: const EdgeInsets.symmetric(horizontal: Gap.m, vertical: Gap.s),
+      color: fill,
+      border: fill,
       child: SizedBox(
         width: double.infinity,
         child: Row(children: [
           Expanded(
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            T(title, raw: rawTitle, size: 14, weight: FontWeight.w800, color: fg),
-            if (sub != null) T(sub!, size: 12, color: fg.withValues(alpha: mark == null ? 0.72 : 0.95)),
+            T(title, raw: rawTitle, size: Txt.body, weight: Weight.heavy, color: fg),
+            if (sub != null) T(sub!, size: Txt.caption, color: fg.withValues(alpha: mark == null ? 0.72 : 0.95)),
           ])),
-          if (mark == Mark.correct) Icon(Icons.check_circle, color: fg, size: 20) else if (mark == Mark.wrong) Icon(Icons.cancel, color: fg, size: 20),
+          if (mark == Mark.correct) Icon(Icons.check_circle, color: fg, size: IconSize.medium) else if (mark == Mark.wrong) Icon(Icons.cancel, color: fg, size: IconSize.medium),
           if (badge != null && mark == null)
             Container(
-                margin: const EdgeInsets.only(left: 6),
-                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                decoration: BoxDecoration(color: amber.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(6)),
-                child: Text(badge!, softWrap: false, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: context.c.accent))),
+                margin: const EdgeInsets.only(left: Gap.xs),
+                padding: const EdgeInsets.symmetric(horizontal: Gap.xs, vertical: 2),
+                decoration: BoxDecoration(color: amberTint, borderRadius: Radii.small),
+                child: Text(badge!, softWrap: false, style: TextStyle(fontSize: Txt.micro, fontWeight: Weight.strong, color: context.c.accent))),
         ]),
       ),
     );
@@ -320,10 +315,10 @@ class ChoiceGrid extends StatelessWidget {
         return Column(mainAxisSize: MainAxisSize.min, children: [
           for (var i = 0; i < children.length; i += cols)
             Padding(
-                padding: EdgeInsets.only(top: i == 0 ? 0 : 8),
+                padding: EdgeInsets.only(top: i == 0 ? 0 : Gap.s),
                 child: IntrinsicHeight(
                     child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  for (var k = i; k < i + cols; k++) ...[if (k > i) const SizedBox(width: 8), Expanded(child: k < children.length ? children[k] : const SizedBox())],
+                  for (var k = i; k < i + cols; k++) ...[if (k > i) const SizedBox(width: Gap.s), Expanded(child: k < children.length ? children[k] : const SizedBox())],
                 ]))),
         ]);
       });
@@ -334,8 +329,8 @@ class SectionTitle extends StatelessWidget {
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
-      padding: const EdgeInsets.only(top: 18, bottom: 8),
-      child: Semantics(header: true, child: Text(tr(text).toUpperCase(), style: TextStyle(fontSize: 12, letterSpacing: 0.6, fontWeight: FontWeight.w800, color: context.c.muted))));
+      padding: const EdgeInsets.only(top: Gap.l, bottom: Gap.s),
+      child: Semantics(header: true, child: T(text, weight: Weight.heavy, size: Txt.body, color: context.c.secondary)));
 }
 
 /// Riga con etichetta e controllo; va a capo se non c'è spazio.
@@ -346,12 +341,12 @@ class LabeledRow extends StatelessWidget {
   final String? info;
   @override
   Widget build(BuildContext context) => Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
+      padding: const EdgeInsets.symmetric(vertical: Gap.s),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        T(label, size: 13, weight: FontWeight.w700, color: context.c.secondary),
-        const SizedBox(height: 6),
+        T(label, size: Txt.small, weight: Weight.strong, color: context.c.secondary),
+        const SizedBox(height: Gap.s),
         child,
-        if (info != null) Padding(padding: const EdgeInsets.only(top: 4), child: T(info!, size: 12, color: context.c.muted)),
+        if (info != null) Padding(padding: const EdgeInsets.only(top: Gap.xs), child: T(info!, size: Txt.caption, color: context.c.muted)),
       ]));
 }
 
@@ -362,8 +357,10 @@ class SwitchRow extends StatelessWidget {
   final bool value;
   final void Function(bool) onChanged;
   @override
-  Widget build(BuildContext context) => SwitchListTile(
-      contentPadding: EdgeInsets.zero, value: value, onChanged: onChanged, title: T(label, size: 14, weight: FontWeight.w600), subtitle: info == null ? null : T(info!, size: 12, color: context.c.muted));
+  Widget build(BuildContext context) => Material(
+      type: MaterialType.transparency, // l'onda del tocco si vede anche dentro un riquadro
+      child: SwitchListTile(
+          contentPadding: EdgeInsets.zero, value: value, onChanged: onChanged, title: T(label, size: Txt.body, weight: Weight.medium), subtitle: info == null ? null : T(info!, size: Txt.caption, color: context.c.muted)));
 }
 
 /// Meno, valore, più.
@@ -374,7 +371,7 @@ class Stepper2 extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
         Tap(onTap: onLess, label: less, padding: EdgeInsets.zero, child: Icon(Icons.remove, color: context.c.primary)),
-        Flexible(child: Container(constraints: const BoxConstraints(minWidth: 92), padding: const EdgeInsets.symmetric(horizontal: 6), child: Text(value, textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: context.c.accent)))),
+        Flexible(child: Container(constraints: const BoxConstraints(minWidth: 92), padding: const EdgeInsets.symmetric(horizontal: Gap.s), child: Text(value, textAlign: TextAlign.center, style: TextStyle(fontWeight: Weight.heavy, color: context.c.accent)))),
         Tap(onTap: onMore, label: more, padding: EdgeInsets.zero, child: Icon(Icons.add, color: context.c.primary)),
       ]);
 }
@@ -395,21 +392,21 @@ class Select<V> extends StatelessWidget {
       itemHeight: null,
       menuMaxHeight: 420,
       dropdownColor: context.c.control,
-      style: TextStyle(fontFamily: 'Inter', fontSize: 14, fontWeight: FontWeight.w600, color: context.c.primary),
+      style: TextStyle(fontFamily: 'Inter', fontSize: Txt.body, fontWeight: Weight.medium, color: context.c.primary),
       decoration: fieldStyle(context, label),
-      items: [for (final e in items.entries) DropdownMenuItem(value: e.key, child: Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(raw ? e.value : tr(e.value))))],
+      items: [for (final e in items.entries) DropdownMenuItem(value: e.key, child: Padding(padding: const EdgeInsets.symmetric(vertical: Gap.s), child: Text(raw ? e.value : tr(e.value))))],
       selectedItemBuilder: (_) => [for (final e in items.values) Text(raw ? e : tr(e), maxLines: 1, overflow: TextOverflow.ellipsis)],
       onChanged: (v) => v is V ? onPick(v) : null);
 }
 
 InputDecoration fieldStyle(BuildContext context, String label) {
-  OutlineInputBorder b(Color c) => OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: c));
+  OutlineInputBorder b(Color c) => OutlineInputBorder(borderRadius: Radii.control, borderSide: BorderSide(color: c));
   return InputDecoration(
       labelText: tr(label),
       labelStyle: TextStyle(color: context.c.secondary),
       filled: true,
       fillColor: context.c.control,
-      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      contentPadding: const EdgeInsets.symmetric(horizontal: Gap.m, vertical: Gap.m),
       enabledBorder: b(context.c.subtle),
       focusedBorder: b(context.c.accent));
 }
@@ -423,18 +420,18 @@ class Fold extends StatelessWidget {
   final List<Widget> children;
   @override
   Widget build(BuildContext context) => Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: Gap.s),
       child: Material(
           color: context.c.card,
           clipBehavior: Clip.antiAlias,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: context.c.border)),
+          shape: RoundedRectangleBorder(borderRadius: Radii.control, side: BorderSide(color: context.c.border)),
           child: ExpansionTile(
               shape: const Border(),
               leading: Icon(icon, color: context.c.accent),
-              title: T(title, raw: raw, size: 14, weight: FontWeight.w700),
+              title: T(title, raw: raw, size: Txt.body, weight: Weight.strong),
               iconColor: context.c.secondary,
               collapsedIconColor: context.c.secondary,
-              childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+              childrenPadding: const EdgeInsets.fromLTRB(Gap.m, 0, Gap.m, Gap.m),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
               children: children)));
 }
@@ -449,7 +446,7 @@ class LabeledSlider extends StatelessWidget {
   final void Function(double)? onChanged;
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(label, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.c.secondary)),
+        Text(label, style: TextStyle(fontSize: Txt.small, fontWeight: Weight.strong, color: context.c.secondary)),
         Named(name ?? label, child: Slider(value: value.clamp(min, max), min: min, max: max, divisions: divisions, onChanged: onChanged, semanticFormatterCallback: (_) => label)),
       ]);
 }
@@ -470,11 +467,11 @@ class Ends extends StatelessWidget {
   final Widget? icon;
   @override
   Widget build(BuildContext context) {
-    final head = [if (icon != null) ...[icon!, const SizedBox(width: 10)]];
-    if (MediaQuery.textScalerOf(context).scale(10) <= 13) return Row(children: [...head, Expanded(child: start), const SizedBox(width: 8), end]);
+    final head = [if (icon != null) ...[icon!, const SizedBox(width: Gap.s)]];
+    if (MediaQuery.textScalerOf(context).scale(10) <= 13) return Row(children: [...head, Expanded(child: start), const SizedBox(width: Gap.s), end]);
     return SizedBox(
         width: double.infinity,
-        child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 4, children: [
+        child: Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: Gap.s, runSpacing: Gap.xs, children: [
           Row(mainAxisSize: MainAxisSize.min, children: [...head, Flexible(child: start)]),
           end,
         ]));
@@ -495,7 +492,7 @@ class SubPage extends StatelessWidget {
           child: Center(
               child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 720),
-                  child: ListView(padding: EdgeInsets.fromLTRB(16, 8, 16, 32 + MediaQuery.paddingOf(context).bottom), children: children)))));
+                  child: ListView(padding: EdgeInsets.fromLTRB(Gap.l, Gap.s, Gap.l, Gap.xxl + MediaQuery.paddingOf(context).bottom), children: children)))));
 }
 
 /// Ridisegna finché [on] è vero: a ogni fotogramma, o solo quando cambia [watch].

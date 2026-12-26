@@ -9,7 +9,7 @@ import 'info_page.dart';
 import 'progress_page.dart';
 import 'rhythm_view.dart';
 import 'shell.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'widgets.dart';
 
 class SettingsPage extends StatelessWidget {
@@ -39,7 +39,7 @@ class SettingsPage extends StatelessWidget {
                 ])
                   SectionTile(icon: Icon(icon), title: title, onTap: () => openPage(context, page())),
                 SectionTile(icon: const Icon(Icons.description_outlined), title: 'Licenze', onTap: () => showLicensePage(context: context, applicationName: 'Studio Musicale', applicationVersion: appVersion, applicationLegalese: '© 2026 $author')),
-                Padding(padding: const EdgeInsets.only(top: 12), child: Text('Studio Musicale $appVersion', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: context.c.muted))),
+                Padding(padding: const EdgeInsets.only(top: Gap.m), child: Text('Studio Musicale $appVersion', textAlign: TextAlign.center, style: TextStyle(fontSize: Txt.caption, color: context.c.muted))),
               ]));
 }
 
@@ -53,9 +53,9 @@ class _ClearDataState extends State<_ClearData> {
   bool _done = false;
   @override
   Widget build(BuildContext context) => Padding(
-      padding: const EdgeInsets.only(top: 10),
+      padding: const EdgeInsets.only(top: Gap.s),
       child: _done
-          ? T('Dati cancellati ✓', size: 13, weight: FontWeight.w700, color: context.c.good)
+          ? T('Dati cancellati ✓', size: Txt.small, weight: Weight.strong, color: context.c.good)
           : ConfirmButton('Cancella i dati salvati', confirm: 'Punteggi, progressi e scelte spariranno per sempre. Sicuro?', onConfirm: () async {
               await clearAllData();
               if (mounted) setState(() => _done = true);
@@ -68,7 +68,7 @@ class ReferencePitch extends StatelessWidget {
   static void _set(double v) => settings.update(() => settings.a4 = v.clamp(380, 480));
   @override
   Widget build(BuildContext context) => LabeledRow('La di riferimento',
-      child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 8, children: [
+      child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: Gap.s, runSpacing: Gap.s, children: [
         Stepper2(
             value: '${settings.a4.toStringAsFixed(settings.a4 % 1 == 0 ? 0 : 1)} Hz',
             less: 'Abbassa',

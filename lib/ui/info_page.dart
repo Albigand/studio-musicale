@@ -4,7 +4,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../core/i18n.dart';
 import '../core/info.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'widgets.dart';
 
 class InfoPage extends StatelessWidget {
@@ -12,21 +12,21 @@ class InfoPage extends StatelessWidget {
   final String id;
   @override
   Widget build(BuildContext context) {
-    final body = TextStyle(fontSize: 14, height: 1.5, color: context.c.secondary);
+    final body = TextStyle(fontSize: Txt.body, height: 1.5, color: context.c.secondary);
     return SelectionArea(
         child: SubPage(id, children: [
           for (final s in infoPages[id]!)
             if (s.startsWith('# '))
-              Padding(padding: const EdgeInsets.only(top: 18, bottom: 6), child: Semantics(header: true, child: T(s.substring(2), size: 16, weight: FontWeight.w800)))
+              Padding(padding: const EdgeInsets.only(top: Gap.l, bottom: Gap.s), child: Semantics(header: true, child: T(s.substring(2), size: Txt.title, weight: Weight.heavy)))
             else if (s.startsWith('- '))
               Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.only(bottom: Gap.s),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Padding(padding: const EdgeInsets.only(top: 8, right: 10), child: Container(width: 6, height: 6, decoration: BoxDecoration(color: context.c.accent, shape: BoxShape.circle))),
+                    Padding(padding: const EdgeInsets.only(top: Gap.s, right: Gap.s), child: Container(width: 6, height: 6, decoration: BoxDecoration(color: context.c.accent, shape: BoxShape.circle))),
                     Expanded(child: Rich(s.substring(2), style: body)),
                   ]))
             else
-              Padding(padding: const EdgeInsets.only(bottom: 8), child: Rich(s, style: body)),
+              Padding(padding: const EdgeInsets.only(bottom: Gap.s), child: Rich(s, style: body)),
         ]));
   }
 }
@@ -71,18 +71,18 @@ class _FeedbackPageState extends State<FeedbackPage> {
 
   @override
   Widget build(BuildContext context) => SubPage('Suggerimenti', children: [
-        T('Hai trovato un errore, o ti manca un esercizio? Scrivimelo qui.', size: 14, color: context.c.secondary),
-        const SizedBox(height: 12),
+        T('Hai trovato un errore, o ti manca un esercizio? Scrivimelo qui.', size: Txt.body, color: context.c.secondary),
+        const SizedBox(height: Gap.m),
         Select<String>('Tipo di messaggio', items: {for (final x in _types) x: x}, value: _type, onPick: (v) => setState(() => _type = v)),
-        const SizedBox(height: 10),
+        const SizedBox(height: Gap.s),
         TextField(controller: _text, minLines: 5, maxLines: 10, maxLength: 1500, textCapitalization: TextCapitalization.sentences, decoration: fieldStyle(context, 'Messaggio')),
-        const SizedBox(height: 8),
+        const SizedBox(height: Gap.s),
         PrimaryButton('Prepara l\'email', icon: Icons.mail_outline, onTap: _send),
-        const SizedBox(height: 8),
+        const SizedBox(height: Gap.s),
         SecondaryButton('Copia testo', icon: Icons.copy, onTap: _copy),
-        const SizedBox(height: 10),
-        Semantics(liveRegion: true, child: T(_status.isEmpty ? 'Niente viene spedito in automatico: il messaggio parte solo quando lo invii tu.' : _status, size: 13, color: _status.isEmpty ? context.c.muted : context.c.accent)),
-        const SizedBox(height: 8),
-        SelectableText(contactEmail, style: TextStyle(fontSize: 13, color: context.c.secondary)),
+        const SizedBox(height: Gap.s),
+        Semantics(liveRegion: true, child: T(_status.isEmpty ? 'Niente viene spedito in automatico: il messaggio parte solo quando lo invii tu.' : _status, size: Txt.small, color: _status.isEmpty ? context.c.muted : context.c.accent)),
+        const SizedBox(height: Gap.s),
+        SelectableText(contactEmail, style: TextStyle(fontSize: Txt.small, color: context.c.secondary)),
       ]);
 }

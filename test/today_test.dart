@@ -116,6 +116,8 @@ void main() {
       await shot('oggi');
       Future<void> page(String title, String n) async {
         await t.scrollUntilVisible(find.text(title), 120, scrollable: find.byType(Scrollable).first);
+        await t.ensureVisible(find.text(title));
+        await t.pump();
         await t.tap(find.text(title));
         await wait(t, 700);
         await shot(n);

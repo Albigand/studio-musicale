@@ -10,7 +10,7 @@ import '../core/settings.dart';
 import '../core/util.dart';
 import '../features/daily.dart';
 import 'exercise_view.dart';
-import 'theme.dart';
+import '../theme/theme.dart';
 import 'today_tab.dart';
 import 'widgets.dart';
 
@@ -29,13 +29,13 @@ class ProgressPage extends StatelessWidget {
               const _Chart(),
               const SectionTitle('Da ripassare'),
               if (weak.isEmpty)
-                T(all.isEmpty ? 'Fai qualche esercizio e qui troverai i punti su cui insistere.' : 'Niente di critico: nelle ultime risposte sei sopra il 70% ovunque. Prova un livello più alto.', size: 13, color: context.c.secondary)
+                T(all.isEmpty ? 'Fai qualche esercizio e qui troverai i punti su cui insistere.' : 'Niente di critico: nelle ultime risposte sei sopra il 70% ovunque. Prova un livello più alto.', size: Txt.small, color: context.c.secondary)
               else ...[
                 for (final t in weak) _TopicRow(t, withArea: true),
-                if (review.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: PrimaryButton('Allenati su questi', icon: Icons.play_arrow, onTap: () => startDaily(context, review, review: true))),
+                if (review.isNotEmpty) Padding(padding: const EdgeInsets.only(top: Gap.s), child: PrimaryButton('Allenati su questi', icon: Icons.play_arrow, onTap: () => startDaily(context, review, review: true))),
               ],
               const SectionTitle('Tutti gli argomenti'),
-              T(all.isEmpty ? 'Ancora nessuna risposta registrata.' : 'La percentuale guarda le ultime 12 risposte di ogni argomento, contando solo il primo tentativo.', size: 13, color: context.c.secondary),
+              T(all.isEmpty ? 'Ancora nessuna risposta registrata.' : 'La percentuale guarda le ultime 12 risposte di ogni argomento, contando solo il primo tentativo.', size: Txt.small, color: context.c.secondary),
               for (final a in (data['areas'] as Map).keys.cast<String>())
                 if (progress.area(a) case final s when s.tot > 0)
                   Fold('${tr(areaName(a))}: ${jsRound(100 * s.now)}% · ${tr('${s.tot} ${s.tot == 1 ? 'risposta' : 'risposte'}')}', raw: true, icon: Icons.insights, children: [
@@ -55,16 +55,16 @@ class _TopicRow extends StatelessWidget {
     final pct = jsRound(100 * t.now), color = levelColor(context, t);
     return MergeSemantics(
         child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 7),
+            padding: const EdgeInsets.symmetric(vertical: Gap.s),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              if (withArea) T(areaName(t.area), size: 11, weight: FontWeight.w700, color: context.c.muted),
+              if (withArea) T(areaName(t.area), size: Txt.micro, weight: Weight.strong, color: context.c.muted),
               Row(children: [
-                Expanded(child: T(topicName(t), raw: true, size: 14, weight: FontWeight.w600)),
-                if (pct < 70 && t.last.length >= 3) Padding(padding: const EdgeInsets.only(right: 4), child: Icon(Icons.priority_high, size: 16, color: color)),
-                Text('$pct% · ${tr('${t.tot} ${t.tot == 1 ? 'volta' : 'volte'}')}', style: TextStyle(fontSize: 12, color: context.c.secondary)),
+                Expanded(child: T(topicName(t), raw: true, size: Txt.body, weight: Weight.medium)),
+                if (pct < 70 && t.last.length >= 3) Padding(padding: const EdgeInsets.only(right: Gap.xs), child: Icon(Icons.priority_high, size: IconSize.small, color: color)),
+                Text('$pct% · ${tr('${t.tot} ${t.tot == 1 ? 'volta' : 'volte'}')}', style: TextStyle(fontSize: Txt.caption, color: context.c.secondary)),
               ]),
-              const SizedBox(height: 5),
-              ClipRRect(borderRadius: BorderRadius.circular(5), child: LinearProgressIndicator(minHeight: 7, value: t.now, color: color, backgroundColor: context.c.well)),
+              const SizedBox(height: Gap.xs),
+              ClipRRect(borderRadius: Radii.small, child: LinearProgressIndicator(minHeight: 7, value: t.now, color: color, backgroundColor: context.c.well)),
             ])));
   }
 }
@@ -116,21 +116,21 @@ class _ChartState extends State<_Chart> {
                                 Expanded(
                                     child: Container(
                                         alignment: Alignment.bottomCenter,
-                                        decoration: BoxDecoration(color: context.c.well, borderRadius: BorderRadius.circular(6), border: _picked == i ? Border.all(color: context.c.accent) : null),
+                                        decoration: BoxDecoration(color: context.c.well, borderRadius: Radii.small, border: _picked == i ? Border.all(color: context.c.accent) : null),
                                         child: FractionallySizedBox(
                                             heightFactor: of(d)[1] == 0 ? 0 : max(0.05, of(d)[1] / top),
                                             widthFactor: 1,
-                                            child: DecoratedBox(decoration: BoxDecoration(color: i == 13 ? amber : indigo, borderRadius: BorderRadius.circular(6)))))),
+                                            child: DecoratedBox(decoration: BoxDecoration(color: i == 13 ? amber : indigo, borderRadius: Radii.small))))),
                                 SizedBox(
                                     height: 20,
                                     child: OverflowBox(
                                         maxWidth: 60,
                                         child: Text(i == 13 ? tr('oggi') : i.isOdd && i < 12 ? [for (final x in d.split('-').skip(1).toList().reversed) int.parse(x)].join('/') : '',
-                                            textScaler: TextScaler.noScaling, style: TextStyle(fontSize: 10, color: context.c.muted)))),
+                                            textScaler: TextScaler.noScaling, style: TextStyle(fontSize: Txt.micro, color: context.c.muted)))),
                               ]))))),
           ])),
-      const SizedBox(height: 6),
-      Semantics(liveRegion: true, child: T(_picked == null ? idle : tell(days[_picked!]), size: 13, color: context.c.secondary)),
+      const SizedBox(height: Gap.s),
+      Semantics(liveRegion: true, child: T(_picked == null ? idle : tell(days[_picked!]), size: Txt.small, color: context.c.secondary)),
     ]);
   }
 }
@@ -164,13 +164,13 @@ class _SavePanelState extends State<SavePanel> {
 
   @override
   Widget build(BuildContext context) => Fold('Salva o sposta i tuoi dati', icon: Icons.save_outlined, children: [
-        T('I progressi restano solo su questo telefono. Per non perderli, o per portarli su un altro dispositivo, copia il salvataggio e incollalo di là: vale anche per il sito.', size: 13, color: context.c.secondary),
-        const SizedBox(height: 10),
+        T('I progressi restano solo su questo telefono. Per non perderli, o per portarli su un altro dispositivo, copia il salvataggio e incollalo di là: vale anche per il sito.', size: Txt.small, color: context.c.secondary),
+        const SizedBox(height: Gap.s),
         SecondaryButton('Copia il salvataggio', icon: Icons.copy, onTap: _export),
-        const SizedBox(height: 14),
+        const SizedBox(height: Gap.m),
         TextField(controller: _text, minLines: 2, maxLines: 4, decoration: fieldStyle(context, 'Incolla qui un salvataggio')),
-        const SizedBox(height: 8),
+        const SizedBox(height: Gap.s),
         ConfirmButton('Ripristina', confirm: 'I dati di questo telefono verranno sostituiti. Sicuro?', onConfirm: _import),
-        if (_status.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 8), child: Semantics(liveRegion: true, child: T(_status, size: 13, color: context.c.accent))),
+        if (_status.isNotEmpty) Padding(padding: const EdgeInsets.only(top: Gap.s), child: Semantics(liveRegion: true, child: T(_status, size: Txt.small, color: context.c.accent))),
       ]);
 }

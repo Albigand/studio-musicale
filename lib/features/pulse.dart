@@ -73,6 +73,7 @@ class PulseExercise extends Exercise {
     }).then((v) {
       if (turn != _turn) return v.stop();
       _voice = v;
+      _t0 = v.at;
       for (final c in _waiting) {
         v.send(c);
       }

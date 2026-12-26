@@ -28,7 +28,12 @@ double? bpmFromTaps(List<double> times) {
 /// Metronomo: semplice, poliritmia fino a tre voci, ritmo disegnato. Continua anche a schermo spento.
 class Metro extends ChangeNotifier {
   Metro() {
-    _channel.setMethodCallHandler((c) async => c.method == 'stop' ? stop() : null);
+    _channel.setMethodCallHandler((c) async {
+      if (c.method != 'stop') return;
+      stop();
+      if (c.arguments == 'audio') notice = 'Fermato: una chiamata o un\'altra app sta usando l\'audio.';
+      notifyListeners();
+    });
   }
   static const _channel = MethodChannel('studio_musicale/app');
   static const minBpm = 20, maxBpm = 300;
@@ -38,6 +43,7 @@ class Metro extends ChangeNotifier {
   MetroMode mode = MetroMode.simple;
   int bpm = 100, beats = 4, sub = 1, rampStep = 2, rampEvery = 4, rampTo = 140;
   List<int> accents = [2, 1, 1, 1], poly = [3, 2, 0]; // accento: 2 forte, 1 normale, 0 muto
+  String notice = ''; // perché si è fermato da solo
   String kit = 'legno', gap = 'off'; // battute mute: 'off', '3+1', '2+2', '4+4', 'random'
   bool ramp = false, pulse = true;
   late CustomRhythm custom = _fromRhythm(rhythmById('son'));
@@ -94,10 +100,12 @@ class Metro extends ChangeNotifier {
   // ------------------------------------------------------------- motore
 
   bool _background = false;
+  double _upTo = 0; // fin dove è già programmato
   static const _near = 0.13, _far = 3.0;
 
   void _schedule() {
     final now = synth.now, horizon = now + (_background ? _far : _near);
+    _upTo = horizon;
     _sent.removeWhere((s) => s.t < now - 0.5);
     if (_events.isEmpty) {
       while (cycle + cycleDur < now) {
@@ -118,8 +126,8 @@ class Metro extends ChangeNotifier {
   }
 
   /// Toglie i colpi già programmati oltre un attimo da adesso e riporta il metronomo a quel punto.
-  void _rewind() {
-    final limit = synth.now + _near, k = _sent.indexWhere((s) => s.t >= limit);
+  void _rewind([double? from]) {
+    final limit = from ?? synth.now + _near, k = _sent.indexWhere((s) => s.t >= limit);
     if (k < 0) return;
     final s = _sent[k];
     for (final x in _sent.skip(k)) {
@@ -168,6 +176,7 @@ class Metro extends ChangeNotifier {
     cycle = synth.now + 0.1;
     _i = bar = 0;
     mute = _wasMute = false;
+    notice = '';
     _timer = Timer.periodic(const Duration(milliseconds: 25), (_) => _schedule());
     _schedule();
     notifyListeners();
@@ -194,7 +203,7 @@ class Metro extends ChangeNotifier {
 
   /// Notifica e risveglio del telefono: se il servizio non parte, in primo piano il metronomo suona comunque.
   void _service(String method) => _channel
-      .invokeMethod<void>(method, {'title': tr('Metronomo'), 'text': '$bpm BPM', 'stop': tr('Ferma')})
+      .invokeMethod<void>(method, {'title': tr('Metronomo'), 'stop': tr('Ferma')})
       .catchError((Object e) => debugPrint('Servizio del metronomo: $e'), test: (e) => e is PlatformException || e is MissingPluginException);
 
   /// L'app è andata in secondo piano o è tornata: a schermo spento si programma più avanti.
@@ -212,16 +221,24 @@ class Metro extends ChangeNotifier {
       apply();
       return notifyListeners();
     }
-    _rewind();
-    final now = synth.now + _near, phase = (now - cycle) / cycleDur % 1;
+    _schedule(); // i colpi fra l'ultimo giro e adesso non si devono perdere
+    final now = min(_upTo, synth.now + _near);
+    _rewind(now);
+    final phase = (now - cycle) / cycleDur % 1;
     apply();
     _events = buildEvents();
     cycle = now - phase * cycleDur;
-    _i = _events.indexWhere((e) => e.pos > phase + 1e-6);
+    _i = _events.indexWhere((e) => e.pos > phase - 1e-9);
     if (_i < 0) {
       _i = 0;
       cycle += cycleDur;
     }
+    notifyListeners();
+  }
+
+  /// Regola l'allenamento (rampa): i colpi non cambiano.
+  void tweak(void Function() apply) {
+    apply();
     notifyListeners();
   }
 

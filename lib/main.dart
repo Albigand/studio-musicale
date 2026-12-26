@@ -4,16 +4,20 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'audio/synth.dart';
 import 'core/i18n.dart';
+import 'core/info.dart';
 import 'core/music.dart';
 import 'core/rhythm.dart';
 import 'core/settings.dart';
 import 'core/util.dart';
+import 'features/daily.dart';
 import 'features/lesson.dart';
+import 'features/metro.dart';
 import 'ui/shell.dart';
 import 'ui/theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  registerLicenses();
   runApp(const Boot());
 }
 
@@ -22,12 +26,26 @@ Future<void> startUp([AudioOut? out, double Function()? clock]) async {
   await Store.init();
   await loadData();
   synth = Synth(out ?? SoLoudOut(), clock: clock);
+  await _loadSaved();
+  await synth.init();
+}
+
+Future<void> _loadSaved() async {
   settings.load();
   stats.load();
   progress.load();
   RhythmStore.load();
   await lessons.load();
-  await synth.init();
+}
+
+/// Cancella tutto ciò che l'app ricorda, tranne la lingua: cambiarla sotto gli occhi confonderebbe.
+Future<void> clearAllData() async {
+  final code = settings.language;
+  metro.stop();
+  await Store.clear();
+  await _loadSaved();
+  DailyPlan.last = null;
+  settings.update(() => settings.language = code);
 }
 
 /// Avvio: se qualcosa va storto lo dice e permette di riprovare, invece di restare su uno schermo vuoto.

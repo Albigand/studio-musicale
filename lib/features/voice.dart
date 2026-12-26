@@ -25,7 +25,21 @@ String micError(Object e) => e is MicDenied ? 'Serve il permesso di usare il mic
 
 /// Intonazione: nota singola, intervalli su bordone, scale e modi, melodie da ripetere.
 class VoiceExercise extends PitchExercise {
-  VoiceExercise({super.level, super.onAnswer, this.sub = VoiceSub.single});
+  VoiceExercise({super.level, super.onAnswer, this.sub = VoiceSub.single}) {
+    // flauto e xilofono suonano troppo in alto per essere cantati: qui serve un registro comodo
+    if (settings.octave > 4) {
+      _octaveBefore = settings.octave;
+      settings.octave = 3;
+    }
+  }
+  int? _octaveBefore;
+
+  /// L'ottava scelta per lo strumento torna com'era.
+  void restoreOctave() {
+    if (_octaveBefore != null) settings.octave = _octaveBefore!;
+    _octaveBefore = null;
+  }
+
   @override
   String get mode => 'vocal';
   static const historyLength = 180;
@@ -81,6 +95,7 @@ class VoiceExercise extends PitchExercise {
   void next({bool autoPlay = true, bool byButton = false}) {
     cancelAdvance();
     _stopDemo();
+    micFailure = null; // chi continua senza microfono deve rileggere la domanda
     final skipped = byButton && mic.running && !done;
     if (skipped && sub == VoiceSub.interval && interval != null) progress.log(('singint', interval!.id, interval!.name), false);
     if (skipped && sub == VoiceSub.phrase && seq.isNotEmpty) progress.log(_phraseTopic, false);
@@ -239,6 +254,7 @@ class VoiceExercise extends PitchExercise {
   double _demoAt = 0;
   void _startDemo() {
     cancelAdvance();
+    micFailure = null;
     if (done || idx >= seq.length - 1) {
       idx = 0;
       done = false;
@@ -431,6 +447,8 @@ class VoiceExercise extends PitchExercise {
     refresh();
   }
 
+  @override
+  void reference() => _sound(root, 1.5);
   void playNote() => demo ? null : _sound(target, 1);
   void skipNote() {
     if (demo || done || idx >= seq.length - 1) return;
@@ -489,6 +507,7 @@ class VoiceExercise extends PitchExercise {
   void dispose() {
     _demoTimer?.cancel();
     _stopDrone();
+    restoreOctave();
     unawaited(mic.stop());
     live.dispose();
     super.dispose();

@@ -26,6 +26,7 @@ class RecordMic implements MicSource {
       numChannels: 1,
       streamBufferSize: 2048,
       audioInterruption: AudioInterruptionMode.none,
+      audioRouteChange: AudioRouteChangeMode.follow, // cuffia staccata: si continua col microfono del telefono
       // niente filtri del telefono: taglierebbero fischi e note tenute
       androidConfig: AndroidRecordConfig(audioSource: AndroidAudioSource.voiceRecognition, manageBluetooth: false),
     ));

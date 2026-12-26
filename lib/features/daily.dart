@@ -52,6 +52,7 @@ class DailySession extends ChangeNotifier {
     final sound = settings.player.sound;
     if (sound != null && sound != settings.instrument) settings.setInstrument(sound);
     progress.weighted = true;
+    _life = AppLifecycleListener(onPause: () => _timer?.cancel());
     _open();
   }
   final List<DailyBlock> blocks;
@@ -60,6 +61,8 @@ class DailySession extends ChangeNotifier {
   final _t0 = DateTime.now();
   int i = 0, done = 0;
   Timer? _timer;
+  /// In secondo piano niente deve partire da solo, microfono compreso: al ritorno c'è «Prossimo blocco».
+  late final AppLifecycleListener _life;
   Exercise? exercise;
   DailyResult? result;
 
@@ -107,7 +110,7 @@ class DailySession extends ChangeNotifier {
       exercise!.last = true;
       if (ok) _timer = Timer(const Duration(milliseconds: 1700), next); // se è sbagliata si lascia il tempo di guardare
     } else if (ok && const {'rhythm', 'pulse', 'cadence'}.contains(block.mode)) {
-      _timer = Timer(const Duration(milliseconds: 3200), exercise!.next);
+      _timer = Timer(const Duration(milliseconds: 3200), () => exercise!.next(byButton: true));
     }
     // l'esercizio sta ancora aggiornando i suoi messaggi
     scheduleMicrotask(notifyListeners);
@@ -130,6 +133,7 @@ class DailySession extends ChangeNotifier {
     exercise = null;
     if (old == null) return;
     old.pause();
+    if (old is VoiceExercise) old.restoreOctave(); // prima che nasca l'esercizio dopo
     // la schermata lo sta ancora guardando: si butta dopo il prossimo fotogramma
     WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
   }
@@ -147,6 +151,7 @@ class DailySession extends ChangeNotifier {
   @override
   void dispose() {
     _timer?.cancel();
+    _life.dispose();
     progress.weighted = false;
     exercise?.pause();
     exercise?.dispose();

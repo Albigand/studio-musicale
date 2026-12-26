@@ -55,6 +55,7 @@ class Store {
   }
 
   static void write(String key, Object? v) => _p?.setString(key, jsonEncode(v));
+  static Future<void> clear() async => _p?.clear();
 }
 
 String dayKey([DateTime? d]) {

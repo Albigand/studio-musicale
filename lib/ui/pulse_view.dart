@@ -70,7 +70,7 @@ class PulseView extends StatelessWidget {
               if (!song && !e.hidden)
                 Semantics(
                     label: tr('Velocità: da 1 a 1000 colpi al secondo (60 – 60.000 BPM)'),
-                    child: Slider(value: (log(low) / ln10).clamp(0, 3), max: 3, onChanged: (v) => e.setLow(pow(10, v).toDouble()), semanticFormatterCallback: (_) => text.big)),
+                    child: Slider(value: (log(e.gliding ? low : e.low) / ln10).clamp(0, 3), max: 3, onChanged: (v) => e.setLow(pow(10, v).toDouble()), semanticFormatterCallback: (_) => text.big)),
             ]);
           }),
       if (!song && !e.hidden) ...[

@@ -47,6 +47,7 @@ class VoiceView extends StatelessWidget {
       const SizedBox(height: 10),
       Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
         PrimaryButton(e.playLabel, onTap: e.play, busy: e.busy),
+        SecondaryButton('Riferimento (${midiName(e.root)})', icon: Icons.play_circle_outline, onTap: e.reference),
         SecondaryButton(e.nextLabel, icon: Icons.chevron_right, highlight: e.done, onTap: () => e.next(byButton: true)),
         if (e.sub == VoiceSub.interval || phrase) SecondaryButton('Fammi sentire la nota da cantare', icon: Icons.lightbulb_outline, onTap: e.hint),
         if (scale) ...[

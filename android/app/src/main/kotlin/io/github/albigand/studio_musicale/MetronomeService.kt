@@ -21,7 +21,7 @@ class MetronomeService : Service() {
         private const val ACTION_STOP = "stop"
 
         /** Chiamata quando l'utente preme Ferma o un'altra app prende l'audio. */
-        var onStopRequested: (() -> Unit)? = null
+        var onStopRequested: ((String?) -> Unit)? = null
     }
 
     private var wakeLock: PowerManager.WakeLock? = null
@@ -55,10 +55,10 @@ class MetronomeService : Service() {
         focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
             .setAudioAttributes(AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build())
             .setOnAudioFocusChangeListener { change ->
-                if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) quit()
+                if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) quit("audio")
             }
             .build()
-            .also { audio.requestAudioFocus(it) }
+            .also { if (audio.requestAudioFocus(it) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) quit("audio") }
     }
 
     private fun notification(intent: Intent?): Notification {
@@ -77,15 +77,15 @@ class MetronomeService : Service() {
         return builder
             .setSmallIcon(R.drawable.ic_metronome)
             .setContentTitle(title)
-            .setContentText(intent?.getStringExtra("text"))
             .setContentIntent(open)
             .setOngoing(true)
             .addAction(Notification.Action.Builder(0, intent?.getStringExtra("stop") ?: "Ferma", stop).build())
             .build()
     }
 
-    private fun quit() {
-        onStopRequested?.invoke()
+    /** [reason] = "audio" se un'altra app o una chiamata ha preso l'uscita audio. */
+    private fun quit(reason: String? = null) {
+        onStopRequested?.invoke(reason)
         stopSelf()
     }
 

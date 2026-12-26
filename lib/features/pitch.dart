@@ -82,7 +82,7 @@ class NotesExercise extends PitchExercise {
     target = setup.pickNote(progress, target);
     playLabel = 'Ascolta Nota';
     nextLabel = 'Nuova Nota';
-    say(Tone.neutral, 'Ascolta attentamente la nota e clicca sull\'elemento corrispondente.');
+    say(Tone.neutral, 'Ascolta attentamente la nota e tocca l\'elemento corrispondente.');
   }
 
   @override
@@ -153,7 +153,7 @@ class IntervalsExercise extends PitchExercise {
     if (find) {
       playLabel = 'Ascolta Tonica ($root)';
       nextLabel = 'Nuovo Intervallo';
-      say(Tone.neutral, 'Partendo da <strong>$root</strong> (evidenziata), clicca sullo strumento ${t.un}<strong>${t.name} (${t.symbol})</strong>!');
+      say(Tone.neutral, 'Partendo da <strong>$root</strong> (evidenziata), tocca sullo strumento ${t.un}<strong>${t.name} (${t.symbol})</strong>!');
     } else {
       playLabel = 'Ascolta Bicordo';
       nextLabel = 'Nuovo Bicordo';
@@ -204,7 +204,7 @@ class IntervalsExercise extends PitchExercise {
         answer(_topic, false, points: 0);
       }
       marks = {...marks, if (midi != t.root) midi: Mark.wrong, _top: Mark.hint};
-      say(Tone.error, 'Hai cliccato <strong>${midiName(midi)}</strong>, ma ${t.type.il}<strong>${t.type.name}</strong> di <strong>$root</strong> è <strong>${midiName(_top)}</strong> (evidenziata).');
+      say(Tone.error, 'Hai toccato <strong>${midiName(midi)}</strong>, ma ${t.type.il}<strong>${t.type.name}</strong> di <strong>$root</strong> è <strong>${midiName(_top)}</strong> (evidenziata).');
       nextLabel = 'Prossimo Intervallo';
     }
     refresh();
@@ -295,7 +295,7 @@ class ChordsExercise extends PitchExercise {
           answer(topic, false, points: 0);
         }
         choices = {...choices, chosen.id: Mark.wrong, t.type.id: Mark.hint};
-        say(Tone.error, 'Hai scelto <strong>$root ${chosen.name}</strong>, ma era <strong>$root ${t.type.name}</strong>. Clicca per confrontarli o vai avanti.');
+        say(Tone.error, 'Hai scelto <strong>$root ${chosen.name}</strong>, ma era <strong>$root ${t.type.name}</strong>. Tocca per confrontarli o vai avanti.');
         nextLabel = 'Prossimo Accordo';
       }
     }
@@ -473,7 +473,7 @@ class CadenceExercise extends Exercise {
     answer(('cadence', t.seq, t.roman), ok, points: 20);
     choices = ok ? {t.seq: Mark.correct} : {c.seq: Mark.wrong, t.seq: Mark.hint};
     nextLabel = 'Prossimo Giro';
-    say(ok ? Tone.success : Tone.error, '${ok ? 'Esatto!' : 'Era'} <strong>${t.roman}</strong>: ${cadenceChordNames(t, settings.rootPc).join(', ')}. ${t.info}${ok ? '' : ' Clicca le risposte per confrontarle.'}');
+    say(ok ? Tone.success : Tone.error, '${ok ? 'Esatto!' : 'Era'} <strong>${t.roman}</strong>: ${cadenceChordNames(t, settings.rootPc).join(', ')}. ${t.info}${ok ? '' : ' Tocca le risposte per confrontarle.'}');
     if (!ok) _play(t);
     refresh();
   }

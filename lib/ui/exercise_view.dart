@@ -427,8 +427,8 @@ String exerciseSetup() =>
     [settings.instrument, Strings.count(settings.instrument), settings.difficulty, settings.rootPc, settings.octave, settings.player.id, Strings.count(settings.player.id)].join('|');
 
 class _ExercisePageState extends State<ExercisePage> {
-  late final Exercise e = widget.create()..next();
-  late String _setup = exerciseSetup();
+  late final Exercise e = widget.create();
+  late String _setup;
 
   void _changed() {
     final s = exerciseSetup();
@@ -445,6 +445,8 @@ class _ExercisePageState extends State<ExercisePage> {
   @override
   void initState() {
     super.initState();
+    e.next(autoPlay: e is! VoiceExercise); // la voce aspetta: prima si legge, poi si canta
+    _setup = exerciseSetup();
     settings.addListener(_changed);
   }
 

@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 
 import '../audio/synth.dart';
 import '../core/i18n.dart';
+import '../features/exercise.dart' show Tone;
 import '../features/metro.dart';
+import 'exercise_view.dart' show Feedback2;
 import 'rhythm_view.dart';
 import 'theme.dart';
 import 'widgets.dart';
@@ -40,6 +42,7 @@ class MetroPage extends StatelessWidget {
     Widget nudge(int d) => Tap(
         label: d > 0 ? '+$d BPM' : '−${-d} BPM', padding: const EdgeInsets.symmetric(horizontal: 10), onTap: () => m.setBpm(m.bpm + d), child: Text(d > 0 ? '+$d' : '−${-d}', style: TextStyle(fontWeight: FontWeight.w800, color: context.c.primary)));
     return [
+      if (m.notice.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 10), child: Feedback2(Tone.error, m.notice)),
       Pills<MetroMode>(color: indigo, label: 'Tipo di metronomo', items: const {MetroMode.simple: 'Semplice', MetroMode.poly: 'Poliritmia', MetroMode.custom: 'Il mio ritmo'}, value: m.mode, onPick: (v) => m.change(() => m.mode = v)),
       const SizedBox(height: 10),
       Center(
@@ -121,14 +124,14 @@ class MetroPage extends StatelessWidget {
         const SizedBox(height: 8),
         Select<String>('Il metronomo ogni tanto tace',
             items: const {'off': 'Mai', '3+1': '3 battute suona, 1 tace', '2+2': '2 suona, 2 tace', '4+4': '4 suona, 4 tace', 'random': 'A sorpresa'}, value: m.gap, onPick: m.setGap),
-        SwitchRow('Cambia velocità da solo', value: m.ramp, onChanged: (v) => m.change(() => m.ramp = v)),
+        SwitchRow('Cambia velocità da solo', value: m.ramp, onChanged: (v) => m.tweak(() => m.ramp = v)),
         if (m.ramp) ...[
           Row(children: [
-            Expanded(child: Select<int>('Di quanto', raw: true, items: const {1: '1 BPM', 2: '2 BPM', 5: '5 BPM', 10: '10 BPM'}, value: m.rampStep, onPick: (v) => m.change(() => m.rampStep = v))),
+            Expanded(child: Select<int>('Di quanto', raw: true, items: const {1: '1 BPM', 2: '2 BPM', 5: '5 BPM', 10: '10 BPM'}, value: m.rampStep, onPick: (v) => m.tweak(() => m.rampStep = v))),
             const SizedBox(width: 10),
-            Expanded(child: Select<int>('Ogni', items: const {1: '1 batt.', 2: '2 batt.', 4: '4 batt.', 8: '8 batt.', 16: '16 batt.'}, value: m.rampEvery, onPick: (v) => m.change(() => m.rampEvery = v))),
+            Expanded(child: Select<int>('Ogni', items: const {1: '1 batt.', 2: '2 batt.', 4: '4 batt.', 8: '8 batt.', 16: '16 batt.'}, value: m.rampEvery, onPick: (v) => m.tweak(() => m.rampEvery = v))),
           ]),
-          LabeledSlider(name: 'Fino a', label: '${tr('Fino a')} ${m.rampTo} BPM', value: m.rampTo.toDouble(), min: 20, max: 300, onChanged: (v) => m.change(() => m.rampTo = v.round())),
+          LabeledSlider(name: 'Fino a', label: '${tr('Fino a')} ${m.rampTo} BPM', value: m.rampTo.toDouble(), min: 20, max: 300, onChanged: (v) => m.tweak(() => m.rampTo = v.round())),
         ],
         if (m.trainStatus.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(m.trainStatus, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: context.c.good))),
       ]),

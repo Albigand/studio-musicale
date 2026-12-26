@@ -50,7 +50,7 @@ abstract class Track {
 }
 
 /// Comandi verso il generatore continuo.
-typedef PulseVoice = ({void Function(PulseCommand) send, void Function() stop});
+typedef PulseVoice = ({double at, void Function(PulseCommand) send, void Function() stop});
 
 Float32List? _noise;
 Uint8List _render(Job j, Map<String, dynamic>? timbre) {
@@ -128,7 +128,7 @@ class SoLoudOut implements AudioOut {
     await _so.init(bufferSize: 512, channels: Channels.stereo);
     _so
       ..setAudioDeviceIdleTimeout(null)
-      ..setMaxActiveVoiceCount(64);
+      ..setMaxActiveVoiceCount(512); // contano anche i colpi in attesa: a schermo spento se ne programmano tre secondi
     _so.audioDeviceStartFailures.listen((_) => retry());
     // Tarato sul limitatore di Chromium: scarto entro 0,7 dB, accento e battito nello stesso rapporto del sito.
     final c = _so.filters.compressorFilter..activate();
@@ -194,8 +194,10 @@ class SoLoudOut implements AudioOut {
         onUiEvent: (e) => onBlock(e! as PulseBlock),
         chunkFrames: PulseState.block,
         targetBufferedFrames: PulseState.block * 5);
-    final h = _so.playScheduled(stream.source, _d(at), volume: 0.9);
+    at = max(at, rawTime + 0.05); // telefono lento: il disegno deve sapere quando si è partiti davvero
+    final h = _so.playScheduled(stream.source, _d(at), volume: 0.9 * masterLevel);
     return (
+      at: at,
       send: feeder.sendMessage,
       stop: () {
         stop(h as Object, 0.05);
@@ -479,7 +481,7 @@ class FakeOut implements AudioOut {
         onBlock(state.render(buf, buf.length));
       }
     });
-    return (send: state.apply, stop: t.cancel);
+    return (at: at, send: state.apply, stop: t.cancel);
   }
 }
 

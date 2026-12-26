@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
 
 import '../core/i18n.dart';
+import '../core/info.dart';
 import '../core/settings.dart';
+import '../main.dart' show clearAllData;
 import 'exercise_view.dart';
+import 'info_page.dart';
+import 'progress_page.dart';
+import 'rhythm_view.dart';
+import 'shell.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -22,7 +28,40 @@ class SettingsPage extends StatelessWidget {
                 const ReferencePitch(),
                 LabeledRow('Notazione musicale', child: Pills<String>(align: WrapAlignment.start, raw: true, items: const {'it': 'Do Re Mi', 'en': 'C D E'}, value: settings.notation, onPick: (v) => settings.update(() => settings.notation = v))),
                 SwitchRow('Tema Chiaro', value: settings.light, onChanged: (v) => settings.update(() => settings.light = v)),
+                const CalibrationPanel(null),
+                const SectionTitle('I tuoi dati'),
+                const SavePanel(),
+                const _ClearData(),
+                const SectionTitle('Informazioni'),
+                for (final (icon, title, page) in <(IconData, String, Widget Function())>[
+                  (Icons.help_outline, 'Guida', () => const InfoPage('Guida')),
+                  (Icons.mail_outline, 'Suggerimenti', FeedbackPage.new),
+                  (Icons.shield_outlined, 'Privacy', () => const InfoPage('Privacy')),
+                  (Icons.copyright, 'Copyright', () => const InfoPage('Copyright')),
+                ])
+                  SectionTile(icon: Icon(icon), title: title, onTap: () => openPage(context, page())),
+                SectionTile(icon: const Icon(Icons.description_outlined), title: 'Licenze', onTap: () => showLicensePage(context: context, applicationName: 'Studio Musicale', applicationVersion: appVersion, applicationLegalese: '© 2026 $author')),
+                Padding(padding: const EdgeInsets.only(top: 12), child: Text('Studio Musicale $appVersion', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: context.c.muted))),
               ])));
+}
+
+class _ClearData extends StatefulWidget {
+  const _ClearData();
+  @override
+  State<_ClearData> createState() => _ClearDataState();
+}
+
+class _ClearDataState extends State<_ClearData> {
+  bool _done = false;
+  @override
+  Widget build(BuildContext context) => Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: _done
+          ? T('Dati cancellati ✓', size: 13, weight: FontWeight.w700, color: context.c.good)
+          : ConfirmButton('Cancella i dati salvati', confirm: 'Punteggi, progressi e scelte spariranno per sempre. Sicuro?', onConfirm: () async {
+              await clearAllData();
+              if (mounted) setState(() => _done = true);
+            }));
 }
 
 /// La4 di riferimento: vale per strumenti, voce, bordoni e accordatore.

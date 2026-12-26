@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import '../audio/synth.dart';
 import '../core/i18n.dart';
 import '../core/music.dart' show Json;
+import '../core/settings.dart';
 import '../core/util.dart';
 import '../lessons/scene.dart';
 
@@ -19,12 +20,11 @@ class Lessons extends ChangeNotifier {
   Set<String> seen = {};
   bool captions = true;
   double speed = 1;
-  String? _lang;
 
   /// Lingua dei video: quella dell'app, finché non se ne sceglie un'altra.
-  String get language => _lang ?? lang.code;
+  String get language => settings.lessonLanguage.isEmpty ? lang.code : settings.lessonLanguage;
   set language(String v) {
-    _lang = v;
+    settings.update(() => settings.lessonLanguage = v == lang.code ? '' : v);
     notifyListeners();
   }
 
@@ -33,7 +33,7 @@ class Lessons extends ChangeNotifier {
     seen = {for (final MapEntry(:key, :value) in (j['seen'] is Map ? j['seen'] as Map : const {}).entries) if (value == 1 || value == true) '$key'};
     captions = j['cc'] != false;
     speed = speeds.contains(j['speed']) ? (j['speed'] as num).toDouble() : 1;
-    if (list.isNotEmpty) return;
+    if (list.isNotEmpty) return notifyListeners();
     final raw = await Future.wait([rootBundle.loadString('assets/data/lessons.json'), rootBundle.loadString('assets/data/lesson_times.json')]);
     final times = jsonDecode(raw[1]) as Json;
     list = [for (final l in jsonDecode(raw[0]) as List) if (times[l['id']] != null) Lesson(l, times[l['id']])];

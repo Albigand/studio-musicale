@@ -38,7 +38,7 @@ case "$cmd" in
               "TASTO servizi") adb_ shell "dumpsys activity services $PKG | grep -E 'isForeground|foregroundServiceType'; dumpsys notification --noredact | grep -A3 'pkg=$PKG' | head -8" >"$NIGHT/servizi.txt" ;;
             esac </dev/null >/dev/null; done) & SHOTS=$!
             trap 'kill $SHOTS 2>/dev/null || true' EXIT
-            for i in $(seq 1 120); do adb_ logcat -d -s flutter:V AndroidRuntime:E >"$OUT"
+            for i in $(seq 1 120); do emu_on || { tail -5 "$NIGHT/emu.log"; echo "ESITO: EMULATORE CADUTO"; exit 1; }; adb_ logcat -d -s flutter:V AndroidRuntime:E >"$OUT"
               grep -q 'All tests passed!' "$OUT" && { grep -E 'NOTTE' "$OUT" | cut -c1-220 || true; echo "ESITO: VERDE"; exit 0; }
               grep -qE 'Some tests failed|FATAL EXCEPTION' "$OUT" && { cut -c1-220 "$OUT" | tail -60; echo "ESITO: ROSSO"; exit 1; }; sleep 5; done
             tail -40 "$OUT"; echo "ESITO: NESSUNO (timeout)"; exit 1 ;;

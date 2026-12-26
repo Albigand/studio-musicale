@@ -168,7 +168,7 @@ class Tuner extends ChangeNotifier {
 
   static const _sounds = {'bass': 'bass', 'dbass': 'bass', 'ukulele': 'ukulele', 'violin': 'violin', 'viola': 'violin', 'cello': 'cello'};
   void playRef(int midi) {
-    final same = ref == midi;
+    final same = ref == midi && tone.on; // la corda pizzicata si può ripizzicare
     stopTone();
     if (same) return;
     ref = midi;
@@ -188,7 +188,10 @@ class Tuner extends ChangeNotifier {
   void stopTone() {
     _pluck?.cancel();
     tone.stop();
-    if (ref != null) synth.flush();
+    if (ref != null) {
+      synth.flush();
+      mic.mute(0.3 + synth.out.latency); // la coda della nota non è la corda di chi accorda
+    }
     _pluckEnd = 0;
     ref = null;
     notifyListeners();

@@ -11,17 +11,19 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var onStop: ((String?) -> Unit)? = null
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "studio_musicale/app")
-        MetronomeService.onStopRequested = { runOnUiThread { channel.invokeMethod("stop", null) } }
+        onStop = { reason -> runOnUiThread { channel.invokeMethod("stop", reason) } }
+        MetronomeService.onStopRequested = onStop
         channel.setMethodCallHandler { call, result ->
             when (call.method) {
                 "start" -> {
                     askNotifications()
                     val intent = Intent(this, MetronomeService::class.java)
                         .putExtra("title", call.argument<String>("title"))
-                        .putExtra("text", call.argument<String>("text"))
                         .putExtra("stop", call.argument<String>("stop"))
                     if (Build.VERSION.SDK_INT >= 26) startForegroundService(intent) else startService(intent)
                     result.success(null)
@@ -40,8 +42,11 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
-        MetronomeService.onStopRequested = null
-        stopService(Intent(this, MetronomeService::class.java))
+        // chi riapre subito l'app ha già la schermata nuova: il servizio adesso è suo
+        if (MetronomeService.onStopRequested === onStop) {
+            MetronomeService.onStopRequested = null
+            stopService(Intent(this, MetronomeService::class.java))
+        }
         super.cleanUpFlutterEngine(flutterEngine)
     }
 

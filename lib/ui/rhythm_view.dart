@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
@@ -71,7 +72,7 @@ class RhythmView extends StatelessWidget {
       ],
       if (e.sub == RhythmSub.tap) ..._tap(context, free),
       if (free && (e.sub == RhythmSub.quiz || e.sub == RhythmSub.dictation)) Padding(padding: const EdgeInsets.only(top: 12), child: _MeterPicker(e)),
-      if (free && e.sub != RhythmSub.explore) const CalibrationPanel(),
+      if (free && e.sub != RhythmSub.explore) CalibrationPanel(e.calibration),
     ]);
   }
 
@@ -131,7 +132,7 @@ class RhythmView extends StatelessWidget {
       _MeterPicker(e),
       _Library(e),
       _Share(e),
-      const CalibrationPanel(),
+      CalibrationPanel(e.calibration),
     ];
   }
 }
@@ -330,37 +331,21 @@ class _TapPadState extends State<TapPad> {
                   child: Text(tr(widget.label), textAlign: TextAlign.center, style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: _down ? ink : context.c.primary))))));
 }
 
-class _MeterPicker extends StatefulWidget {
+class _MeterPicker extends StatelessWidget {
   const _MeterPicker(this.e);
   final RhythmExercise e;
   @override
-  State<_MeterPicker> createState() => _MeterPickerState();
-}
-
-class _MeterPickerState extends State<_MeterPicker> {
-  bool _custom = false;
-  int _num = 15, _den = 8;
-  @override
   Widget build(BuildContext context) {
-    final e = widget.e, custom = _custom || (e.pick != 'mix' && !meters.contains(e.pick)), explore = e.sub == RhythmSub.explore;
-    void apply() => e.selectMeter('$_num/$_den');
+    final custom = e.pick != 'mix' && (e.customMeter || !meters.contains(e.pick)), explore = e.sub == RhythmSub.explore;
+    final (num, den) = custom ? parseSig(e.pick) : (15, 8);
     return Column(children: [
-      Select<String>('Tempo della battuta', items: {'mix': 'Tutti i tempi', for (final m in meters) m: m, 'custom': 'Altro…'}, value: custom ? 'custom' : e.pick, onPick: (v) {
-        setState(() => _custom = v == 'custom');
-        _custom ? apply() : e.selectMeter(v);
-      }),
+      Select<String>('Tempo della battuta', items: {'mix': 'Tutti i tempi', for (final m in meters) m: m, 'custom': 'Altro…'}, value: custom ? 'custom' : e.pick, onPick: (v) => v == 'custom' ? e.selectMeter('15/8', custom: true) : e.selectMeter(v)),
       if (custom) ...[
         const SizedBox(height: 10),
         Row(children: [
-          Expanded(child: Select<int>('Quanti battiti, da 2 a 16', raw: true, items: {for (var i = 2; i <= 16; i++) i: '$i'}, value: _num, onPick: (v) {
-            _num = v;
-            apply();
-          })),
+          Expanded(child: Select<int>('Quanti battiti, da 2 a 16', raw: true, items: {for (var i = 2; i <= 16; i++) i: '$i'}, value: num, onPick: (v) => e.selectMeter('$v/$den', custom: true))),
           const SizedBox(width: 10),
-          Expanded(child: Select<int>('Figura che vale un battito', raw: true, items: const {4: '4', 8: '8', 16: '16'}, value: _den, onPick: (v) {
-            _den = v;
-            apply();
-          })),
+          Expanded(child: Select<int>('Figura che vale un battito', raw: true, items: const {4: '4', 8: '8', 16: '16'}, value: den, onPick: (v) => e.selectMeter('$num/$v', custom: true))),
         ]),
       ],
       if (explore) ...[
@@ -402,7 +387,7 @@ class _Library extends StatelessWidget {
 }
 
 class _Delete extends StatefulWidget {
-  const _Delete(this.r, this.onConfirm);
+  _Delete(this.r, this.onConfirm) : super(key: ValueKey(r.id));
   final RhythmDef r;
   final VoidCallback onConfirm;
   @override
@@ -411,10 +396,23 @@ class _Delete extends StatefulWidget {
 
 class _DeleteState extends State<_Delete> {
   bool _ask = false;
+  Timer? _calm;
+  void _tap() {
+    if (_ask) return widget.onConfirm();
+    setState(() => _ask = true); // due tocchi, come per il Reset
+    _calm = Timer(const Duration(seconds: 3), () => setState(() => _ask = false));
+  }
+
+  @override
+  void dispose() {
+    _calm?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => Tap(
       label: _ask ? 'Elimino?' : 'Elimina ${widget.r.name}',
-      onTap: () => _ask ? widget.onConfirm() : setState(() => _ask = true), // due tocchi, come per il Reset
+      onTap: _tap,
       color: _ask ? const Color(0xFFDC2626) : null,
       child: _ask ? const T('Elimino?', size: 13, weight: FontWeight.w700, color: Colors.white) : Icon(Icons.delete_outline, size: 20, color: context.c.primary));
 }
@@ -464,14 +462,15 @@ class _ShareState extends State<_Share> {
 
 /// Taratura del ritardo fra suono e schermo: nei Ritmi e nelle Impostazioni.
 class CalibrationPanel extends StatefulWidget {
-  const CalibrationPanel({super.key});
+  const CalibrationPanel(this.shared, {super.key});
+  final Calibration? shared; // null = pannello a sé, nelle Impostazioni
   @override
   State<CalibrationPanel> createState() => _CalibrationPanelState();
 }
 
 class _CalibrationPanelState extends State<CalibrationPanel> {
-  final _c = Calibration();
-  late final _life = AppLifecycleListener(onPause: () => _c.running ? _c.cancel() : null);
+  late final _c = widget.shared ?? Calibration();
+  late final _life = AppLifecycleListener(onPause: _c.cancel);
   @override
   void initState() {
     super.initState();
@@ -481,7 +480,7 @@ class _CalibrationPanelState extends State<CalibrationPanel> {
   @override
   void dispose() {
     _life.dispose();
-    _c.dispose();
+    if (widget.shared == null) _c.dispose();
     super.dispose();
   }
 

@@ -14,6 +14,14 @@ late Json _i18n;
 Future<void> loadData() async {
   data = jsonDecode(await rootBundle.loadString('assets/data/data.json')) as Json;
   _i18n = jsonDecode(await rootBundle.loadString('assets/data/i18n.json')) as Json;
+  // frasi che il sito non ha: ogni voce porta le traduzioni nell'ordine en, fr, de, es, pt
+  (jsonDecode(await rootBundle.loadString('assets/data/i18n_app.json')) as Json).forEach((k, v) {
+    if (v is! List) return;
+    (_i18n['keys'] as List).add(k);
+    for (final (i, code) in const ['en', 'fr', 'de', 'es', 'pt'].indexed) {
+      (_i18n['tables'][code] as List).add(v[i]);
+    }
+  });
   setLanguage('it');
 }
 

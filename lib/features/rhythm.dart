@@ -46,6 +46,9 @@ class RhythmExercise extends Exercise {
     return true;
   });
   bool get playing => clock.running;
+
+  /// Ritmo e taratura non suonano mai insieme: i tocchi misurerebbero il ritmo sbagliato.
+  late final calibration = Calibration(before: stop);
   int get steps => meter.steps;
   static int hits(List<bool> bits) => bits.where((v) => v).length;
 
@@ -66,6 +69,7 @@ class RhythmExercise extends Exercise {
   @override
   void play() => playing ? stop() : start();
   void start() {
+    calibration.cancel();
     synth.flush();
     clock.start();
     if (sub == RhythmSub.tap) _beginRound();
@@ -85,15 +89,21 @@ class RhythmExercise extends Exercise {
     refresh();
   }
 
+  /// In «Esplora» la difficoltà non conta: il disegno resta.
+  @override
+  void reconfigure() => sub == RhythmSub.explore ? refresh() : next();
+
   @override
   void pause() {
     stop();
+    calibration.cancel();
     super.pause();
   }
 
   @override
   void dispose() {
     clock.stop();
+    calibration.dispose();
     super.dispose();
   }
 
@@ -148,6 +158,7 @@ class RhythmExercise extends Exercise {
   void next({bool autoPlay = true, bool byButton = false}) {
     cancelAdvance();
     clock.stop();
+    calibration.cancel();
     synth.flush();
     answered = attempted = playMine = tapDone = false;
     marks = null;
@@ -168,7 +179,7 @@ class RhythmExercise extends Exercise {
         load(byButton ? other(all) : all.where((r) => r.id == rhythm.id).firstOrNull ?? (pick == 'mix' ? rhythmById('son') : meterRhythms(pick).first));
         if (rhythm.bpm != null) bpm = rhythm.bpm!;
         nextLabel = 'Altro Ritmo';
-        say(Tone.neutral, 'La battuta è un cerchio e ogni colpo è un punto. Ascolta, segui la lancetta e clicca sui punti per creare le tue variazioni.');
+        say(Tone.neutral, 'La battuta è un cerchio e ogni colpo è un punto. Ascolta, segui la lancetta e tocca i punti per creare le tue variazioni.');
       case RhythmSub.quiz:
         final r = other(pool);
         load(r);
@@ -221,7 +232,7 @@ class RhythmExercise extends Exercise {
     answered = revealed = true;
     answer(('rhythm', t.rhythm.id, t.rhythm.name), ok, points: 15);
     choices = ok ? {r.id: Mark.correct} : {r.id: Mark.wrong, t.rhythm.id: Mark.hint};
-    say(ok ? Tone.success : Tone.error, ok ? 'Esatto! È <strong>${t.rhythm.name}</strong>. Ora guarda la sua forma mentre la ascolti.' : 'Era <strong>${t.rhythm.name}</strong>. Guarda la forma, poi clicca le altre risposte per confrontarle.');
+    say(ok ? Tone.success : Tone.error, ok ? 'Esatto! È <strong>${t.rhythm.name}</strong>. Ora guarda la sua forma mentre la ascolti.' : 'Era <strong>${t.rhythm.name}</strong>. Guarda la forma, poi tocca le altre risposte per confrontarle.');
     nextLabel = 'Prossimo Ritmo';
     refresh();
   }
@@ -291,10 +302,16 @@ class RhythmExercise extends Exercise {
 
   // ------------------------------------------------------------- tempo della battuta
 
-  void selectMeter(String sig) {
+  bool customMeter = false; // scelto «Altro…» nel menu dei tempi
+  void _setPick(String sig) {
     pick = sig;
     tapRhythm = null;
     _bag = [];
+  }
+
+  void selectMeter(String sig, {bool custom = false}) {
+    customMeter = custom;
+    _setPick(sig);
     if (sub != RhythmSub.explore) return next(autoPlay: false, byButton: true);
     _restarting(() {
       if (sig != 'mix' && rhythm.meter != sig) {
@@ -330,7 +347,10 @@ class RhythmExercise extends Exercise {
 
   String shareStatus = '';
   void showSaved(RhythmDef r) {
-    if (pick != 'mix' && pick != r.sig) pick = 'mix';
+    if (pick != 'mix' && pick != r.sig) {
+      customMeter = false;
+      _setPick('mix');
+    }
     choose(r);
   }
 
@@ -477,6 +497,8 @@ class RhythmExercise extends Exercise {
 
 /// Taratura: otto battiti da un secondo; la mediana degli scarti è il ritardo fra suono e tocco.
 class Calibration extends ChangeNotifier {
+  Calibration({this.before});
+  final void Function()? before;
   static const _step = 1.0, _clicks = 8;
   String status = '';
   final _errs = <double>[];
@@ -492,6 +514,7 @@ class Calibration extends ChangeNotifier {
   bool get running => _clock.running;
 
   void start() {
+    before?.call();
     synth.flush();
     _errs.clear();
     _clock.start(1);
@@ -500,6 +523,7 @@ class Calibration extends ChangeNotifier {
   }
 
   void cancel() {
+    if (!running) return;
     _clock.stop();
     synth.flush();
     status = 'Taratura annullata.';

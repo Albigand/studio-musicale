@@ -1,0 +1,969 @@
+{
+ "_nota": "Frasi presenti solo nell'app: en, fr, de, es, pt. Traduzioni AI da rileggere.",
+ "<strong>Allenamento del Giorno</strong>: cinque esercizi diversi ogni giorno, circa dieci minuti, scelti in base a ciò che sbagli.": [
+  "<strong>Daily Workout</strong>: five different exercises every day, about ten minutes, chosen from what you get wrong.",
+  "<strong>Entraînement du jour</strong> : cinq exercices différents chaque jour, environ dix minutes, choisis selon vos erreurs.",
+  "<strong>Tagestraining</strong>: jeden Tag fünf andere Übungen, etwa zehn Minuten, ausgewählt nach deinen Fehlern.",
+  "<strong>Entrenamiento del día</strong>: cinco ejercicios distintos cada día, unos diez minutos, elegidos según tus fallos.",
+  "<strong>Treino do dia</strong>: cinco exercícios diferentes por dia, cerca de dez minutos, escolhidos conforme seus erros."
+ ],
+ "cinque esercizi diversi ogni giorno, circa dieci minuti, scelti in base a ciò che sbagli.": [
+  "five different exercises every day, about ten minutes, chosen from what you get wrong.",
+  "cinq exercices différents chaque jour, environ dix minutes, choisis selon vos erreurs.",
+  "jeden Tag fünf andere Übungen, etwa zehn Minuten, ausgewählt nach deinen Fehlern.",
+  "cinco ejercicios distintos cada día, unos diez minutos, elegidos según tus fallos.",
+  "cinco exercícios diferentes por dia, cerca de dez minutos, escolhidos conforme seus erros."
+ ],
+ "<strong>Il Mio Strumento</strong>: scegli che cosa suoni e gli esercizi diventano su misura, anche quelli del giorno: corde a vuoto, note sul manico, intonazione, rivolti, note traspositrici.": [
+  "<strong>My Instrument</strong>: pick what you play and the exercises, daily ones included, are tailored to it: open strings, notes on the neck, tuning, inversions, transposition.",
+  "<strong>Mon instrument</strong> : choisissez votre instrument et les exercices, même ceux du jour, s'y adaptent : cordes à vide, notes du manche, justesse, renversements, transposition.",
+  "<strong>Mein Instrument</strong>: Wähl, was du spielst, und die Übungen passen dazu, auch die täglichen: Leersaiten, Töne auf dem Griffbrett, Intonation, Umkehrungen, Transposition.",
+  "<strong>Mi instrumento</strong>: elige qué tocas y los ejercicios, también los del día, se adaptan: cuerdas al aire, notas del mástil, afinación, inversiones, transposición.",
+  "<strong>Meu instrumento</strong>: escolha o que você toca e os exercícios, inclusive os do dia, ficam sob medida: cordas soltas, notas no braço, afinação, inversões, transposição."
+ ],
+ "scegli che cosa suoni e gli esercizi diventano su misura, anche quelli del giorno: corde a vuoto, note sul manico, intonazione, rivolti, note traspositrici.": [
+  "pick what you play and the exercises, daily ones included, are tailored to it: open strings, notes on the neck, tuning, inversions, transposition.",
+  "choisissez votre instrument et les exercices, même ceux du jour, s'y adaptent : cordes à vide, notes du manche, justesse, renversements, transposition.",
+  "Wähl, was du spielst, und die Übungen passen dazu, auch die täglichen: Leersaiten, Töne auf dem Griffbrett, Intonation, Umkehrungen, Transposition.",
+  "elige qué tocas y los ejercicios, también los del día, se adaptan: cuerdas al aire, notas del mástil, afinación, inversiones, transposición.",
+  "escolha o que você toca e os exercícios, inclusive os do dia, ficam sob medida: cordas soltas, notas no braço, afinação, inversões, transposição."
+ ],
+ "<strong>Lezioni</strong>: trenta video da meno di un minuto sulle idee più belle della musica, in sei lingue.": [
+  "<strong>Lessons</strong>: thirty videos under a minute on music's most beautiful ideas, in six languages.",
+  "<strong>Leçons</strong> : trente vidéos de moins d'une minute sur les plus belles idées de la musique, en six langues.",
+  "<strong>Lektionen</strong>: dreißig Videos unter einer Minute über die schönsten Ideen der Musik, in sechs Sprachen.",
+  "<strong>Lecciones</strong>: treinta vídeos de menos de un minuto sobre las ideas más bonitas de la música, en seis idiomas.",
+  "<strong>Lições</strong>: trinta vídeos de menos de um minuto sobre as ideias mais bonitas da música, em seis idiomas."
+ ],
+ "trenta video da meno di un minuto sulle idee più belle della musica, in sei lingue.": [
+  "thirty videos under a minute on music's most beautiful ideas, in six languages.",
+  "trente vidéos de moins d'une minute sur les plus belles idées de la musique, en six langues.",
+  "dreißig Videos unter einer Minute über die schönsten Ideen der Musik, in sechs Sprachen.",
+  "treinta vídeos de menos de un minuto sobre las ideas más bonitas de la música, en seis idiomas.",
+  "trinta vídeos de menos de um minuto sobre as ideias mais bonitas da música, em seis idiomas."
+ ],
+ "<strong>Progressi</strong>: quanto ti alleni, cosa ti riesce e cosa ripassare.": [
+  "<strong>Progress</strong>: how much you practise, what you do well and what to review.",
+  "<strong>Progrès</strong> : combien vous vous entraînez, ce qui va bien et ce qu'il faut revoir.",
+  "<strong>Fortschritt</strong>: wie viel du übst, was klappt und was du wiederholen solltest.",
+  "<strong>Progreso</strong>: cuánto entrenas, qué te sale bien y qué repasar.",
+  "<strong>Progresso</strong>: quanto você treina, o que vai bem e o que revisar."
+ ],
+ "quanto ti alleni, cosa ti riesce e cosa ripassare.": [
+  "how much you practise, what you do well and what to review.",
+  "combien vous vous entraînez, ce qui va bien et ce qu'il faut revoir.",
+  "wie viel du übst, was klappt und was du wiederholen solltest.",
+  "cuánto entrenas, qué te sale bien y qué repasar.",
+  "quanto você treina, o que vai bem e o que revisar."
+ ],
+ "<strong>Note Singole</strong>: ascolta una nota e trovala sullo strumento.": [
+  "<strong>Single Notes</strong>: listen to a note and find it on the instrument.",
+  "<strong>Notes seules</strong> : écoutez une note et trouvez-la sur l'instrument.",
+  "<strong>Einzeltöne</strong>: Hör einen Ton und finde ihn auf dem Instrument.",
+  "<strong>Notas sueltas</strong>: escucha una nota y encuéntrala en el instrumento.",
+  "<strong>Notas isoladas</strong>: ouça uma nota e encontre-a no instrumento."
+ ],
+ "ascolta una nota e trovala sullo strumento.": [
+  "listen to a note and find it on the instrument.",
+  "écoutez une note et trouvez-la sur l'instrument.",
+  "Hör einen Ton und finde ihn auf dem Instrument.",
+  "escucha una nota y encuéntrala en el instrumento.",
+  "ouça uma nota e encontre-a no instrumento."
+ ],
+ "<strong>Intervalli</strong>: trova la distanza richiesta oppure riconosci due note suonate insieme.": [
+  "<strong>Intervals</strong>: find the requested distance, or recognise two notes played together.",
+  "<strong>Intervalles</strong> : trouvez la distance demandée ou reconnaissez deux notes jouées ensemble.",
+  "<strong>Intervalle</strong>: Finde den gesuchten Abstand oder erkenne zwei zusammen gespielte Töne.",
+  "<strong>Intervalos</strong>: encuentra la distancia pedida o reconoce dos notas tocadas a la vez.",
+  "<strong>Intervalos</strong>: encontre a distância pedida ou reconheça duas notas tocadas juntas."
+ ],
+ "trova la distanza richiesta oppure riconosci due note suonate insieme.": [
+  "find the requested distance, or recognise two notes played together.",
+  "trouvez la distance demandée ou reconnaissez deux notes jouées ensemble.",
+  "Finde den gesuchten Abstand oder erkenne zwei zusammen gespielte Töne.",
+  "encuentra la distancia pedida o reconoce dos notas tocadas a la vez.",
+  "encontre a distância pedida ou reconheça duas notas tocadas juntas."
+ ],
+ "<strong>Accordi</strong>: distingui maggiore, minore, diminuito, settime…": [
+  "<strong>Chords</strong>: tell major, minor, diminished and sevenths apart…",
+  "<strong>Accords</strong> : distinguez majeur, mineur, diminué, septièmes…",
+  "<strong>Akkorde</strong>: Unterscheide Dur, Moll, vermindert, Septakkorde…",
+  "<strong>Acordes</strong>: distingue mayor, menor, disminuido, séptimas…",
+  "<strong>Acordes</strong>: diferencie maior, menor, diminuto, sétimas…"
+ ],
+ "distingui maggiore, minore, diminuito, settime…": [
+  "tell major, minor, diminished and sevenths apart…",
+  "distinguez majeur, mineur, diminué, septièmes…",
+  "Unterscheide Dur, Moll, vermindert, Septakkorde…",
+  "distingue mayor, menor, disminuido, séptimas…",
+  "diferencie maior, menor, diminuto, sétimas…"
+ ],
+ "<strong>Dettato Melodico</strong>: ascolta una melodia e ricostruiscila sullo strumento.": [
+  "<strong>Melodic Dictation</strong>: listen to a melody and rebuild it on the instrument.",
+  "<strong>Dictée mélodique</strong> : écoutez une mélodie et rejouez-la sur l'instrument.",
+  "<strong>Melodiediktat</strong>: Hör eine Melodie und spiel sie auf dem Instrument nach.",
+  "<strong>Dictado melódico</strong>: escucha una melodía y reconstrúyela en el instrumento.",
+  "<strong>Ditado melódico</strong>: ouça uma melodia e reconstrua-a no instrumento."
+ ],
+ "ascolta una melodia e ricostruiscila sullo strumento.": [
+  "listen to a melody and rebuild it on the instrument.",
+  "écoutez une mélodie et rejouez-la sur l'instrument.",
+  "Hör eine Melodie und spiel sie auf dem Instrument nach.",
+  "escucha una melodía y reconstrúyela en el instrumento.",
+  "ouça uma melodia e reconstrua-a no instrumento."
+ ],
+ "<strong>Giri di Accordi</strong>: riconosci i giri più usati nelle canzoni.": [
+  "<strong>Chord Progressions</strong>: recognise the progressions most used in songs.",
+  "<strong>Suites d'accords</strong> : reconnaissez les suites les plus utilisées dans les chansons.",
+  "<strong>Akkordfolgen</strong>: Erkenne die häufigsten Folgen aus Liedern.",
+  "<strong>Progresiones de acordes</strong>: reconoce las progresiones más usadas en las canciones.",
+  "<strong>Sequências de acordes</strong>: reconheça as sequências mais usadas nas músicas."
+ ],
+ "riconosci i giri più usati nelle canzoni.": [
+  "recognise the progressions most used in songs.",
+  "reconnaissez les suites les plus utilisées dans les chansons.",
+  "Erkenne die häufigsten Folgen aus Liedern.",
+  "reconoce las progresiones más usadas en las canciones.",
+  "reconheça as sequências mais usadas nas músicas."
+ ],
+ "<strong>Intonazione Voce</strong>: canta una nota, un intervallo su un bordone, scale e modi oppure una melodia, e guarda sul grafico quanto sei centrato.": [
+  "<strong>Vocal Pitch</strong>: sing a note, an interval over a drone, scales and modes or a melody, and see on the graph how close you are.",
+  "<strong>Justesse vocale</strong> : chantez une note, un intervalle sur un bourdon, des gammes et modes ou une mélodie, et voyez votre justesse sur le graphique.",
+  "<strong>Singen</strong>: Sing einen Ton, ein Intervall über einem Bordun, Tonleitern und Modi oder eine Melodie und sieh in der Grafik, wie genau du triffst.",
+  "<strong>Afinación vocal</strong>: canta una nota, un intervalo sobre un bordón, escalas y modos o una melodía, y mira en el gráfico lo cerca que estás.",
+  "<strong>Afinação vocal</strong>: cante uma nota, um intervalo sobre um bordão, escalas e modos ou uma melodia, e veja no gráfico o quanto você acerta."
+ ],
+ "canta una nota, un intervallo su un bordone, scale e modi oppure una melodia, e guarda sul grafico quanto sei centrato.": [
+  "sing a note, an interval over a drone, scales and modes or a melody, and see on the graph how close you are.",
+  "chantez une note, un intervalle sur un bourdon, des gammes et modes ou une mélodie, et voyez votre justesse sur le graphique.",
+  "Sing einen Ton, ein Intervall über einem Bordun, Tonleitern und Modi oder eine Melodie und sieh in der Grafik, wie genau du triffst.",
+  "canta una nota, un intervalo sobre un bordón, escalas y modos o una melodía, y mira en el gráfico lo cerca que estás.",
+  "cante uma nota, um intervalo sobre um bordão, escalas e modos ou uma melodia, e veja no gráfico o quanto você acerta."
+ ],
+ "<strong>Ritmi</strong>: guarda la forma dei ritmi, riconoscili a orecchio, ricostruiscili e suonali a tempo. Puoi scegliere il tempo della battuta, da 2/4 a 13/8 e oltre.": [
+  "<strong>Rhythms</strong>: see the shape of rhythms, recognise them by ear, rebuild them and play them in time. You can choose the time signature, from 2/4 to 13/8 and beyond.",
+  "<strong>Rythmes</strong> : voyez la forme des rythmes, reconnaissez-les, reconstituez-les et jouez-les en rythme. Vous pouvez choisir la mesure, de 2/4 à 13/8 et au-delà.",
+  "<strong>Rhythmen</strong>: Sieh die Form der Rhythmen, erkenne sie, bau sie nach und spiel sie im Takt. Die Taktart ist wählbar, von 2/4 bis 13/8 und mehr.",
+  "<strong>Ritmos</strong>: mira la forma de los ritmos, reconócelos de oído, reconstrúyelos y tócalos a tiempo. Puedes elegir el compás, de 2/4 a 13/8 y más.",
+  "<strong>Ritmos</strong>: veja a forma dos ritmos, reconheça-os de ouvido, reconstrua-os e toque-os no tempo. Você pode escolher o compasso, de 2/4 a 13/8 e além."
+ ],
+ "guarda la forma dei ritmi, riconoscili a orecchio, ricostruiscili e suonali a tempo. Puoi scegliere il tempo della battuta, da 2/4 a 13/8 e oltre.": [
+  "see the shape of rhythms, recognise them by ear, rebuild them and play them in time. You can choose the time signature, from 2/4 to 13/8 and beyond.",
+  "voyez la forme des rythmes, reconnaissez-les, reconstituez-les et jouez-les en rythme. Vous pouvez choisir la mesure, de 2/4 à 13/8 et au-delà.",
+  "Sieh die Form der Rhythmen, erkenne sie, bau sie nach und spiel sie im Takt. Die Taktart ist wählbar, von 2/4 bis 13/8 und mehr.",
+  "mira la forma de los ritmos, reconócelos de oído, reconstrúyelos y tócalos a tiempo. Puedes elegir el compás, de 2/4 a 13/8 y más.",
+  "veja a forma dos ritmos, reconheça-os de ouvido, reconstrua-os e toque-os no tempo. Você pode escolher o compasso, de 2/4 a 13/8 e além."
+ ],
+ "<strong>Dal Ritmo alla Nota</strong>: accelera un battito e scopri come nascono note, intervalli e accordi.": [
+  "<strong>From Rhythm to Pitch</strong>: speed up a beat and discover how notes, intervals and chords are born.",
+  "<strong>Du rythme à la note</strong> : accélérez un battement et découvrez comment naissent notes, intervalles et accords.",
+  "<strong>Vom Rhythmus zum Ton</strong>: Beschleunige einen Schlag und entdecke, wie Töne, Intervalle und Akkorde entstehen.",
+  "<strong>Del ritmo a la nota</strong>: acelera un pulso y descubre cómo nacen notas, intervalos y acordes.",
+  "<strong>Do ritmo à nota</strong>: acelere uma batida e descubra como nascem notas, intervalos e acordes."
+ ],
+ "accelera un battito e scopri come nascono note, intervalli e accordi.": [
+  "speed up a beat and discover how notes, intervals and chords are born.",
+  "accélérez un battement et découvrez comment naissent notes, intervalles et accords.",
+  "Beschleunige einen Schlag und entdecke, wie Töne, Intervalle und Akkorde entstehen.",
+  "acelera un pulso y descubre cómo nacen notas, intervalos y acordes.",
+  "acelere uma batida e descubra como nascem notas, intervalos e acordes."
+ ],
+ "<strong>Metronomo</strong>: imposta i BPM o battili tu. Può suonare poliritmie e i ritmi che disegni in «Ritmi», tacere ogni tanto per vedere se tieni il tempo, e cambiare velocità da solo.": [
+  "<strong>Metronome</strong>: set the BPM or tap it. It can play polyrhythms and the rhythms you draw in “Rhythms”, go silent now and then to see if you keep time, and change speed by itself.",
+  "<strong>Métronome</strong> : réglez les BPM ou tapez-les. Il peut jouer des polyrythmies et vos rythmes dessinés dans « Rythmes », se taire parfois pour voir si vous tenez le tempo et changer de vitesse tout seul.",
+  "<strong>Metronom</strong>: BPM einstellen oder klopfen. Es spielt Polyrhythmen und deine Rhythmen aus „Rhythmen“, schweigt ab und zu, um dein Timing zu prüfen, und ändert das Tempo von selbst.",
+  "<strong>Metrónomo</strong>: fija los BPM o márcalos tú. Puede tocar polirritmias y los ritmos que dibujas en «Ritmos», callar de vez en cuando para ver si mantienes el tempo y cambiar de velocidad solo.",
+  "<strong>Metrônomo</strong>: defina os BPM ou bata-os você. Ele pode tocar polirritmias e os ritmos que você desenha em “Ritmos”, calar-se às vezes para ver se você mantém o tempo e mudar de velocidade sozinho."
+ ],
+ "imposta i BPM o battili tu. Può suonare poliritmie e i ritmi che disegni in «Ritmi», tacere ogni tanto per vedere se tieni il tempo, e cambiare velocità da solo.": [
+  "set the BPM or tap it. It can play polyrhythms and the rhythms you draw in “Rhythms”, go silent now and then to see if you keep time, and change speed by itself.",
+  "réglez les BPM ou tapez-les. Il peut jouer des polyrythmies et vos rythmes dessinés dans « Rythmes », se taire parfois pour voir si vous tenez le tempo et changer de vitesse tout seul.",
+  "BPM einstellen oder klopfen. Es spielt Polyrhythmen und deine Rhythmen aus „Rhythmen“, schweigt ab und zu, um dein Timing zu prüfen, und ändert das Tempo von selbst.",
+  "fija los BPM o márcalos tú. Puede tocar polirritmias y los ritmos que dibujas en «Ritmos», callar de vez en cuando para ver si mantienes el tempo y cambiar de velocidad solo.",
+  "defina os BPM ou bata-os você. Ele pode tocar polirritmias e os ritmos que você desenha em “Ritmos”, calar-se às vezes para ver se você mantém o tempo e mudar de velocidade sozinho."
+ ],
+ "<strong>Accordatore</strong>: accorda col microfono o a orecchio. Scegli lo strumento, il numero di corde e l'accordatura.": [
+  "<strong>Tuner</strong>: tune with the microphone or by ear. Choose the instrument, the number of strings and the tuning.",
+  "<strong>Accordeur</strong> : accordez avec le micro ou à l'oreille. Choisissez l'instrument, le nombre de cordes et l'accordage.",
+  "<strong>Stimmgerät</strong>: Stimm mit dem Mikrofon oder nach Gehör. Wähl Instrument, Saitenzahl und Stimmung.",
+  "<strong>Afinador</strong>: afina con el micrófono o de oído. Elige el instrumento, el número de cuerdas y la afinación.",
+  "<strong>Afinador</strong>: afine com o microfone ou de ouvido. Escolha o instrumento, o número de cordas e a afinação."
+ ],
+ "accorda col microfono o a orecchio. Scegli lo strumento, il numero di corde e l'accordatura.": [
+  "tune with the microphone or by ear. Choose the instrument, the number of strings and the tuning.",
+  "accordez avec le micro ou à l'oreille. Choisissez l'instrument, le nombre de cordes et l'accordage.",
+  "Stimm mit dem Mikrofon oder nach Gehör. Wähl Instrument, Saitenzahl und Stimmung.",
+  "afina con el micrófono o de oído. Elige el instrumento, el número de cuerdas y la afinación.",
+  "afine com o microfone ou de ouvido. Escolha o instrumento, o número de cordas e a afinação."
+ ],
+ "Ascolta attentamente la nota e tocca l'elemento corrispondente.": [
+  "Listen carefully and tap the matching note.",
+  "Écoutez bien la note et touchez celle qui correspond.",
+  "Hör genau hin und tippe auf den passenden Ton.",
+  "Escucha con atención y toca la nota correspondiente.",
+  "Ouça com atenção e toque na nota correspondente."
+ ],
+ "Partendo da <strong>{}</strong> (evidenziata), tocca sullo strumento {}<strong>{} ({})</strong>!": [
+  "Starting from <strong>{1}</strong> (highlighted), find this interval: <strong>{3} ({4})</strong>!",
+  "À partir de <strong>{1}</strong> (en surbrillance), trouvez cet intervalle : <strong>{3} ({4})</strong> !",
+  "Finde ab <strong>{1}</strong> (markiert) dieses Intervall: <strong>{3} ({4})</strong>!",
+  "Desde <strong>{1}</strong> (resaltada), encuentra este intervalo: <strong>{3} ({4})</strong>",
+  "A partir de <strong>{1}</strong> (destacada), encontre este intervalo: <strong>{3} ({4})</strong>!"
+ ],
+ "Hai toccato <strong>{}</strong>, ma {}<strong>{}</strong> di <strong>{}</strong> è <strong>{}</strong> (evidenziata).": [
+  "You tapped <strong>{1}</strong>, but <strong>{3}</strong> above <strong>{4}</strong> is <strong>{5}</strong> (highlighted).",
+  "Vous avez touché <strong>{1}</strong>, mais <strong>{3}</strong> depuis <strong>{4}</strong>, c'est <strong>{5}</strong> (en surbrillance).",
+  "Du hast <strong>{1}</strong> angetippt, aber <strong>{3}</strong> über <strong>{4}</strong> ist <strong>{5}</strong> (markiert).",
+  "Has tocado <strong>{1}</strong>, pero <strong>{3}</strong> desde <strong>{4}</strong> es <strong>{5}</strong> (resaltada).",
+  "Você tocou em <strong>{1}</strong>, mas <strong>{3}</strong> a partir de <strong>{4}</strong> é <strong>{5}</strong> (destacada)."
+ ],
+ "Hai scelto <strong>{}</strong>, ma era <strong>{}</strong>. Tocca per confrontarli o vai avanti.": [
+  "You chose <strong>{}</strong>, but it was <strong>{}</strong>. Tap to compare them, or go on.",
+  "Vous avez choisi <strong>{}</strong>, mais c'était <strong>{}</strong>. Touchez pour comparer ou continuez.",
+  "Du hast <strong>{}</strong> gewählt, es war aber <strong>{}</strong>. Tippe zum Vergleichen oder mach weiter.",
+  "Has elegido <strong>{}</strong>, pero era <strong>{}</strong>. Toca para compararlos o sigue.",
+  "Você escolheu <strong>{}</strong>, mas era <strong>{}</strong>. Toque para comparar ou siga em frente."
+ ],
+ "Era <strong>{}</strong>: {}. {} Tocca le risposte per confrontarle.": [
+  "It was <strong>{}</strong>: {}. {} Tap the answers to compare them.",
+  "C'était <strong>{}</strong> : {}. {} Touchez les réponses pour comparer.",
+  "Es war <strong>{}</strong>: {}. {} Tippe zum Vergleichen auf die Antworten.",
+  "Era <strong>{}</strong>: {}. {} Toca las respuestas para compararlas.",
+  "Era <strong>{}</strong>: {}. {} Toque nas respostas para comparar."
+ ],
+ "La battuta è un cerchio e ogni colpo è un punto. Ascolta, segui la lancetta e tocca i punti per creare le tue variazioni.": [
+  "The bar is a circle and every hit is a dot. Listen, follow the hand and tap the dots to create your own variations.",
+  "La mesure est un cercle et chaque coup est un point. Écoutez, suivez l'aiguille et touchez les points pour créer vos variations.",
+  "Der Takt ist ein Kreis, jeder Schlag ein Punkt. Hör zu, folge dem Zeiger und tippe auf die Punkte, um eigene Varianten zu bauen.",
+  "El compás es un círculo y cada golpe es un punto. Escucha, sigue la aguja y toca los puntos para crear tus variaciones.",
+  "O compasso é um círculo e cada batida é um ponto. Ouça, siga o ponteiro e toque nos pontos para criar suas variações."
+ ],
+ "Era <strong>{}</strong>. Guarda la forma, poi tocca le altre risposte per confrontarle.": [
+  "It was <strong>{}</strong>. Look at the shape, then tap the other answers to compare.",
+  "C'était <strong>{}</strong>. Regardez la forme, puis touchez les autres réponses pour comparer.",
+  "Es war <strong>{}</strong>. Schau dir die Form an und tippe dann zum Vergleich auf die anderen Antworten.",
+  "Era <strong>{}</strong>. Mira la forma y luego toca las otras respuestas para comparar.",
+  "Era <strong>{}</strong>. Veja a forma e depois toque nas outras respostas para comparar."
+ ],
+ "Oggi": [
+  "Today",
+  "Aujourd'hui",
+  "Heute",
+  "Hoy",
+  "Hoje"
+ ],
+ "Allena": [
+  "Practise",
+  "S'exercer",
+  "Üben",
+  "Practicar",
+  "Praticar"
+ ],
+ "Su misura": [
+  "Made for you",
+  "Sur mesure",
+  "Für dich",
+  "A tu medida",
+  "Sob medida"
+ ],
+ "Avanti": [
+  "Next",
+  "Suivant",
+  "Weiter",
+  "Siguiente",
+  "Avançar"
+ ],
+ "Impostazioni": [
+  "Settings",
+  "Réglages",
+  "Einstellungen",
+  "Ajustes",
+  "Configurações"
+ ],
+ "Opzioni": [
+  "Options",
+  "Options",
+  "Optionen",
+  "Opciones",
+  "Opções"
+ ],
+ "Tonica": [
+  "Root note",
+  "Tonique",
+  "Grundton",
+  "Tónica",
+  "Tônica"
+ ],
+ "Ottava": [
+  "Octave",
+  "Octave",
+  "Oktave",
+  "Octava",
+  "Oitava"
+ ],
+ "I tuoi dati": [
+  "Your data",
+  "Vos données",
+  "Deine Daten",
+  "Tus datos",
+  "Seus dados"
+ ],
+ "Licenze": [
+  "Licences",
+  "Licences",
+  "Lizenzen",
+  "Licencias",
+  "Licenças"
+ ],
+ "Abbassa": [
+  "Lower",
+  "Baisser",
+  "Tiefer",
+  "Bajar",
+  "Baixar"
+ ],
+ "Alza": [
+  "Raise",
+  "Monter",
+  "Höher",
+  "Subir",
+  "Subir"
+ ],
+ "Chiudi": [
+  "Close",
+  "Fermer",
+  "Schließen",
+  "Cerrar",
+  "Fechar"
+ ],
+ "Continua": [
+  "Continue",
+  "Continuer",
+  "Weitermachen",
+  "Continuar",
+  "Continuar"
+ ],
+ "Interrompi": [
+  "Stop",
+  "Arrêter",
+  "Abbrechen",
+  "Interrumpir",
+  "Interromper"
+ ],
+ "Interrompere l'allenamento?": [
+  "Stop the workout?",
+  "Arrêter l'entraînement ?",
+  "Training abbrechen?",
+  "¿Interrumpir el entrenamiento?",
+  "Interromper o treino?"
+ ],
+ "Le risposte già date restano nei progressi, ma il giorno non conta come completato.": [
+  "Your answers so far stay in your progress, but the day won't count as completed.",
+  "Les réponses déjà données restent dans vos progrès, mais la journée ne compte pas comme terminée.",
+  "Deine bisherigen Antworten bleiben im Fortschritt, aber der Tag zählt nicht als geschafft.",
+  "Las respuestas ya dadas se quedan en el progreso, pero el día no cuenta como completado.",
+  "As respostas já dadas ficam no progresso, mas o dia não conta como concluído."
+ ],
+ "Risultato": [
+  "Result",
+  "Résultat",
+  "Ergebnis",
+  "Resultado",
+  "Resultado"
+ ],
+ "Fatto": [
+  "Done",
+  "Terminé",
+  "Fertig",
+  "Hecho",
+  "Pronto"
+ ],
+ "Salta blocco": [
+  "Skip this block",
+  "Passer ce bloc",
+  "Block überspringen",
+  "Saltar bloque",
+  "Pular bloco"
+ ],
+ "Avanzamento": [
+  "Progress so far",
+  "Avancement",
+  "Stand",
+  "Avance",
+  "Andamento"
+ ],
+ "Allenamento completato": [
+  "Workout completed",
+  "Entraînement terminé",
+  "Training geschafft",
+  "Entrenamiento completado",
+  "Treino concluído"
+ ],
+ "Programma su misura per: {}": [
+  "Programme tailored for: {}",
+  "Programme sur mesure pour : {}",
+  "Programm zugeschnitten auf: {}",
+  "Programa a medida para: {}",
+  "Programa sob medida para: {}"
+ ],
+ "Risposte, argomenti da ripassare e salvataggio.": [
+  "Answers, topics to review and backup.",
+  "Réponses, sujets à revoir et sauvegarde.",
+  "Antworten, Themen zum Wiederholen und Sicherung.",
+  "Respuestas, temas para repasar y copia de seguridad.",
+  "Respostas, temas para revisar e backup."
+ ],
+ "Serve a scegliere gli esercizi giusti per te e il programma del giorno.": [
+  "It helps pick the right exercises and daily workout for you.",
+  "Cela sert à choisir les exercices et le programme du jour qui vous conviennent.",
+  "So bekommst du die passenden Übungen und das passende Tagesprogramm.",
+  "Sirve para elegir los ejercicios adecuados para ti y el programa del día.",
+  "Serve para escolher os exercícios certos para você e o programa do dia."
+ ],
+ "Esercizi su misura": [
+  "Tailored exercises",
+  "Exercices sur mesure",
+  "Übungen für dich",
+  "Ejercicios a medida",
+  "Exercícios sob medida"
+ ],
+ "esercizi pensati per quello che suoni.": [
+  "exercises designed for what you play.",
+  "des exercices pensés pour votre instrument.",
+  "Übungen für das, was du spielst.",
+  "ejercicios pensados para lo que tocas.",
+  "exercícios pensados para o que você toca."
+ ],
+ "guarda la forma dei ritmi, riconoscili a orecchio, ricostruiscili e suonali a tempo.": [
+  "see the shape of rhythms, recognise them by ear, rebuild them and play them in time.",
+  "voyez la forme des rythmes, reconnaissez-les à l'oreille, reconstruisez-les et jouez-les en mesure.",
+  "sieh die Form der Rhythmen, erkenne sie nach Gehör, bau sie nach und spiel sie im Takt.",
+  "mira la forma de los ritmos, reconócelos de oído, reconstrúyelos y tócalos a tiempo.",
+  "veja a forma dos ritmos, reconheça-os de ouvido, reconstrua-os e toque-os no tempo."
+ ],
+ "accelera un battito finché diventa una nota, e due ritmi finché diventano un intervallo.": [
+  "speed up a beat until it becomes a note, and two rhythms until they become an interval.",
+  "accélérez un battement jusqu'à ce qu'il devienne une note, et deux rythmes jusqu'à ce qu'ils deviennent un intervalle.",
+  "beschleunige einen Schlag, bis er zum Ton wird, und zwei Rhythmen, bis sie ein Intervall werden.",
+  "acelera un pulso hasta que se convierta en nota, y dos ritmos hasta que sean un intervalo.",
+  "acelere uma batida até virar nota, e dois ritmos até virarem um intervalo."
+ ],
+ "canta note, intervalli, scale e melodie: il grafico ti mostra se sei intonato.": [
+  "sing notes, intervals, scales and melodies: the graph shows whether you're in tune.",
+  "chantez des notes, des intervalles, des gammes et des mélodies : le graphique montre si vous êtes juste.",
+  "sing Töne, Intervalle, Tonleitern und Melodien: Die Grafik zeigt, ob du sie triffst.",
+  "canta notas, intervalos, escalas y melodías: el gráfico te muestra si afinas.",
+  "cante notas, intervalos, escalas e melodias: o gráfico mostra se você está afinado."
+ ],
+ "imposta i BPM o battili tu. Suona poliritmie e i ritmi che disegni.": [
+  "set the BPM or tap it. It plays polyrhythms and the rhythms you draw.",
+  "réglez les BPM ou battez-les. Il joue des polyrythmies et les rythmes que vous dessinez.",
+  "stell die BPM ein oder klopf sie. Es spielt Polyrhythmen und deine gezeichneten Rhythmen.",
+  "ajusta los BPM o márcalos tú. Toca polirritmias y los ritmos que dibujas.",
+  "ajuste os BPM ou bata você mesmo. Toca polirritmias e os ritmos que você desenha."
+ ],
+ "col microfono, oppure a orecchio con le note di riferimento.": [
+  "with the microphone, or by ear with reference notes.",
+  "avec le micro, ou à l'oreille avec les notes de référence.",
+  "mit dem Mikrofon oder nach Gehör mit Referenztönen.",
+  "con el micrófono, o de oído con las notas de referencia.",
+  "com o microfone, ou de ouvido com as notas de referência."
+ ],
+ "<strong>Oggi</strong>: cinque esercizi diversi ogni giorno, circa dieci minuti, scelti in base a ciò che sbagli.": [
+  "<strong>Today</strong>: five different exercises every day, about ten minutes, chosen from what you get wrong.",
+  "<strong>Aujourd'hui</strong> : cinq exercices différents chaque jour, environ dix minutes, choisis selon vos erreurs.",
+  "<strong>Heute</strong>: jeden Tag fünf verschiedene Übungen, etwa zehn Minuten, ausgewählt nach deinen Fehlern.",
+  "<strong>Hoy</strong>: cinco ejercicios distintos cada día, unos diez minutos, elegidos según lo que fallas.",
+  "<strong>Hoje</strong>: cinco exercícios diferentes por dia, cerca de dez minutos, escolhidos pelo que você erra."
+ ],
+ "<strong>Metronomo</strong>: imposta i BPM o battili tu. Può suonare poliritmie e i ritmi che disegni in «Ritmi», tacere ogni tanto per vedere se tieni il tempo, e cambiare velocità da solo. Continua anche a schermo spento.": [
+  "<strong>Metronome</strong>: set the BPM or tap it. It can play polyrhythms and the rhythms you draw in “Rhythms”, go silent now and then to see if you keep time, and change speed by itself. It keeps going with the screen off.",
+  "<strong>Métronome</strong> : réglez les BPM ou battez-les. Il peut jouer des polyrythmies et les rythmes dessinés dans « Rythmes », se taire de temps en temps pour voir si vous tenez le tempo, et changer de vitesse tout seul. Il continue écran éteint.",
+  "<strong>Metronom</strong>: Stell die BPM ein oder klopf sie. Es spielt Polyrhythmen und deine Rhythmen aus „Rhythmen“, schweigt ab und zu, um dein Timing zu prüfen, und ändert das Tempo von selbst. Es läuft auch bei ausgeschaltetem Bildschirm weiter.",
+  "<strong>Metrónomo</strong>: ajusta los BPM o márcalos tú. Puede tocar polirritmias y los ritmos que dibujas en «Ritmos», callarse de vez en cuando para ver si mantienes el tempo y cambiar de velocidad solo. Sigue con la pantalla apagada.",
+  "<strong>Metrônomo</strong>: ajuste os BPM ou bata você mesmo. Pode tocar polirritmias e os ritmos que você desenha em “Ritmos”, calar de vez em quando para ver se você mantém o tempo e mudar de velocidade sozinho. Continua com a tela apagada."
+ ],
+ "La frequenza del La, nelle Impostazioni, vale per tutta l'app: strumenti, voce, bordoni e accordatore.": [
+  "The frequency of A, in Settings, applies to the whole app: instruments, voice, drones and tuner.",
+  "La fréquence du La, dans les Réglages, vaut pour toute l'application : instruments, voix, bourdons et accordeur.",
+  "Die Frequenz des Kammertons A in den Einstellungen gilt für die ganze App: Instrumente, Stimme, Bordune und Stimmgerät.",
+  "La frecuencia del La, en Ajustes, vale para toda la app: instrumentos, voz, bordones y afinador.",
+  "A frequência do Lá, nas Configurações, vale para todo o app: instrumentos, voz, bordões e afinador."
+ ],
+ "Se la lancetta sembra in anticipo sul suono, di solito dipende da cuffie Bluetooth o casse senza fili. Nelle Impostazioni apri «Suono e lancetta non vanno insieme?» e fai la taratura.": [
+  "If the hand seems ahead of the sound, it's usually because of Bluetooth headphones or wireless speakers. In Settings, open the panel about sound and hand not matching and calibrate.",
+  "Si l'aiguille semble en avance sur le son, c'est souvent à cause d'un casque Bluetooth ou d'enceintes sans fil. Dans les Réglages, ouvrez le panneau sur le décalage entre son et aiguille et faites le calibrage.",
+  "Wenn der Zeiger dem Klang voraus scheint, liegt es meist an Bluetooth-Kopfhörern oder kabellosen Boxen. Öffne in den Einstellungen den Bereich zu Klang und Zeiger und kalibriere.",
+  "Si la aguja parece ir por delante del sonido, suele deberse a auriculares Bluetooth o altavoces inalámbricos. En Ajustes, abre el panel sobre sonido y aguja y haz la calibración.",
+  "Se o ponteiro parece adiantado em relação ao som, geralmente é por causa de fones Bluetooth ou caixas sem fio. Nas Configurações, abra o painel sobre som e ponteiro e faça a calibração."
+ ],
+ "Alza il volume dei contenuti multimediali, non quello della suoneria, e controlla che il telefono non sia collegato a cuffie o casse Bluetooth.": [
+  "Turn up the media volume, not the ringer, and check that your phone isn't connected to Bluetooth headphones or speakers.",
+  "Montez le volume des contenus multimédias, pas celui de la sonnerie, et vérifiez que le téléphone n'est pas connecté à un casque ou à des enceintes Bluetooth.",
+  "Dreh die Medienlautstärke auf, nicht den Klingelton, und prüf, ob das Handy mit Bluetooth-Kopfhörern oder -Boxen verbunden ist.",
+  "Sube el volumen multimedia, no el del timbre, y comprueba que el teléfono no esté conectado a auriculares o altavoces Bluetooth.",
+  "Aumente o volume de mídia, não o do toque, e verifique se o celular não está conectado a fones ou caixas Bluetooth."
+ ],
+ "Titolare del trattamento: <strong>{}</strong>. Contatto: <strong>{}</strong>.": [
+  "Data controller: <strong>{}</strong>. Contact: <strong>{}</strong>.",
+  "Responsable du traitement : <strong>{}</strong>. Contact : <strong>{}</strong>.",
+  "Verantwortlich: <strong>{}</strong>. Kontakt: <strong>{}</strong>.",
+  "Responsable del tratamiento: <strong>{}</strong>. Contacto: <strong>{}</strong>.",
+  "Responsável pelo tratamento: <strong>{}</strong>. Contato: <strong>{}</strong>."
+ ],
+ "L'app non contiene pubblicità, statistiche d'uso o strumenti che seguono chi la usa.": [
+  "The app contains no ads, usage statistics or tracking tools.",
+  "L'application ne contient ni publicité, ni statistiques d'utilisation, ni outils de suivi.",
+  "Die App enthält keine Werbung, keine Nutzungsstatistik und keine Tracking-Werkzeuge.",
+  "La app no contiene publicidad, estadísticas de uso ni herramientas de seguimiento.",
+  "O app não contém publicidade, estatísticas de uso nem ferramentas de rastreamento."
+ ],
+ "L'app funziona senza Internet e non invia nulla.": [
+  "The app works without the Internet and sends nothing.",
+  "L'application fonctionne sans Internet et n'envoie rien.",
+  "Die App funktioniert ohne Internet und sendet nichts.",
+  "La app funciona sin Internet y no envía nada.",
+  "O app funciona sem Internet e não envia nada."
+ ],
+ "Cosa resta sul tuo telefono": [
+  "What stays on your phone",
+  "Ce qui reste sur votre téléphone",
+  "Was auf deinem Handy bleibt",
+  "Qué queda en tu teléfono",
+  "O que fica no seu celular"
+ ],
+ "Punteggi, progressi, lezioni viste, strumento e lingua scelti, ritmi superati e salvati, La di riferimento, taratura del ritardo e tema chiaro o scuro sono salvati nella memoria dell'app, solo per farteli ritrovare. Non vengono trasmessi a nessuno e non entrano nelle copie di sicurezza automatiche. Se disinstalli l'app si cancellano: per tenerli, copia prima il salvataggio.": [
+  "Scores, progress, watched lessons, chosen instrument and language, passed and saved rhythms, reference A, delay calibration and light or dark theme are saved in the app's storage, only so you find them again. They are never sent to anyone and aren't included in automatic backups. Uninstalling the app deletes them: to keep them, copy the backup first.",
+  "Scores, progrès, leçons vues, instrument et langue choisis, rythmes réussis et enregistrés, La de référence, calibrage du retard et thème clair ou sombre sont gardés dans la mémoire de l'application, uniquement pour vous les restituer. Ils ne sont transmis à personne et ne sont pas inclus dans les sauvegardes automatiques. Si vous désinstallez l'application, ils sont effacés : pour les garder, copiez d'abord la sauvegarde.",
+  "Punkte, Fortschritt, gesehene Lektionen, gewähltes Instrument und Sprache, geschaffte und gespeicherte Rhythmen, Kammerton, Verzögerungskalibrierung und helles oder dunkles Design werden im Speicher der App abgelegt, nur damit du sie wiederfindest. Sie werden an niemanden übertragen und sind nicht in automatischen Backups enthalten. Beim Deinstallieren werden sie gelöscht: Kopier vorher die Sicherung, wenn du sie behalten willst.",
+  "Puntuaciones, progreso, lecciones vistas, instrumento e idioma elegidos, ritmos superados y guardados, La de referencia, calibración del retraso y tema claro u oscuro se guardan en la memoria de la app, solo para que los encuentres. No se transmiten a nadie ni entran en las copias automáticas. Si desinstalas la app se borran: para conservarlos, copia antes la copia de seguridad.",
+  "Pontuações, progresso, lições vistas, instrumento e idioma escolhidos, ritmos concluídos e salvos, Lá de referência, calibração do atraso e tema claro ou escuro ficam na memória do app, só para você reencontrá-los. Não são transmitidos a ninguém nem entram nos backups automáticos. Se você desinstalar o app, eles são apagados: para guardá-los, copie antes o backup."
+ ],
+ "Si attiva solo in «Intonazione Voce», «Accordatore» e negli esercizi di canto del giorno, dopo il tuo consenso. L'audio è analizzato in tempo reale sul telefono per calcolare l'altezza della nota: non viene registrato né inviato.": [
+  "It turns on only in “Vocal Pitch”, “Tuner” and the daily singing exercises, after you agree. The audio is analysed live on your phone to work out the pitch: it's never recorded or sent.",
+  "Il ne s'active que dans « Justesse vocale », « Accordeur » et les exercices de chant du jour, avec votre accord. Le son est analysé en direct sur le téléphone pour calculer la hauteur : il n'est ni enregistré ni envoyé.",
+  "Es wird nur bei „Singen“, „Stimmgerät“ und den täglichen Gesangsübungen aktiv, nach deiner Zustimmung. Der Ton wird live auf dem Handy analysiert, um die Tonhöhe zu bestimmen: Er wird weder aufgezeichnet noch gesendet.",
+  "Se activa solo en «Afinación vocal», «Afinador» y los ejercicios de canto del día, con tu consentimiento. El audio se analiza en directo en el teléfono para calcular la altura de la nota: no se graba ni se envía.",
+  "Só é ativado em “Afinação vocal”, “Afinador” e nos exercícios de canto do dia, com seu consentimento. O áudio é analisado ao vivo no celular para calcular a altura da nota: não é gravado nem enviado."
+ ],
+ "Notifiche": [
+  "Notifications",
+  "Notifications",
+  "Benachrichtigungen",
+  "Notificaciones",
+  "Notificações"
+ ],
+ "Servono solo a mostrare il pulsante «Ferma» quando il metronomo suona a schermo spento. Se non le permetti, il metronomo funziona lo stesso.": [
+  "They only show the “Stop” button while the metronome plays with the screen off. If you don't allow them, the metronome still works.",
+  "Elles servent seulement à afficher le bouton « Arrêter » quand le métronome joue écran éteint. Si vous les refusez, le métronome fonctionne quand même.",
+  "Sie zeigen nur die Taste „Stopp“, wenn das Metronom bei ausgeschaltetem Bildschirm läuft. Ohne Erlaubnis funktioniert das Metronom trotzdem.",
+  "Solo sirven para mostrar el botón «Parar» cuando el metrónomo suena con la pantalla apagada. Si no las permites, el metrónomo funciona igual.",
+  "Servem só para mostrar o botão “Parar” quando o metrônomo toca com a tela apagada. Se você não permitir, o metrônomo funciona do mesmo jeito."
+ ],
+ "Se invii un suggerimento ricevo il tuo indirizzo email e il testo del messaggio. Li uso solo per risponderti e migliorare l'app, e li conservo per il tempo necessario. La base giuridica è la tua richiesta di contatto.": [
+  "If you send feedback I receive your email address and the message. I use them only to reply and improve the app, and keep them as long as needed. The legal basis is your request for contact.",
+  "Si vous envoyez une suggestion, je reçois votre adresse e-mail et le texte du message. Je les utilise seulement pour répondre et améliorer l'application, et je les garde le temps nécessaire. La base légale est votre demande de contact.",
+  "Wenn du Feedback schickst, erhalte ich deine E-Mail-Adresse und den Text. Ich nutze sie nur zum Antworten und Verbessern der App und bewahre sie so lange wie nötig auf. Rechtsgrundlage ist deine Kontaktanfrage.",
+  "Si envías una sugerencia recibo tu dirección de correo y el texto del mensaje. Los uso solo para responderte y mejorar la app, y los conservo el tiempo necesario. La base jurídica es tu solicitud de contacto.",
+  "Se você enviar uma sugestão, recebo seu e-mail e o texto da mensagem. Uso-os só para responder e melhorar o app, e os guardo pelo tempo necessário. A base legal é o seu pedido de contato."
+ ],
+ "Puoi chiedere accesso, correzione o cancellazione dei tuoi dati, e opporti al loro uso, scrivendo al contatto indicato sopra. Puoi anche rivolgerti al Garante per la protezione dei dati personali (garanteprivacy.it).": [
+  "You can ask to access, correct or delete your data, and object to its use, by writing to the contact above. You can also turn to the Italian data protection authority (garanteprivacy.it).",
+  "Vous pouvez demander l'accès, la rectification ou l'effacement de vos données, et vous opposer à leur usage, en écrivant au contact ci-dessus. Vous pouvez aussi vous adresser à l'autorité italienne de protection des données (garanteprivacy.it).",
+  "Du kannst Auskunft, Berichtigung oder Löschung deiner Daten verlangen und ihrer Nutzung widersprechen: Schreib an den oben genannten Kontakt. Du kannst dich auch an die italienische Datenschutzbehörde wenden (garanteprivacy.it).",
+  "Puedes pedir acceso, corrección o eliminación de tus datos, y oponerte a su uso, escribiendo al contacto indicado arriba. También puedes dirigirte a la autoridad italiana de protección de datos (garanteprivacy.it).",
+  "Você pode pedir acesso, correção ou exclusão dos seus dados, e se opor ao uso deles, escrevendo para o contato acima. Também pode recorrer à autoridade italiana de proteção de dados (garanteprivacy.it)."
+ ],
+ "© 2026 <strong>{}</strong>. Testi, grafica e codice originale di questa app: tutti i diritti riservati, salvo i componenti di terzi elencati qui sotto. Puoi usarla liberamente per studiare e insegnare.": [
+  "© 2026 <strong>{}</strong>. Texts, graphics and original code of this app: all rights reserved, except for the third-party components listed below. You're free to use it to study and teach.",
+  "© 2026 <strong>{}</strong>. Textes, graphismes et code original de cette application : tous droits réservés, sauf les composants tiers listés ci-dessous. Vous pouvez l'utiliser librement pour étudier et enseigner.",
+  "© 2026 <strong>{}</strong>. Texte, Grafik und eigener Code dieser App: alle Rechte vorbehalten, außer den unten genannten Komponenten Dritter. Zum Lernen und Unterrichten darfst du sie frei nutzen.",
+  "© 2026 <strong>{}</strong>. Textos, gráficos y código original de esta app: todos los derechos reservados, salvo los componentes de terceros indicados abajo. Puedes usarla libremente para estudiar y enseñar.",
+  "© 2026 <strong>{}</strong>. Textos, gráficos e código original deste app: todos os direitos reservados, exceto os componentes de terceiros listados abaixo. Você pode usá-lo livremente para estudar e ensinar."
+ ],
+ "Negli esercizi tutti i suoni sono sintetizzati dal telefono: non ci sono registrazioni, campioni o brani protetti. Il breve esempio in «Canzone» è stato scritto per questa app. I ritmi tradizionali (clave, tresillo, bembé, bulería…) appartengono al patrimonio culturale comune.": [
+  "In the exercises all sounds are synthesised by your phone: no recordings, samples or protected pieces. The short example in “Song” was written for this app. Traditional rhythms (clave, tresillo, bembé, bulería…) belong to our shared cultural heritage.",
+  "Dans les exercices, tous les sons sont synthétisés par le téléphone : ni enregistrements, ni échantillons, ni œuvres protégées. Le court exemple de « Chanson » a été écrit pour cette application. Les rythmes traditionnels (clave, tresillo, bembé, bulería…) font partie du patrimoine culturel commun.",
+  "In den Übungen werden alle Klänge vom Handy erzeugt: keine Aufnahmen, Samples oder geschützten Stücke. Das kurze Beispiel in „Lied“ wurde für diese App geschrieben. Traditionelle Rhythmen (Clave, Tresillo, Bembé, Bulería…) gehören zum gemeinsamen Kulturerbe.",
+  "En los ejercicios todos los sonidos los sintetiza el teléfono: no hay grabaciones, muestras ni obras protegidas. El breve ejemplo de «Canción» se escribió para esta app. Los ritmos tradicionales (clave, tresillo, bembé, bulería…) pertenecen al patrimonio cultural común.",
+  "Nos exercícios todos os sons são sintetizados pelo celular: não há gravações, samples ou obras protegidas. O breve exemplo em “Música” foi escrito para este app. Os ritmos tradicionais (clave, tresillo, bembé, bulería…) pertencem ao patrimônio cultural comum."
+ ],
+ "<strong>Inter</strong>, carattere tipografico: © The Inter Project Authors, SIL Open Font License 1.1.": [
+  "<strong>Inter</strong>, typeface: © The Inter Project Authors, SIL Open Font License 1.1.",
+  "<strong>Inter</strong>, police de caractères : © The Inter Project Authors, SIL Open Font License 1.1.",
+  "<strong>Inter</strong>, Schriftart: © The Inter Project Authors, SIL Open Font License 1.1.",
+  "<strong>Inter</strong>, tipografía: © The Inter Project Authors, SIL Open Font License 1.1.",
+  "<strong>Inter</strong>, fonte tipográfica: © The Inter Project Authors, SIL Open Font License 1.1."
+ ],
+ "<strong>Icone</strong>: basate su Feather Icons (© Cole Bemis), licenza MIT, e Material Icons (© Google), licenza Apache 2.0.": [
+  "<strong>Icons</strong>: based on Feather Icons (© Cole Bemis), MIT licence, and Material Icons (© Google), Apache 2.0 licence.",
+  "<strong>Icônes</strong> : d'après Feather Icons (© Cole Bemis), licence MIT, et Material Icons (© Google), licence Apache 2.0.",
+  "<strong>Symbole</strong>: nach Feather Icons (© Cole Bemis), MIT-Lizenz, und Material Icons (© Google), Apache-2.0-Lizenz.",
+  "<strong>Iconos</strong>: basados en Feather Icons (© Cole Bemis), licencia MIT, y Material Icons (© Google), licencia Apache 2.0.",
+  "<strong>Ícones</strong>: baseados em Feather Icons (© Cole Bemis), licença MIT, e Material Icons (© Google), licença Apache 2.0."
+ ],
+ "I testi completi, con le librerie del programma, sono in «Licenze».": [
+  "The full texts, including the program's libraries, are in “Licences”.",
+  "Les textes complets, avec les bibliothèques du programme, sont dans « Licences ».",
+  "Die vollständigen Texte samt Programmbibliotheken stehen unter „Lizenzen“.",
+  "Los textos completos, con las bibliotecas del programa, están en «Licencias».",
+  "Os textos completos, com as bibliotecas do programa, estão em “Licenças”."
+ ],
+ "L'idea di mostrare i ritmi come poligoni e di accelerare un battito fino a farne una nota è ispirata a due video divulgativi delle pagine Facebook <strong>Rhythmicgeometry</strong> e <strong>The Lab</strong>. Questa app non è affiliata a loro e non contiene loro immagini, audio o codice: testi, disegni e suoni sono stati realizzati da zero.": [
+  "The idea of showing rhythms as polygons and speeding up a beat until it becomes a note was inspired by two educational videos from the Facebook pages <strong>Rhythmicgeometry</strong> and <strong>The Lab</strong>. This app isn't affiliated with them and contains none of their images, audio or code: texts, drawings and sounds were made from scratch.",
+  "L'idée de montrer les rythmes comme des polygones et d'accélérer un battement jusqu'à en faire une note s'inspire de deux vidéos de vulgarisation des pages Facebook <strong>Rhythmicgeometry</strong> et <strong>The Lab</strong>. Cette application ne leur est pas affiliée et ne contient ni images, ni sons, ni code provenant d'elles : textes, dessins et sons ont été créés de zéro.",
+  "Die Idee, Rhythmen als Vielecke zu zeigen und einen Schlag bis zum Ton zu beschleunigen, geht auf zwei Lehrvideos der Facebook-Seiten <strong>Rhythmicgeometry</strong> und <strong>The Lab</strong> zurück. Diese App ist nicht mit ihnen verbunden und enthält keine Bilder, Töne oder Codes von ihnen: Texte, Zeichnungen und Klänge sind neu entstanden.",
+  "La idea de mostrar los ritmos como polígonos y de acelerar un pulso hasta convertirlo en nota está inspirada en dos vídeos divulgativos de las páginas de Facebook <strong>Rhythmicgeometry</strong> y <strong>The Lab</strong>. Esta app no está afiliada a ellas ni contiene imágenes, audio o código suyos: textos, dibujos y sonidos se han hecho desde cero.",
+  "A ideia de mostrar os ritmos como polígonos e de acelerar uma batida até virar nota foi inspirada em dois vídeos educativos das páginas do Facebook <strong>Rhythmicgeometry</strong> e <strong>The Lab</strong>. Este app não é afiliado a elas e não contém imagens, áudio ou código delas: textos, desenhos e sons foram feitos do zero."
+ ],
+ "Come è stata realizzata": [
+  "How it was made",
+  "Comment elle a été réalisée",
+  "Wie sie entstanden ist",
+  "Cómo se ha hecho",
+  "Como foi feito"
+ ],
+ "App ideata da {} e sviluppata con l'aiuto di strumenti di intelligenza artificiale.": [
+  "App conceived by {} and developed with the help of artificial intelligence tools.",
+  "Application conçue par {} et développée avec l'aide d'outils d'intelligence artificielle.",
+  "App erdacht von {} und mit Hilfe von KI-Werkzeugen entwickelt.",
+  "App ideada por {} y desarrollada con ayuda de herramientas de inteligencia artificial.",
+  "App idealizado por {} e desenvolvido com a ajuda de ferramentas de inteligência artificial."
+ ],
+ "Se ritieni che un contenuto violi un tuo diritto, scrivi a <strong>{}</strong>: verrà verificato e, se necessario, rimosso.": [
+  "If you believe any content infringes your rights, write to <strong>{}</strong>: it will be checked and, if necessary, removed.",
+  "Si vous estimez qu'un contenu porte atteinte à vos droits, écrivez à <strong>{}</strong> : il sera vérifié et, si nécessaire, retiré.",
+  "Wenn du meinst, dass ein Inhalt deine Rechte verletzt, schreib an <strong>{}</strong>: Er wird geprüft und nötigenfalls entfernt.",
+  "Si crees que un contenido vulnera un derecho tuyo, escribe a <strong>{}</strong>: se revisará y, si es necesario, se retirará.",
+  "Se você acha que algum conteúdo viola um direito seu, escreva para <strong>{}</strong>: ele será verificado e, se necessário, removido."
+ ],
+ "Suggerimento": [
+  "Feedback",
+  "Suggestion",
+  "Feedback",
+  "Sugerencia",
+  "Sugestão"
+ ],
+ "Scrivi prima il messaggio.": [
+  "Write your message first.",
+  "Écrivez d'abord le message.",
+  "Schreib zuerst die Nachricht.",
+  "Escribe primero el mensaje.",
+  "Escreva a mensagem primeiro."
+ ],
+ "Prepara l'email": [
+  "Prepare the email",
+  "Préparer l'e-mail",
+  "E-Mail vorbereiten",
+  "Preparar el correo",
+  "Preparar o e-mail"
+ ],
+ "Nessun programma di posta trovato: usa «Copia testo» e scrivi a mano.": [
+  "No email app found: use “Copy text” and write by hand.",
+  "Aucune application de messagerie trouvée : utilisez « Copier le texte » et écrivez vous-même.",
+  "Keine E-Mail-App gefunden: Nimm „Text kopieren“ und schreib selbst.",
+  "No se ha encontrado ninguna app de correo: usa «Copiar texto» y escribe a mano.",
+  "Nenhum app de e-mail encontrado: use “Copiar texto” e escreva à mão."
+ ],
+ "Punteggi, progressi e scelte spariranno per sempre. Sicuro?": [
+  "Scores, progress and choices will be gone for good. Are you sure?",
+  "Scores, progrès et choix disparaîtront pour toujours. Vous confirmez ?",
+  "Punkte, Fortschritt und Auswahl sind dann für immer weg. Sicher?",
+  "Puntuaciones, progreso y elecciones desaparecerán para siempre. ¿Seguro?",
+  "Pontuações, progresso e escolhas vão sumir para sempre. Tem certeza?"
+ ],
+ "I progressi restano solo su questo telefono. Per non perderli, o per portarli su un altro dispositivo, copia il salvataggio e incollalo di là: vale anche per il sito.": [
+  "Your progress stays only on this phone. To avoid losing it, or to move it to another device, copy the backup and paste it there: it works on the website too.",
+  "Vos progrès restent uniquement sur ce téléphone. Pour ne pas les perdre ou les transférer sur un autre appareil, copiez la sauvegarde et collez-la là-bas : cela marche aussi avec le site.",
+  "Dein Fortschritt bleibt nur auf diesem Handy. Um ihn zu sichern oder auf ein anderes Gerät zu übertragen, kopier die Sicherung und füg sie dort ein: Das geht auch mit der Website.",
+  "El progreso se queda solo en este teléfono. Para no perderlo, o llevarlo a otro dispositivo, copia la copia de seguridad y pégala allí: también vale para el sitio web.",
+  "O progresso fica só neste celular. Para não perdê-lo, ou levá-lo a outro aparelho, copie o backup e cole lá: também vale para o site."
+ ],
+ "I dati di questo telefono verranno sostituiti. Sicuro?": [
+  "The data on this phone will be replaced. Are you sure?",
+  "Les données de ce téléphone seront remplacées. Vous confirmez ?",
+  "Die Daten auf diesem Handy werden ersetzt. Sicher?",
+  "Los datos de este teléfono se sustituirán. ¿Seguro?",
+  "Os dados deste celular serão substituídos. Tem certeza?"
+ ],
+ "Testo": [
+  "Text",
+  "Texte",
+  "Text",
+  "Texto",
+  "Texto"
+ ],
+ "L'audio di questa lezione non si apre. Intanto puoi seguire i sottotitoli.": [
+  "This lesson's audio won't open. Meanwhile you can follow the subtitles.",
+  "Le son de cette leçon ne s'ouvre pas. En attendant, suivez les sous-titres.",
+  "Der Ton dieser Lektion lässt sich nicht öffnen. Inzwischen helfen die Untertitel.",
+  "El audio de esta lección no se abre. Mientras, puedes seguir los subtítulos.",
+  "O áudio desta lição não abre. Enquanto isso, siga as legendas."
+ ],
+ "L'audio del telefono non risponde.": [
+  "Your phone's audio isn't responding.",
+  "Le son du téléphone ne répond pas.",
+  "Die Audioausgabe des Handys reagiert nicht.",
+  "El audio del teléfono no responde.",
+  "O áudio do celular não responde."
+ ],
+ "L'app non riesce ad avviarsi.": [
+  "The app can't start.",
+  "L'application n'arrive pas à démarrer.",
+  "Die App kann nicht starten.",
+  "La app no consigue iniciarse.",
+  "O app não consegue iniciar."
+ ],
+ "Serve il permesso di usare il microfono: puoi darlo dalle impostazioni del telefono.": [
+  "The app needs permission to use the microphone: you can grant it in your phone's settings.",
+  "Il faut autoriser le micro : vous pouvez le faire dans les réglages du téléphone.",
+  "Die App braucht die Mikrofon-Erlaubnis: Du kannst sie in den Handy-Einstellungen geben.",
+  "Hace falta permiso para usar el micrófono: puedes darlo en los ajustes del teléfono.",
+  "É preciso permissão para usar o microfone: você pode dá-la nas configurações do celular."
+ ],
+ "Il microfono non si apre: forse lo sta usando un'altra app.": [
+  "The microphone won't open: another app may be using it.",
+  "Le micro ne s'ouvre pas : une autre application l'utilise peut-être.",
+  "Das Mikrofon lässt sich nicht öffnen: Vielleicht nutzt es eine andere App.",
+  "El micrófono no se abre: quizá lo esté usando otra app.",
+  "O microfone não abre: talvez outro app esteja usando."
+ ],
+ "Apri le impostazioni del telefono": [
+  "Open phone settings",
+  "Ouvrir les réglages du téléphone",
+  "Handy-Einstellungen öffnen",
+  "Abrir los ajustes del teléfono",
+  "Abrir as configurações do celular"
+ ],
+ "Premi il pulsante e suona, oppure tocca una nota qui sotto e accorda a orecchio.": [
+  "Press the button and play, or tap a note below and tune by ear.",
+  "Appuyez sur le bouton et jouez, ou touchez une note ci-dessous et accordez à l'oreille.",
+  "Drück den Knopf und spiel, oder tippe unten auf einen Ton und stimm nach Gehör.",
+  "Pulsa el botón y toca, o toca una nota aquí abajo y afina de oído.",
+  "Aperte o botão e toque, ou toque numa nota abaixo e afine de ouvido."
+ ],
+ "L'app ricava i BPM dai tuoi tocchi.": [
+  "The app works out the BPM from your taps.",
+  "L'application calcule les BPM à partir de vos frappes.",
+  "Die App errechnet die BPM aus deinem Klopfen.",
+  "La app calcula los BPM a partir de tus toques.",
+  "O app calcula os BPM pelos seus toques."
+ ],
+ "Fermato: una chiamata o un'altra app sta usando l'audio.": [
+  "Stopped: a call or another app is using the audio.",
+  "Arrêté : un appel ou une autre application utilise le son.",
+  "Angehalten: Ein Anruf oder eine andere App nutzt den Ton.",
+  "Parado: una llamada u otra app está usando el audio.",
+  "Parado: uma chamada ou outro app está usando o áudio."
+ ],
+ "Il metronomo continua anche a schermo spento: per fermarlo c'è il pulsante nella notifica.": [
+  "The metronome keeps going with the screen off: use the button in the notification to stop it.",
+  "Le métronome continue écran éteint : pour l'arrêter, utilisez le bouton de la notification.",
+  "Das Metronom läuft auch bei ausgeschaltetem Bildschirm weiter: Stoppen kannst du es über die Benachrichtigung.",
+  "El metrónomo sigue con la pantalla apagada: para pararlo usa el botón de la notificación.",
+  "O metrônomo continua com a tela apagada: para parar, use o botão da notificação."
+ ],
+ "Ogni {#} battute {}{#} BPM, fino a {#}": [
+  "Every {} bars {}{} BPM, up to {}",
+  "Toutes les {} mesures {}{} BPM, jusqu'à {}",
+  "Alle {} Takte {}{} BPM, bis {}",
+  "Cada {} compases {}{} BPM, hasta {}",
+  "A cada {} compassos {}{} BPM, até {}"
+ ],
+ "I pallini interni mostrano dove hai battuto: verdi a tempo, rossi fuori.": [
+  "The inner dots show where you tapped: green in time, red off.",
+  "Les points intérieurs montrent vos frappes : verts en rythme, rouges à côté.",
+  "Die inneren Punkte zeigen deine Schläge: grün im Takt, rot daneben.",
+  "Los puntos interiores muestran dónde has tocado: verdes a tiempo, rojos fuera.",
+  "Os pontos internos mostram onde você bateu: verdes no tempo, vermelhos fora."
+ ],
+ "<strong>{}</strong>: ascolta {}, poi suonalo per {} giri toccando lo schermo ({}).": [
+  "<strong>{}</strong>: listen for {}, then play it for {} rounds by tapping the screen ({}).",
+  "<strong>{}</strong> : écoutez {}, puis jouez-le pendant {} tours en touchant l'écran ({}).",
+  "<strong>{}</strong>: Hör {} zu und spiel ihn dann {} Runden durch Tippen auf den Bildschirm ({}).",
+  "<strong>{}</strong>: escucha {} y luego tócalo durante {} vueltas tocando la pantalla ({}).",
+  "<strong>{}</strong>: ouça {}, depois toque por {} voltas tocando a tela ({})."
+ ],
+ "Non hai suonato: premi <strong>Inizia la Prova</strong> e batti toccando il cerchio o il pulsante.": [
+  "You didn't play: press <strong>Start the Test</strong> and tap the circle or the button.",
+  "Vous n'avez pas joué : appuyez sur <strong>Commencer l'essai</strong> et tapez sur le cercle ou le bouton.",
+  "Du hast nicht gespielt: Drück <strong>Test starten</strong> und tippe auf den Kreis oder die Taste.",
+  "No has tocado: pulsa <strong>Empezar la prueba</strong> y marca tocando el círculo o el botón.",
+  "Você não tocou: aperte <strong>Começar o teste</strong> e bata no círculo ou no botão."
+ ],
+ "Batti insieme a ogni suono, con il pulsante…": [
+  "Tap along with each sound, using the button…",
+  "Tapez avec chaque son, sur le bouton…",
+  "Klopf bei jedem Klang mit, auf der Taste…",
+  "Marca junto a cada sonido, con el botón…",
+  "Bata junto com cada som, no botão…"
+ ],
+ "Batti qui": [
+  "Tap here",
+  "Tapez ici",
+  "Hier klopfen",
+  "Marca aquí",
+  "Bata aqui"
+ ],
+ "Cuffie Bluetooth e casse senza fili aggiungono un ritardo che l'app non conosce. Batti insieme a otto suoni e lo misuro io, oppure regolalo a mano.": [
+  "Bluetooth headphones and wireless speakers add a delay the app doesn't know about. Tap along with eight sounds and I'll measure it, or set it by hand.",
+  "Casques Bluetooth et enceintes sans fil ajoutent un retard que l'application ignore. Tapez avec huit sons et je le mesure, ou réglez-le à la main.",
+  "Bluetooth-Kopfhörer und kabellose Boxen bringen eine Verzögerung, die die App nicht kennt. Klopf zu acht Klängen mit, dann messe ich sie, oder stell sie von Hand ein.",
+  "Los auriculares Bluetooth y los altavoces inalámbricos añaden un retraso que la app no conoce. Marca junto a ocho sonidos y lo mido yo, o ajústalo a mano.",
+  "Fones Bluetooth e caixas sem fio acrescentam um atraso que o app não conhece. Bata junto com oito sons e eu o meço, ou ajuste à mão."
+ ],
+ "risposta corretta": [
+  "correct answer",
+  "bonne réponse",
+  "richtige Antwort",
+  "respuesta correcta",
+  "resposta correta"
+ ],
+ "Corda {#}, tasto {#}": [
+  "String {}, fret {}",
+  "Corde {}, case {}",
+  "Saite {}, Bund {}",
+  "Cuerda {}, traste {}",
+  "Corda {}, casa {}"
+ ],
+ "giusta": [
+  "correct",
+  "juste",
+  "richtig",
+  "correcta",
+  "certa"
+ ],
+ "sbagliata": [
+  "wrong",
+  "fausse",
+  "falsch",
+  "incorrecta",
+  "errada"
+ ],
+ "evidenziata": [
+  "highlighted",
+  "en surbrillance",
+  "markiert",
+  "resaltada",
+  "destacada"
+ ],
+ "Sei ben centrato sul tempo": [
+  "You're right on the beat",
+  "Vous êtes bien calé sur le tempo",
+  "Du liegst genau auf dem Schlag",
+  "Vas bien centrado en el tempo",
+  "Você está bem no tempo"
+ ],
+ "In media anticipi di {} ms": [
+  "On average you're {} ms early",
+  "En moyenne, vous avancez de {} ms",
+  "Im Schnitt bist du {} ms zu früh",
+  "De media te adelantas {} ms",
+  "Em média, você se adianta {} ms"
+ ],
+ "In media ritardi di {} ms": [
+  "On average you're {} ms late",
+  "En moyenne, vous retardez de {} ms",
+  "Im Schnitt bist du {} ms zu spät",
+  "De media te atrasas {} ms",
+  "Em média, você se atrasa {} ms"
+ ],
+ "Prova ad abbassare i BPM.": [
+  "Try lowering the BPM.",
+  "Essayez de baisser les BPM.",
+  "Versuch es mit weniger BPM.",
+  "Prueba a bajar los BPM.",
+  "Tente baixar os BPM."
+ ],
+ "Premi «Inizia la Prova»": [
+  "Press “Start the Test”",
+  "Appuyez sur « Commencer l'essai »",
+  "Drück „Versuch starten“",
+  "Pulsa «Empezar la prueba»",
+  "Aperte “Começar a prova”"
+ ],
+ "{}: {} · {} Hz": [
+  "{}: {} · {} Hz",
+  "{} : {} · {} Hz",
+  "{}: {} · {} Hz",
+  "{}: {} · {} Hz",
+  "{}: {} · {} Hz"
+ ],
+ "saltato": [
+  "skipped",
+  "passé",
+  "übersprungen",
+  "saltado",
+  "pulado"
+ ],
+ "{#} risposte": [
+  "{} answers",
+  "{} réponses",
+  "{} Antworten",
+  "{} respuestas",
+  "{} respostas"
+ ],
+ "{#} risposta": [
+  "{} answer",
+  "{} réponse",
+  "{} Antwort",
+  "{} respuesta",
+  "{} resposta"
+ ],
+ "{#} Ottava Giusta": [
+  "{} Perfect Octave",
+  "{} Octave juste",
+  "{} Reine Oktave",
+  "{} Octava justa",
+  "{} Oitava justa"
+ ],
+ "{#} Quarta Giusta": [
+  "{} Perfect Fourth",
+  "{} Quarte juste",
+  "{} Reine Quarte",
+  "{} Cuarta justa",
+  "{} Quarta justa"
+ ],
+ "{#} Quinta Giusta": [
+  "{} Perfect Fifth",
+  "{} Quinte juste",
+  "{} Reine Quinte",
+  "{} Quinta justa",
+  "{} Quinta justa"
+ ],
+ "{#} Seconda Maggiore": [
+  "{} Major Second",
+  "{} Seconde majeure",
+  "{} Große Sekunde",
+  "{} Segunda mayor",
+  "{} Segunda maior"
+ ],
+ "{#} Sesta Maggiore": [
+  "{} Major Sixth",
+  "{} Sixte majeure",
+  "{} Große Sexte",
+  "{} Sexta mayor",
+  "{} Sexta maior"
+ ],
+ "{#} Sesta Minore": [
+  "{} Minor Sixth",
+  "{} Sixte mineure",
+  "{} Kleine Sexte",
+  "{} Sexta menor",
+  "{} Sexta menor"
+ ],
+ "{#} Terza Maggiore": [
+  "{} Major Third",
+  "{} Tierce majeure",
+  "{} Große Terz",
+  "{} Tercera mayor",
+  "{} Terça maior"
+ ],
+ "{#} Terza Minore": [
+  "{} Minor Third",
+  "{} Tierce mineure",
+  "{} Kleine Terz",
+  "{} Tercera menor",
+  "{} Terça menor"
+ ]
+}

@@ -68,6 +68,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
+    - assets/licenses/
     - audio/de/
     - audio/en/
     - audio/es/

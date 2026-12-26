@@ -57,6 +57,8 @@ void main() {
     }
     expect(e.done, false);
     expect(e.detail, contains('Troppo alto'));
+    e.next();
+    expect(e.detail, 'In attesa della voce...', reason: 'la lettura di prima non vale per la nota nuova');
     await close(t);
     expect(FakeMic.open, 0, reason: 'uscendo il microfono si chiude');
   });

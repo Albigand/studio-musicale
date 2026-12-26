@@ -100,6 +100,7 @@ class VoiceExercise extends PitchExercise {
     if (skipped && sub == VoiceSub.interval && interval != null) progress.log(('singint', interval!.id, interval!.name), false);
     if (skipped && sub == VoiceSub.phrase && seq.isNotEmpty) progress.log(_phraseTopic, false);
     done = hinted = false;
+    _forgetVoice(); // «Centrata!» vale per la nota di prima
     root = setup.reference;
     switch (sub) {
       case VoiceSub.single:
@@ -335,10 +336,14 @@ class VoiceExercise extends PitchExercise {
     unawaited(mic.stop());
     history.clear();
     hold = 0;
+    _forgetVoice();
+    refresh();
+  }
+
+  void _forgetVoice() {
     detected = '—';
     detail = 'In attesa della voce...';
     centered = false;
-    refresh();
   }
 
   void _frame(double hz, double dt) {

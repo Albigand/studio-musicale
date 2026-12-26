@@ -20,6 +20,18 @@ void main() {
     return t.state<LessonPageState>(find.byType(LessonPage)).player;
   }
 
+  testWidgets('I comandi del video restano sopra la barra a tre tasti', (t) async {
+    await openApp(t);
+    t.view.padding = FakeViewPadding(top: 37 * t.view.devicePixelRatio, bottom: 48 * t.view.devicePixelRatio);
+    t.view.viewPadding = t.view.padding;
+    addTearDown(t.view.reset);
+    final p = await openFirst(t);
+    final screen = t.view.physicalSize.height / t.view.devicePixelRatio;
+    expect(t.getRect(find.byIcon(Icons.fullscreen)).bottom, lessThan(screen - 48));
+    p.pause();
+    await close(t);
+  });
+
   testWidgets('La lezione segue l\'audio: pausa, salti, velocità, lingua, fine', (t) async {
     final out = await openApp(t);
     final p = await openFirst(t);

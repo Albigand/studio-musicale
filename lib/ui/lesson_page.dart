@@ -83,7 +83,7 @@ class LessonPageState extends State<LessonPage> {
                             child: ConstrainedBox(
                                 constraints: const BoxConstraints(maxWidth: 720),
                                 child: ListView(padding: EdgeInsets.fromLTRB(16, 0, 16, 32 + MediaQuery.paddingOf(context).bottom), children: [
-                                  Center(child: ConstrainedBox(constraints: BoxConstraints(maxHeight: (box.maxHeight - 116).clamp(240, 900)), child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LessonVideo(player)))),
+                                  Center(child: ConstrainedBox(constraints: BoxConstraints(maxHeight: (box.maxHeight - 116 - MediaQuery.paddingOf(context).bottom).clamp(240, 900)), child: ClipRRect(borderRadius: BorderRadius.circular(20), child: LessonVideo(player)))),
                                   LessonControls(player, onFull: () => _full(context)),
                                   if (player.silent)
                                     Padding(padding: const EdgeInsets.only(bottom: 8), child: T('L\'audio di questa lezione non si apre. Intanto puoi seguire i sottotitoli.', size: 13, color: context.c.accent)),

@@ -21,6 +21,8 @@ import 'ui/theme.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   registerLicenses();
+  // come Android 15 fa comunque: stessa disposizione su ogni versione, anche dopo lo schermo intero
+  unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
   runApp(const Boot());
 }
 
@@ -134,7 +136,10 @@ class _StudioAppState extends State<StudioApp> {
       locale: Locale(lang.code),
       supportedLocales: [for (final l in I18n.languages.keys) Locale(l)],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
-      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(value: settings.light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light, child: AudioBanner(child: child!)),
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: (settings.light ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light)
+              .copyWith(systemNavigationBarColor: Colors.transparent, systemNavigationBarIconBrightness: settings.light ? Brightness.dark : Brightness.light),
+          child: AudioBanner(child: child!)),
       home: const Shell());
 }
 

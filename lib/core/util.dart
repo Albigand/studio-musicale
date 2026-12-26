@@ -66,3 +66,5 @@ String addDays(String key, int n) {
   final p = key.split('-').map(int.parse).toList();
   return dayKey(DateTime(p[0], p[1], p[2] + n));
 }
+
+String capital(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);

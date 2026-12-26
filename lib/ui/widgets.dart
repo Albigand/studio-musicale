@@ -157,11 +157,13 @@ class Pills<V> extends StatelessWidget {
 }
 
 class PrimaryButton extends StatelessWidget {
-  const PrimaryButton(this.text, {super.key, required this.onTap, this.icon = Icons.volume_up_rounded, this.busy = false});
+  const PrimaryButton(this.text, {super.key, required this.onTap, this.icon = Icons.volume_up_rounded, this.busy});
   final String text;
   final VoidCallback? onTap;
   final IconData icon;
-  final bool busy;
+
+  /// Barrette «sta suonando»; null = pulsante che non suona.
+  final bool? busy;
   @override
   Widget build(BuildContext context) => Tap(
       onTap: onTap,
@@ -174,8 +176,7 @@ class PrimaryButton extends StatelessWidget {
         Icon(icon, color: ink, size: 24),
         const SizedBox(width: 10),
         Flexible(child: Text(tr(text), textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: ink))),
-        const SizedBox(width: 10),
-        ExcludeSemantics(child: Waves(on: busy)),
+        if (busy != null) ...[const SizedBox(width: 10), ExcludeSemantics(child: Waves(on: busy!))],
       ]));
 }
 

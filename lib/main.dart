@@ -8,6 +8,7 @@ import 'core/music.dart';
 import 'core/rhythm.dart';
 import 'core/settings.dart';
 import 'core/util.dart';
+import 'features/lesson.dart';
 import 'ui/shell.dart';
 import 'ui/theme.dart';
 
@@ -25,6 +26,7 @@ Future<void> startUp([AudioOut? out, double Function()? clock]) async {
   stats.load();
   progress.load();
   RhythmStore.load();
+  await lessons.load();
   await synth.init();
 }
 

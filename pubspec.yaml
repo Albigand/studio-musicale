@@ -68,6 +68,12 @@ flutter:
   uses-material-design: true
   assets:
     - assets/data/
+    - audio/de/
+    - audio/en/
+    - audio/es/
+    - audio/fr/
+    - audio/it/
+    - audio/pt/
   fonts:
     - family: Inter
       fonts:

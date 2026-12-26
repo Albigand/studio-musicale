@@ -14,6 +14,7 @@ import 'package:studio_musicale/audio/synth.dart';
 import 'package:studio_musicale/core/music.dart';
 import 'package:studio_musicale/core/settings.dart';
 import 'package:studio_musicale/features/exercise.dart';
+import 'package:studio_musicale/features/lesson.dart';
 import 'package:studio_musicale/features/metro.dart';
 import 'package:studio_musicale/features/pitch.dart';
 import 'package:studio_musicale/features/pulse.dart';
@@ -21,7 +22,10 @@ import 'package:studio_musicale/features/rhythm.dart';
 import 'package:studio_musicale/features/voice.dart';
 import 'package:studio_musicale/main.dart';
 import 'package:studio_musicale/ui/exercise_view.dart';
+import 'package:studio_musicale/ui/lesson_page.dart';
+import 'package:studio_musicale/ui/lessons_tab.dart';
 import 'package:studio_musicale/ui/shell.dart';
+import 'package:studio_musicale/ui/today_tab.dart';
 import 'package:studio_musicale/ui/tuner_page.dart';
 
 /// Cattura l'uscita del mixer (dopo il compressore), canale sinistro.
@@ -305,5 +309,84 @@ void main() {
     final after = await capture(const Duration(milliseconds: 100), () => frames(t, 1500));
     expect(peakOf(after.sublist(8820)), lessThan(0.01), reason: 'fermato = silenzio');
     await closeSection(t);
+  }, timeout: const Timeout(Duration(minutes: 5)));
+
+  testWidgets('F6. programma del giorno', (t) async {
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(const StudioApp());
+    await frames(t, 1000);
+    debugPrint('FOTO oggi');
+    await frames(t, 700);
+    await t.tap(find.byIcon(Icons.play_arrow).first);
+    await frames(t, 1200);
+    final s = t.state<DailyPageState>(find.byType(DailyPage)).session;
+    for (final (i, b) in s.blocks.indexed) {
+      final e = s.exercise!;
+      final heard = await capture(const Duration(milliseconds: 100), () async {
+        e.play();
+        await frames(t, 1500);
+      });
+      note('F6 blocco ${b.id}: picco ${peakOf(heard).toStringAsFixed(2)}');
+      if (i == 0) debugPrint('FOTO blocco');
+      // «Che nota è qui?» e le note da cantare restano mute apposta
+      if (e is! MineExercise && e is! VoiceExercise) expect(peakOf(heard), greaterThan(0.05), reason: b.id);
+      s.next();
+      await frames(t, 600);
+    }
+    expect(s.result, isNotNull);
+    debugPrint('FOTO risultato');
+    await frames(t, 700);
+  }, timeout: const Timeout(Duration(minutes: 3)));
+
+  testWidgets('F8. lezioni: audio, velocità, disegni', (t) async {
+    await t.pumpWidget(const SizedBox());
+    await t.pumpWidget(const StudioApp());
+    shellTab.value = 2;
+    await frames(t, 2500);
+    debugPrint('FOTO lezioni');
+    await frames(t, 800);
+    await t.tap(find.byType(LessonCover).at(1));
+    final build = <int>[];
+    void timings(List<FrameTiming> l) => build.addAll(l.map((f) => f.buildDuration.inMicroseconds));
+    binding.addTimingsCallback(timings);
+    await frames(t, 1500);
+    final p = t.state<LessonPageState>(find.byType(LessonPage)).player;
+    expect(p.silent, false);
+    final heard = await capture(const Duration(milliseconds: 100), () => frames(t, 4000));
+    note('F8 lezione: picco ${peakOf(heard).toStringAsFixed(2)}, posizione ${p.time.value.toStringAsFixed(2)} s');
+    expect(peakOf(heard), greaterThan(0.1));
+    debugPrint('FOTO lezione');
+    // la posizione avanza come l'orologio, alle tre velocità
+    for (final speed in [1.25, 1.5, 0.75, 1.0]) {
+      p.cycleSpeed();
+      expect(lessons.speed, speed);
+      await frames(t, 700);
+      final a = p.time.value, w = Stopwatch()..start();
+      await frames(t, 2500);
+      final real = (p.time.value - a) / (w.elapsedMicroseconds / 1e6);
+      note('F8 velocità $speed: misurata ${real.toStringAsFixed(3)}');
+      expect(real, closeTo(speed, 0.06));
+    }
+    p.seek(p.duration - 9); // «7 → 10»: la freccia deve vedersi
+    await frames(t, 2500);
+    debugPrint('FOTO freccia');
+    await frames(t, 700);
+    p.seek(p.duration - 1);
+    await frames(t, 2500);
+    expect(p.playing, false);
+    binding.removeTimingsCallback(timings);
+    build.sort();
+    note('F8 tempo di disegno per fotogramma: mediana ${build[build.length ~/ 2] ~/ 1000} ms, 95% ${build[build.length * 95 ~/ 100] ~/ 1000} ms su ${build.length}');
+    await closeSection(t);
+    // tutte le lezioni in tutte le lingue si aprono
+    var opened = 0;
+    for (final l in lessons.list) {
+      for (final code in ['it', if (opened % 6 == 0) ...['en', 'fr', 'de', 'es', 'pt']]) {
+        final track = await synth.out.track('audio/$code/${l.id}.mp3');
+        track.dispose();
+        opened++;
+      }
+    }
+    note('F8 registrazioni aperte: $opened');
   }, timeout: const Timeout(Duration(minutes: 5)));
 }

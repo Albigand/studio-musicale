@@ -35,6 +35,18 @@ abstract class AudioOut {
 
   /// Suono continuo calcolato al volo (poliritmie). [onBlock] riceve ogni blocco generato; restituisce comandi e arresto.
   Future<PulseVoice> pulse(PulseState state, double at, void Function(PulseBlock) onBlock);
+
+  /// Registrazione lunga, letta dai file dell'app (le lezioni).
+  Future<Track> track(String asset);
+}
+
+/// Registrazione che si può fermare, spostare e rallentare senza cambiare altezza.
+abstract class Track {
+  double get position;
+  bool get ended;
+  void play(double from, double speed);
+  void pause();
+  void dispose();
 }
 
 /// Comandi verso il generatore continuo.
@@ -164,6 +176,9 @@ class SoLoudOut implements AudioOut {
       ..fadeVolume(h, 0, _d(fade))
       ..scheduleStop(h, _d(fade));
   }
+
+  @override
+  Future<Track> track(String asset) async => _SoLoudTrack(_so, await _so.loadAsset(asset));
 
   @override
   void foreground(bool on) => _so.setAudioDeviceIdleTimeout(on ? null : const Duration(milliseconds: 500));
@@ -376,8 +391,57 @@ class HeldTone {
 late Synth synth;
 
 /// Uscita finta: tempo fermo finché il test non lo sposta, ogni suono finisce in un registro.
+class _SoLoudTrack implements Track {
+  _SoLoudTrack(this._so, this._source);
+  final SoLoud _so;
+  final AudioSource _source;
+  SoundHandle? _h;
+  double _last = 0;
+
+  @override
+  bool get ended => _h != null && !_so.getIsValidVoiceHandle(_h!);
+  @override
+  double get position => _h == null || ended ? _last : _last = _so.getPosition(_h!).inMicroseconds / 1e6;
+
+  @override
+  void play(double from, double speed) {
+    pause();
+    // il guadagno finale del limitatore vale +3 dB: qui si toglie, le voci sono già al volume giusto
+    final h = _h = _so.play(_source, volume: 0.71, paused: true);
+    _so
+      ..setProtectVoice(h, true)
+      ..seek(h, SoLoudOut._d(from))
+      ..setPreservePitch(h, speed == 1 ? null : PreservePitchMode.speech)
+      ..setRelativePlaySpeed(h, speed)
+      ..setPause(h, false);
+    _last = from;
+  }
+
+  @override
+  void pause() {
+    if (_h == null) return;
+    _last = position;
+    unawaited(_so.stop(_h!));
+    _h = null;
+  }
+
+  @override
+  void dispose() {
+    pause();
+    unawaited(_so.disposeSource(_source));
+  }
+}
+
 @visibleForTesting
 class FakeOut implements AudioOut {
+  final tracks = <FakeTrack>[];
+  @override
+  Future<Track> track(String asset) async {
+    if (broken) throw StateError('prova');
+    tracks.add(FakeTrack(this, asset));
+    return tracks.last;
+  }
+
   double time = 0;
   final log = <({String kind, double freq, double dur, double at, double volume, bool loop})>[];
   final stopped = <Object>[];
@@ -416,5 +480,32 @@ class FakeOut implements AudioOut {
       }
     });
     return (send: state.apply, stop: t.cancel);
+  }
+}
+
+class FakeTrack implements Track {
+  FakeTrack(this.out, this.asset);
+  final FakeOut out;
+  final String asset;
+  double _from = 0, _t0 = 0, _speed = 0;
+  bool disposed = false;
+  bool get running => _speed > 0;
+  @override
+  bool get ended => false;
+  @override
+  double get position => _from + (out.rawTime - _t0) * _speed;
+  @override
+  void play(double from, double speed) {
+    _from = from;
+    _t0 = out.rawTime;
+    _speed = speed;
+  }
+
+  @override
+  void pause() => play(position, 0);
+  @override
+  void dispose() {
+    pause();
+    disposed = true;
   }
 }

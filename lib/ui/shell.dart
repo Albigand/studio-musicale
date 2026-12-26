@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../audio/synth.dart';
 import '../core/i18n.dart';
+import '../core/util.dart';
 import '../features/metro.dart';
 import '../features/pitch.dart';
 import '../features/pulse.dart';
@@ -60,6 +61,9 @@ final sections = <String, List<Section>>{
 Section sectionOf(String id) => sections.values.expand((l) => l).firstWhere((s) => s.id == id);
 Future<void> openPage(BuildContext context, Widget page) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
 
+/// Scheda aperta in basso: 0 Oggi, 1 Allena, 2 Lezioni, 3 Strumenti.
+final shellTab = ValueNotifier<int>(0);
+
 /// Le schede in basso. Uscendo dall'app ogni suono si ferma (il metronomo decide da sé).
 class Shell extends StatefulWidget {
   const Shell({super.key});
@@ -68,7 +72,6 @@ class Shell extends StatefulWidget {
 }
 
 class _ShellState extends State<Shell> with WidgetsBindingObserver {
-  int _tab = 0;
   @override
   void initState() {
     super.initState();
@@ -94,15 +97,15 @@ class _ShellState extends State<Shell> with WidgetsBindingObserver {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: IndexedStack(index: _tab, children: const [TodayTab(), TrainTab(), LessonsTab(), ToolsTab()]),
-        bottomNavigationBar: NavigationBar(selectedIndex: _tab, onDestinationSelected: (i) => setState(() => _tab = i), destinations: [
+  Widget build(BuildContext context) => ValueListenableBuilder(valueListenable: shellTab, builder: (context, tab, _) => Scaffold(
+        body: IndexedStack(index: tab, children: const [TodayTab(), TrainTab(), LessonsTab(), ToolsTab()]),
+        bottomNavigationBar: NavigationBar(selectedIndex: tab, onDestinationSelected: (i) => shellTab.value = i, destinations: [
           NavigationDestination(icon: const Icon(Icons.today_outlined), selectedIcon: const Icon(Icons.today), label: tr('Oggi')),
           NavigationDestination(icon: const Icon(Icons.hearing_outlined), selectedIcon: const Icon(Icons.hearing), label: tr('Allena')),
           NavigationDestination(icon: const Icon(Icons.play_circle_outline), selectedIcon: const Icon(Icons.play_circle), label: tr('Lezioni')),
           NavigationDestination(icon: const Icon(Icons.speed_outlined), selectedIcon: const Icon(Icons.speed), label: tr('Strumenti')),
         ]),
-      );
+      ));
 }
 
 /// Intestazione di una scheda, con le impostazioni sempre a portata.
@@ -148,7 +151,7 @@ class SectionTile extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
               T(title, size: 15, weight: FontWeight.w800),
-              if (info != null) Padding(padding: const EdgeInsets.only(top: 2), child: T(info!, size: 12, color: context.c.secondary)),
+              if (info != null) Padding(padding: const EdgeInsets.only(top: 2), child: T(capital(tr(info!)), raw: true, size: 12, color: context.c.secondary)),
             ])),
             trailing ?? Icon(Icons.chevron_right, color: context.c.muted),
           ])));

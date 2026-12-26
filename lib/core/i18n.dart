@@ -91,3 +91,7 @@ I18n lang = I18n('it');
 
 /// Traduce una frase italiana del sito, già completa dei suoi valori.
 String tr(String s) => lang.t(s);
+
+/// Numeri scritti come nella lingua scelta: virgola o punto per i decimali, separatore delle migliaia.
+String decimal(String s) => lang.code == 'en' ? s : s.replaceFirst('.', ',');
+String thousands(int n) => '$n'.replaceAllMapped(RegExp(r'\B(?=(\d{3})+$)'), (_) => switch (lang.code) { 'en' => ',', 'fr' => '\u202f', _ => '.' });

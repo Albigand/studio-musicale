@@ -4,11 +4,14 @@ import '../audio/synth.dart';
 import '../core/i18n.dart';
 import '../features/metro.dart';
 import '../features/pitch.dart';
+import '../features/pulse.dart';
 import '../features/rhythm.dart';
+import '../features/voice.dart';
 import 'exercise_view.dart';
 import 'metro_page.dart';
 import 'settings_page.dart';
 import 'theme.dart';
+import 'tuner_page.dart';
 import 'widgets.dart';
 
 /// Una sezione dell'app: titolo del sito, icona, spiegazione e pagina.
@@ -35,9 +38,16 @@ final sections = <String, List<Section>>{
   'Ritmo': [
     Section('rhythm', 'Ritmi', Icons.donut_large, 'guarda la forma dei ritmi, riconoscili a orecchio, ricostruiscili e suonali a tempo.',
         () => ExercisePage(title: 'Ritmi', create: RhythmExercise.new, options: const {Opt.difficulty})),
+    Section('pulse', 'Dal Ritmo alla Nota', Icons.blur_circular, 'accelera un battito finché diventa una nota, e due ritmi finché diventano un intervallo.',
+        () => ExercisePage(title: 'Dal Ritmo alla Nota', create: PulseExercise.new, options: const {Opt.difficulty})),
+  ],
+  'Voce': [
+    Section('vocal', 'Intonazione Voce', Icons.mic_none, 'canta note, intervalli, scale e melodie: il grafico ti mostra se sei intonato.',
+        () => ExercisePage(title: 'Intonazione Voce', create: VoiceExercise.new, options: const {Opt.difficulty, Opt.root, Opt.octave, Opt.instrument})),
   ],
   'Strumenti': [
     Section('metro', 'Metronomo', Icons.timer_outlined, 'imposta i BPM o battili tu. Suona poliritmie e i ritmi che disegni.', MetroPage.new),
+    Section('tuner', 'Accordatore', Icons.speed, 'col microfono, oppure a orecchio con le note di riferimento.', TunerPage.new),
   ],
 };
 

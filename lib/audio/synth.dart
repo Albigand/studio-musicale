@@ -9,6 +9,7 @@ import '../core/music.dart';
 import '../core/players.dart';
 import '../core/util.dart';
 import 'dsp.dart';
+import 'pulse.dart';
 
 /// Cosa sintetizzare: una nota, un suono tenuto o una percussione.
 typedef Job = ({String kind, double freq, double dur});
@@ -31,7 +32,13 @@ abstract class AudioOut {
   Object play(Object source, {double? at, double volume = 1, bool loop = false});
   void stop(Object handle, double fade);
   void foreground(bool on);
+
+  /// Suono continuo calcolato al volo (poliritmie). [onBlock] riceve ogni blocco generato; restituisce comandi e arresto.
+  Future<PulseVoice> pulse(PulseState state, double at, void Function(PulseBlock) onBlock);
 }
+
+/// Comandi verso il generatore continuo.
+typedef PulseVoice = ({void Function(PulseCommand) send, void Function() stop});
 
 Float32List? _noise;
 Uint8List _render(Job j, Map<String, dynamic>? timbre) {
@@ -160,7 +167,38 @@ class SoLoudOut implements AudioOut {
 
   @override
   void foreground(bool on) => _so.setAudioDeviceIdleTimeout(on ? null : const Duration(milliseconds: 500));
+
+  @override
+  Future<PulseVoice> pulse(PulseState state, double at, void Function(PulseBlock) onBlock) async {
+    // ignore: experimental_member_use
+    final stream = _so.setRealtimeStream(sampleRate: sampleRate, channels: Channels.mono, bufferFrames: 8192);
+    final feeder = await stream.startFloat32Feeder<PulseState>(
+        initialState: state,
+        onFeed: _feedPulse,
+        onMessage: _pulseMessage,
+        onUiEvent: (e) => onBlock(e! as PulseBlock),
+        chunkFrames: PulseState.block,
+        targetBufferedFrames: PulseState.block * 5);
+    final h = _so.playScheduled(stream.source, _d(at), volume: 0.9);
+    return (
+      send: feeder.sendMessage,
+      stop: () {
+        stop(h as Object, 0.05);
+        Timer(const Duration(milliseconds: 400), () async {
+          await feeder.dispose();
+          await _so.disposeSource(stream.source);
+        });
+      }
+    );
+  }
 }
+
+int _feedPulse(Float32List out, int frames, PulseState state, void Function(Object?) emit) {
+  emit(state.render(out, frames));
+  return frames;
+}
+
+void _pulseMessage(PulseState state, Object? c) => state.apply(c! as PulseCommand);
 
 /// Tutto ciò che suona passa da qui.
 class Synth {
@@ -369,4 +407,14 @@ class FakeOut implements AudioOut {
   void stop(Object handle, double fade) => stopped.add(handle);
   @override
   void foreground(bool on) => inForeground = on;
+  @override
+  Future<PulseVoice> pulse(PulseState state, double at, void Function(PulseBlock) onBlock) async {
+    final buf = Float32List(PulseState.block);
+    final t = Timer.periodic(const Duration(milliseconds: 10), (_) {
+      while (at + state.frames / sampleRate < rawTime + 0.12) {
+        onBlock(state.render(buf, buf.length));
+      }
+    });
+    return (send: state.apply, stop: t.cancel);
+  }
 }

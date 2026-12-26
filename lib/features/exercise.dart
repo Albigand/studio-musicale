@@ -62,9 +62,9 @@ abstract class Exercise extends ChangeNotifier {
     });
   }
 
-  void advanceIn(int ms) {
+  void advanceIn(int ms, [void Function()? then]) {
     _advance?.cancel();
-    _advance = Timer(Duration(milliseconds: ms), next);
+    _advance = Timer(Duration(milliseconds: ms), then ?? next);
   }
 
   void cancelAdvance() => _advance?.cancel();

@@ -65,7 +65,7 @@ void main() {
 
   testWidgets('Metronomo: tempo esatto, cambi al volo, secondo piano e notifica', (t) async {
     final out = await openApp(t), calls = <String>[];
-    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('studio_musicale/metronome'), (c) async {
+    t.binding.defaultBinaryMessenger.setMockMethodCallHandler(const MethodChannel('studio_musicale/app'), (c) async {
       calls.add(c.method);
       return null;
     });

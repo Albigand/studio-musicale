@@ -62,10 +62,12 @@ class Chord {
 }
 
 class Scale {
-  Scale(Json j) : id = j['id'], group = j['group'], name = j['name'], up = ints(j['up']), down = j['down'] == null ? null : ints(j['down']), info = j['info'];
+  Scale(Json j) : id = j['id'], group = j['group'], name = j['name'], up = ints(j['up']), down = j['down'] == null ? null : ints(j['down']), letters = j['letters'] == null ? null : ints(j['letters']), info = j['info'];
   final String id, group, name, info;
   final List<int> up;
-  final List<int>? down;
+
+  /// down: forma discendente, se diversa. letters: lettera di ogni grado, se la scala ne salta.
+  final List<int>? down, letters;
 
   /// Nome senza la parentesi, minuscolo: «maggiore».
   String get plain => name.replaceFirst(RegExp(r' \(.*'), '').toLowerCase();

@@ -49,14 +49,17 @@ class PitchTracker {
   MicOptions _o = MicOptions.voice;
   Float32List _ring = Float32List(0);
   int _new = 0, _filled = 0, _skipped = 0;
-  final _clock = Stopwatch()..start();
+  static final _watch = Stopwatch()..start();
+
+  /// Orologio in secondi; nei test se ne usa uno finto.
+  static double Function() clock = () => _watch.elapsedMicroseconds / 1e6;
   double _muteUntil = 0;
   bool get running => _sub != null;
   bool get starting => _starting != 0;
   int _turn = 0, _starting = 0; // ogni avvio ha il suo numero: uno vecchio non può disturbare quello nuovo
 
-  /// Ignora il microfono per un po': sta suonando l'app.
-  void mute(double seconds) => _muteUntil = max(_muteUntil, _clock.elapsedMicroseconds / 1e6 + seconds);
+  /// Ignora il microfono per [seconds] da adesso: sta suonando l'app. Zero = torna subito ad ascoltare.
+  void mute(double seconds) => _muteUntil = clock() + seconds;
 
   /// [onPitch] riceve la frequenza (-1 = silenzio) e i secondi passati dall'analisi precedente.
   /// [onLost]: il telefono ha chiuso il microfono da solo.
@@ -88,7 +91,7 @@ class PitchTracker {
 
   void _feed(Uint8List bytes, void Function(double, double) onPitch) {
     final n = bytes.length ~/ 2, pcm = ByteData.sublistView(bytes), hop = _o.every * sampleRate ~/ 1000, size = _o.size;
-    final arrived = _clock.elapsedMicroseconds / 1e6, spent = Stopwatch()..start();
+    final arrived = clock(), spent = Stopwatch()..start();
     var i = 0;
     while (i < n) {
       final k = min(min(hop - _new, n - i), size);
@@ -123,7 +126,7 @@ class PitchTracker {
     final sub = _sub, mic = _mic;
     _sub = null;
     _mic = null;
-    await sub?.cancel();
+    sub?.cancel().ignore(); // il microfono si chiude senza aspettare nessuno
     await mic?.stop();
   }
 }

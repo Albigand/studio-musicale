@@ -9,8 +9,6 @@ import 'rhythm_view.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
-const voiceColors = [Color(0xFFFBBF24), Color(0xFF38BDF8), Color(0xFFF472B6), Color(0xFF34D399)];
-
 class MetroPage extends StatelessWidget {
   const MetroPage({super.key});
   @override

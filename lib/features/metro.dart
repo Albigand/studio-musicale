@@ -30,7 +30,7 @@ class Metro extends ChangeNotifier {
   Metro() {
     _channel.setMethodCallHandler((c) async => c.method == 'stop' ? stop() : null);
   }
-  static const _channel = MethodChannel('studio_musicale/metronome');
+  static const _channel = MethodChannel('studio_musicale/app');
   static const minBpm = 20, maxBpm = 300;
   static const kits = {'legno': ['woodhi', 'wood', 'click'], 'bip': ['accent', 'click', 'click'], 'batteria': ['kick', 'snare', 'hat']};
   static const _voices = ['woodhi', 'kick', 'cow'];

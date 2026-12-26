@@ -6,9 +6,13 @@ import '../core/progress.dart';
 import '../core/settings.dart';
 import '../features/exercise.dart';
 import '../features/pitch.dart';
+import '../features/pulse.dart';
 import '../features/rhythm.dart';
+import '../features/voice.dart';
 import 'instrument.dart';
+import 'pulse_view.dart';
 import 'rhythm_view.dart';
+import 'voice_view.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -131,6 +135,8 @@ class ExerciseView extends StatelessWidget {
     builder: (context, _) {
       final e = exercise;
       if (e is RhythmExercise) return RhythmView(e, header: header);
+      if (e is PulseExercise) return PulseView(e, header: header);
+      if (e is VoiceExercise) return VoiceView(e, header: header);
       return TopBottom(
         top: [
           header,

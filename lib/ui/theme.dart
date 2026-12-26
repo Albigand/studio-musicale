@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+/// Colori delle voci nei disegni.
+const voiceColors = [Color(0xFFFBBF24), Color(0xFF38BDF8), Color(0xFFF472B6), Color(0xFF34D399)];
 const amber = Color(0xFFF59E0B), indigo = Color(0xFF6366F1), emerald = Color(0xFF10B981), red = Color(0xFFEF4444), sky = Color(0xFF38BDF8), ink = Color(0xFF030712);
 
 /// Colori del sito, tema scuro e chiaro.
